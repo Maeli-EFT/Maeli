@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Maeli, please cite the paper below."
+title: "Maeli: a Mathematica EFT Likelihood"
+type: software
+authors:
+  - family-names: Stefanek
+    given-names: Ben A.
+version: 0.5.0
+date-released: 2026-12-23
+repository-code: "https://github.com/Maeli-EFT/Maeli"
+license: GPL-3.0-or-later
+preferred-citation:
+  type: article
+  title: "Maeli: a Mathematica EFT likelihood"
+  authors:
+    - family-names: Stefanek
+      given-names: Ben A.
+  year: 2026
+  status: in-preparation

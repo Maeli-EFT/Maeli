@@ -1,0 +1,975 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     35820,        966]
+NotebookOptionsPosition[     29743,        836]
+NotebookOutlinePosition[     31519,        879]
+CellTagsIndexPosition[     31476,        876]
+WindowTitle->BSMShift
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[GridBox[{
+   {GridBox[{
+      {
+       ItemBox[Cell[BoxData[
+         RowBox[{
+          TemplateBox[{12},
+           "Spacer1"], Cell["MAELI HELP SYMBOL", "PacletNameCell",
+           TextAlignment->Center,ExpressionUUID->
+           "1ce851a3-7a87-4c30-a828-201f9acc6bdb"], 
+          TemplateBox[{8},
+           "Spacer1"]}]],
+         TextAlignment->Center,ExpressionUUID->
+         "361a93c8-1aee-4751-b966-a88f2c93a72a"],
+        Background->LightDarkSwitched[
+          RGBColor[0.490196, 0.576471, 0.690196]],
+        ItemSize->Full], ""}
+     },
+     GridBoxAlignment->{"Rows" -> {{Center}}},
+     GridBoxItemSize->{"Columns" -> {Full, 
+         Scaled[0.02]}, "Rows" -> {{2.5}}}], Cell[TextData[{
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "See Also",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "f1e0c90c-a4c8-4028-8146-cd664576fac6"]
+         }],ExpressionUUID->"0ec4a9ba-023c-4a7a-bbc5-b05a840a7e7e"],
+         StripOnInput->False],{
+        StyleBox["\"SMPrediction\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/SMPrediction"], 
+         StyleBox[
+          "\"BuildLikelihood\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/BuildLikelihood"], 
+         StyleBox[
+          "\"GetObservables\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/GetObservables"]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"SeeAlso"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "456c5135-5c2c-4a7e-93eb-2c16da486f8e"],
+     "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "Related Guides",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "60882121-8b10-49d7-aa88-eb16a57b7860"]
+         }],ExpressionUUID->"a8bcd602-5fa0-41ef-a478-61699368c9dc"],
+         StripOnInput->False],{
+        "\"Maeli\"" :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/guide/Maeli"]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"MoreAbout"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "fa60373e-2fa0-4202-b162-fbdfabdc87ac"],
+     "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "URL",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "b4dbd92a-e055-4ec9-bd7b-7d971cc12685"]
+         }],ExpressionUUID->"70822db6-efbc-4dd4-9963-3c8757736e5c"],
+         StripOnInput->False],{
+        "\"MaeliHelp/ref/BSMShift\"" :> None, 
+         "\"Copy Wolfram Documentation Center URL\"" :> 
+         CopyToClipboard["MaeliHelp/ref/BSMShift"], Delimiter, 
+         "\"Copy web URL\"" :> 
+         Module[{DocumentationSearch`Private`nb$}, 
+           DocumentationSearch`Private`nb$ = 
+            NotebookPut[
+             Notebook[{
+               Cell[BoxData[
+                 MakeBoxes[
+                  Hyperlink[
+                   "http://reference.wolfram.com/language/MaeliHelp/ref/\
+BSMShift.html"], StandardForm]], "Input", TextClipboardType -> "PlainText"]}, 
+               Visible -> False]]; 
+           SelectionMove[DocumentationSearch`Private`nb$, All, Notebook]; 
+           FrontEndTokenExecute[DocumentationSearch`Private`nb$, "Copy"]; 
+           NotebookClose[DocumentationSearch`Private`nb$]; Null], 
+         "\"Go to web URL\"" :> 
+         FrontEndExecute[{
+           NotebookLocate[{
+             URL[If[TrueQ[False], 
+                 "http://reference.wolfram.com/system-modeler/", 
+                 "http://reference.wolfram.com/language/"] <> 
+               "MaeliHelp/ref/BSMShift" <> ".html"], None}]}]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"URLMenu"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "4a774d49-143b-4a40-9c22-45594e870382"]
+    }], "AnchorBar",
+     CacheGraphics->False,ExpressionUUID->
+     "c02bdb71-e697-45a6-9224-8bc8cc2cbb9a"]}
+  }]], "AnchorBarGrid",
+ CellID->1,ExpressionUUID->"0e2d5951-962d-4f1a-b981-f7f2dee7a256"],
+
+Cell["Global`", "ContextNameCell",ExpressionUUID->"046839b2-3209-4b61-bdfe-88646d04cd35"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[GridBox[{
+   {Cell[TextData[{
+     Cell[
+     "BSMShift", "ObjectName",ExpressionUUID->
+      "829a4ecc-7d7e-4993-8fbb-66d244d9b081"],
+     Cell[BoxData[
+      TemplateBox[{8},
+       "Spacer1"]],ExpressionUUID->"d11ce9b3-2f0b-4036-b4b0-c7e63bad30c8"],
+     Cell[BoxData[
+     ""], "ObjectNameTranslation",ExpressionUUID->
+      "d18cacbd-28c4-4158-82ee-b08bbff51aa6"]
+    }],ExpressionUUID->"7f8c0bef-9f45-48d8-8f6e-33db43f0d8e9"], 
+    "\[SpanFromLeft]"}
+  }]], "ObjectNameGrid",ExpressionUUID->"07c62aea-25c0-4ad6-9d5b-\
+dc4ac6da671d"],
+
+Cell[BoxData[GridBox[{
+   {"", Cell[TextData[{
+     Cell[BoxData[
+      RowBox[{
+       TemplateBox[{
+         Cell[
+          TextData["BSMShift"]], "paclet:MaeliHelp/ref/BSMShift", 
+         "MaeliHelp Package Symbol"},
+        "PackageLink",
+        BaseStyle->"InlineFormula"], "[", 
+       StyleBox["obs", "TI"], "]"}]], "InlineFormula",
+      FontFamily->"Source Sans Pro",ExpressionUUID->
+      "fac1e05e-907e-4254-85c9-24eff48c72a9"],
+     "\[LineSeparator]",
+     "returns the stored BSM shift of an observable, one polynomial per bin, \
+the linear and quadratic parts apart."
+    }],ExpressionUUID->"a7bfe30a-f770-4a87-a671-393b4a14c965"]},
+   {"", Cell[TextData[{
+     Cell[BoxData[
+      RowBox[{
+       TemplateBox[{
+         Cell[
+          TextData["BSMShift"]], "paclet:MaeliHelp/ref/BSMShift", 
+         "MaeliHelp Package Symbol"},
+        "PackageLink",
+        BaseStyle->"InlineFormula"], "[", 
+       RowBox[{
+        StyleBox["obs", "TI"], ",", 
+        StyleBox["opts", "TI"]}], "]"}]], "InlineFormula",
+      FontFamily->"Source Sans Pro",ExpressionUUID->
+      "477317dd-0386-41a3-a202-9067e6e0cc09"],
+     "\[LineSeparator]",
+     "chooses the perturbative order."
+    }],ExpressionUUID->"c43bade4-fe12-4353-9668-2406bab99b61"]}
+  }]], "Usage",
+ CellID->710181,ExpressionUUID->"8c747905-4769-4823-916c-6ef188a9a0d6"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[Cell[BoxData[Cell[TextData[{
+  Cell[BoxData[
+   DynamicBox[ToBoxes[
+     If[CurrentValue[
+        EvaluationCell[], "CellGroupOpen"] =!= Closed, 
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], 
+      Rotate[
+       Style[
+        Graphics[{
+          Thickness[0.18], 
+          RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+          Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+         PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+        0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]],
+    ImageSizeCache->{
+     13.600000000000001`, {-0.1685058593749993, 13.768505859375}}]],
+   ExpressionUUID->"5a825707-d897-4e31-aa68-6a17c86ce024"],
+  Cell[BoxData[
+   TemplateBox[{1},
+    "Spacer1"]],ExpressionUUID->"0ea17115-dc12-4fd0-8ace-649936633e34"],
+  "Details and Options"
+ }], "NotesFrameText",ExpressionUUID->
+  "f4e2cf43-1687-4dfd-b6fe-280786e9562e"]],ExpressionUUID->"8669a890-a628-\
+402f-86dd-a2c3f0971a9d"]], "NotesSection",
+ ShowGroupOpener->"Thumbnail",
+ WholeCellGroupOpener->True,
+ CellGroupingRules->{"SectionGrouping", 50},
+ CacheGraphics->False,
+ CellID->427734111,ExpressionUUID->"f51f62e2-cb00-4f4b-9438-f345359e3837"],
+
+Cell["\<\
+The result is an association, \"Linear\" and \"Quadratic\", each a list with \
+one polynomial in the Wilson coefficients per bin, at the scale of the \
+observable. A build adds the linear part to SMPrediction[obs], and the \
+quadratic part too under \"EFTtruncation\" -> \"Quadratic\".\
+\>", "Notes",
+ CellID->710142,ExpressionUUID->"5e21c1f7-c113-4398-bd4e-cc3cabe48745"],
+
+Cell["\<\
+No running, K-factor lift or override is applied. To change a prediction, \
+give \"Overrides\" -> {obs -> shift} to BuildLikelihood; the stored shift is \
+a starting point.\
+\>", "Notes",
+ CellID->710143,ExpressionUUID->"f51c59fc-dce4-45a8-adab-6247e89d59ae"],
+
+Cell["\<\
+The middle column gives the default value. The arrow beside an option opens \
+its example.\
+\>", "Notes",
+ CellID->710144,ExpressionUUID->"b614f38e-37b7-473f-a091-bfab6a1755e3"],
+
+Cell[BoxData[GridBox[{
+   {Cell["      ", "TableRowIcon",ExpressionUUID->
+     "ebfff122-6ea0-40fb-b256-208484728373"], 
+    RowBox[{"\"\<PertOrder\>\"", " ", 
+     TemplateBox[{710157},
+      "ExampleJumpLink"]}], "\"\<NLO\>\"", Cell[
+    "Use the \"NLO\" shift where available, or the \"LO\" one.", "TableText",
+     ExpressionUUID->"a4670611-7580-489c-b3aa-87e146240949"]}
+  }]], "3ColumnTableMod",
+ GridBoxOptions->{
+ GridBoxBackground->{"Columns" -> {{None}}, "Rows" -> {{None}}},
+ GridBoxDividers->{"Rows" -> {{True, True}}}},
+ CellID->710145,ExpressionUUID->"04d17bd8-72aa-494f-8547-74d012edb22f"],
+
+Cell["\<\
+The examples need the complete Maeli 0.5.0 release, loaded with \
+Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
+\>", "Notes",
+ CellID->710146,ExpressionUUID->"344ab5e1-d60a-4118-a321-7815ea959fb4"]
+}, Closed]],
+
+Cell["", "PageDelimiter",ExpressionUUID->"78adc443-22d1-4609-b88c-e1c6b3709c7e"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[
+     MatchQ[
+      CurrentValue[
+       EvaluationNotebook[], {
+       TaggingRules, "Openers", "PrimaryExamplesSection"}, Open], 
+      Alternatives[True, Open]], 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]],
+   ImageSizeCache->{
+    13.600000000000001`, {4.251494140625001, 9.348505859375}}]],
+  ExpressionUUID->"1f480d58-c999-4807-bf9e-c8e0b45b150f"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"a1a8e2a7-4ef9-491b-a640-0d5c9c06fc34"],
+ "Examples",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(4)", "ExampleCount",ExpressionUUID->
+  "b06cf4c9-a20c-49b9-943b-8a34375a4998"]
+}], "PrimaryExamplesSection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,
+ CellID->1299437068,ExpressionUUID->"7bc2f8c4-3a61-4c7d-8f4e-57528a4b416d"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{"!", 
+     RowBox[{"ValueQ", "[", "$MaeliVersion", "]"}]}], ",", 
+    RowBox[{"Block", "[", 
+     RowBox[{
+      RowBox[{"{", "Print", "}"}], ",", 
+      RowBox[{"<<", "\"\<Maeli/Maeli.m\>\""}]}], "]"}]}], "]"}], 
+  ";"}]], "Input", "ExampleInitialization",
+ ShowCellBracket->False,
+ CellOpen->False,
+ CellLabel->"In[1]:=",
+ CellID->507004,ExpressionUUID->"ce3be1d9-9b72-4726-9c2d-4f57b2bae9dc"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[CurrentValue[
+       EvaluationCell[], "CellGroupOpen"] =!= Closed, 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
+  "5cdd96bb-090b-48ad-a077-157060e5cacf"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"44c0ba2b-ed8b-4a5d-b258-b323b04bda5e"],
+ "Basic Examples",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(1)", "ExampleCount",ExpressionUUID->
+  "c4ab5641-635f-445e-ab0e-7adc2ca44b8c"]
+}], "ExampleSection", "ExampleSection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,
+ CellID->1877595533,ExpressionUUID->"61e0d335-0a39-4ae1-9650-820a5ef198d0"],
+
+Cell["Read the linear shift of the W mass.", "ExampleText",
+ CellID->710147,ExpressionUUID->"d4c152d5-4917-4904-bb19-8a117c35f86c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"BSMShift", "[", "\"\<MW\>\"", "]"}], "[", "\"\<Linear\>\"", 
+  "]"}]], "Input",
+ CellProlog:>(If[
+    Not[
+     ValueQ[$CellContext`$MaeliVersion]], 
+    Block[{Print}, 
+     Get["Maeli/Maeli.m"]]]; Null),
+ CellLabel->"In[1]:=",
+ CellID->710148,ExpressionUUID->"26d48c5b-2644-4379-95de-955ebe192af4"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"-", "0.001858851601534228`"}], " ", "CHB"}], "-", 
+   RowBox[{"0.002191172940022994`", " ", "CHbox"}], "-", 
+   RowBox[{"1.842890057369133`", " ", "CHD"}], "-", 
+   RowBox[{"0.0023205656558100726`", " ", "CHW"}], "-", 
+   RowBox[{"3.9078856980425396`", " ", "CHWB"}], "-", 
+   RowBox[{"0.009546054507033724`", " ", "CW"}], "-", 
+   RowBox[{"0.0030892079939395614`", " ", 
+    RowBox[{"CHd", "[", 
+     RowBox[{"1", ",", "1"}], "]"}]}], "-", 
+   RowBox[{"0.0030892079939395614`", " ", 
+    RowBox[{"CHd", "[", 
+     RowBox[{"2", ",", "2"}], "]"}]}], "-", 
+   RowBox[{"0.0030892079939395614`", " ", 
+    RowBox[{"CHd", "[", 
+     RowBox[{"3", ",", "3"}], "]"}]}], "-", 
+   RowBox[{"0.0030892079939395614`", " ", 
+    RowBox[{"CHe", "[", 
+     RowBox[{"1", ",", "1"}], "]"}]}], "-", 
+   RowBox[{"0.0030892079939395614`", " ", 
+    RowBox[{"CHe", "[", 
+     RowBox[{"2", ",", "2"}], "]"}]}], "-", 
+   RowBox[{"0.0030892079939395614`", " ", 
+    RowBox[{"CHe", "[", 
+     RowBox[{"3", ",", "3"}], "]"}]}], "-", 
+   RowBox[{"0.004184522968620391`", " ", 
+    RowBox[{"CHl1", "[", 
+     RowBox[{"1", ",", "1"}], "]"}]}], "-", 
+   RowBox[{"0.004184522968620391`", " ", 
+    RowBox[{"CHl1", "[", 
+     RowBox[{"2", ",", "2"}], "]"}]}], "-", 
+   RowBox[{"0.0030892079939395614`", " ", 
+    RowBox[{"CHl1", "[", 
+     RowBox[{"3", ",", "3"}], "]"}]}], "-", 
+   RowBox[{"1.1035191677126315`", " ", 
+    RowBox[{"CHl3", "[", 
+     RowBox[{"1", ",", "1"}], "]"}]}], "-", 
+   RowBox[{"1.1035191677126315`", " ", 
+    RowBox[{"CHl3", "[", 
+     RowBox[{"2", ",", "2"}], "]"}]}], "+", 
+   RowBox[{"0.001955250902335377`", " ", 
+    RowBox[{"CHl3", "[", 
+     RowBox[{"3", ",", "3"}], "]"}]}], "+", 
+   RowBox[{"0.0030892079939395614`", " ", 
+    RowBox[{"CHq1", "[", 
+     RowBox[{"1", ",", "1"}], "]"}]}], "+", 
+   RowBox[{"0.0030892079939395614`", " ", 
+    RowBox[{"CHq1", "[", 
+     RowBox[{"2", ",", "2"}], "]"}]}], "-", 
+   RowBox[{"0.13177734863832194`", " ", 
+    RowBox[{"CHq1", "[", 
+     RowBox[{"3", ",", "3"}], "]"}]}], "+", 
+   RowBox[{"0.005865752707006004`", " ", 
+    RowBox[{"CHq3", "[", 
+     RowBox[{"1", ",", "1"}], "]"}]}], "+", 
+   RowBox[{"0.005865752707006004`", " ", 
+    RowBox[{"CHq3", "[", 
+     RowBox[{"2", ",", "2"}], "]"}]}], "+", 
+   RowBox[{"0.07641806948937876`", " ", 
+    RowBox[{"CHq3", "[", 
+     RowBox[{"3", ",", "3"}], "]"}]}], "+", 
+   RowBox[{"0.006178415987879123`", " ", 
+    RowBox[{"CHu", "[", 
+     RowBox[{"1", ",", "1"}], "]"}]}], "+", 
+   RowBox[{"0.006178415987879123`", " ", 
+    RowBox[{"CHu", "[", 
+     RowBox[{"2", ",", "2"}], "]"}]}], "+", 
+   RowBox[{"0.154382758345581`", " ", 
+    RowBox[{"CHu", "[", 
+     RowBox[{"3", ",", "3"}], "]"}]}], "-", 
+   RowBox[{"0.017482209519361757`", " ", 
+    RowBox[{"Cll", "[", 
+     RowBox[{"1", ",", "1", ",", "2", ",", "2"}], "]"}]}], "+", 
+   RowBox[{"1.0793579037913905`", " ", 
+    RowBox[{"Cll", "[", 
+     RowBox[{"1", ",", "2", ",", "2", ",", "1"}], "]"}]}], "+", 
+   RowBox[{"0.015078948682600523`", " ", 
+    RowBox[{"Clq3", "[", 
+     RowBox[{"1", ",", "1", ",", "3", ",", "3"}], "]"}]}], "+", 
+   RowBox[{"0.015078948682600523`", " ", 
+    RowBox[{"Clq3", "[", 
+     RowBox[{"2", ",", "2", ",", "3", ",", "3"}], "]"}]}], "-", 
+   RowBox[{"0.05842869107879621`", " ", 
+    RowBox[{"CuB", "[", 
+     RowBox[{"3", ",", "3"}], "]"}]}], "-", 
+   RowBox[{"0.0215620565677247`", " ", 
+    RowBox[{"CuW", "[", 
+     RowBox[{"3", ",", "3"}], "]"}]}]}], "}"}]], "Output",
+ CellLabel->"Out[1]=",
+ CellID->710149,ExpressionUUID->"c909254e-7912-4d90-8acb-5e5dba9951ba"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[CurrentValue[
+       EvaluationCell[], "CellGroupOpen"] =!= Closed, 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
+  "0901f87f-ca2f-45a6-bd51-377b4b63c45a"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"c0246509-75e8-476f-99ff-35bd5da2e73d"],
+ "Scope",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(1)", "ExampleCount",ExpressionUUID->
+  "af6efdb6-4ae5-4163-a951-dc27372bf5a5"]
+}], "ExampleSection", "ExampleSection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,
+ CellID->710153,ExpressionUUID->"711c4fd5-3f32-4c33-84d0-b2f22a4fdc22"],
+
+Cell["Count the coefficients in the linear shift of the W mass.", \
+"ExampleText",
+ CellID->710150,ExpressionUUID->"8f45a4eb-aa7d-4297-baee-4ea2a5ec0bf1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Length", "[", 
+  RowBox[{"Variables", "[", 
+   RowBox[{
+    RowBox[{"BSMShift", "[", "\"\<MW\>\"", "]"}], "[", "\"\<Linear\>\"", 
+    "]"}], "]"}], "]"}]], "Input",
+ CellProlog:>(If[
+    Not[
+     ValueQ[$CellContext`$MaeliVersion]], 
+    Block[{Print}, 
+     Get["Maeli/Maeli.m"]]]; Null),
+ CellLabel->"In[1]:=",
+ CellID->710151,ExpressionUUID->"1f3ee6c6-b74b-4e29-9fb5-eae89f4d7a8c"],
+
+Cell[BoxData["33"], "Output",
+ CellLabel->"Out[1]=",
+ CellID->710152,ExpressionUUID->"4ed25404-d239-48c7-8bd1-4581351bcde0"]
+}, Open  ]]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[CurrentValue[
+       EvaluationCell[], "CellGroupOpen"] =!= Closed, 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
+  "bd2ad57f-7945-4840-b561-e7b27bc4c000"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"44d99cf5-5965-4b78-a5f1-520e605c1369"],
+ "Options",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(1)", "ExampleCount",ExpressionUUID->
+  "19ecfdce-22c6-4c05-8c50-eb45257e583c"]
+}], "ExampleSection", "ExampleSection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,
+ CellID->710158,ExpressionUUID->"90f508cc-f3c2-47c7-8b2c-882527c3c06e"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[CurrentValue[
+       EvaluationCell[], "CellGroupOpen"] =!= Closed, 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
+  "d85eab5f-c5e9-49be-b376-fa4147c5e149"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"c5ba2cea-8bdd-4052-a135-2ffa7c93d32a"],
+ "\"PertOrder\"",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(1)", "ExampleCount",ExpressionUUID->
+  "4f315554-cdbe-46b2-9939-804e02d4a670"]
+}], "ExampleSubsection", "ExampleSubsection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,
+ CellID->710157,ExpressionUUID->"3affd656-d0d3-416d-b013-f23c59eddb7c"],
+
+Cell["Compare the number of coefficients at the two orders.", "ExampleText",
+ CellID->710154,ExpressionUUID->"a2fb270b-1cd7-49e9-b4c6-d80608c1213a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{"Length", "[", 
+     RowBox[{"Variables", "[", 
+      RowBox[{
+       RowBox[{"BSMShift", "[", 
+        RowBox[{"\"\<MW\>\"", ",", 
+         RowBox[{"\"\<PertOrder\>\"", "\[Rule]", "#1"}]}], "]"}], 
+       "[", "\"\<Linear\>\"", "]"}], "]"}], "]"}], "&"}], ")"}], "/@", 
+  RowBox[{"{", 
+   RowBox[{"\"\<LO\>\"", ",", "\"\<NLO\>\""}], "}"}]}]], "Input",
+ CellProlog:>(If[
+    Not[
+     ValueQ[$CellContext`$MaeliVersion]], 
+    Block[{Print}, 
+     Get["Maeli/Maeli.m"]]]; Null),
+ CellLabel->"In[1]:=",
+ CellID->710155,ExpressionUUID->"89545ad2-48a3-4149-9eb6-85e8299adfe7"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"5", ",", "33"}], "}"}]], "Output",
+ CellLabel->"Out[1]=",
+ CellID->710156,ExpressionUUID->"42c24954-3f1e-41b2-a1dc-353d35985915"]
+}, Open  ]]
+}, Closed]]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ Cell[BoxData[
+  DynamicBox[ToBoxes[
+    If[CurrentValue[
+       EvaluationCell[], "CellGroupOpen"] =!= Closed, 
+     Style[
+      Graphics[{
+        Thickness[0.18], 
+        RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+        Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+       PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+      0.68 Inherited], 
+     Rotate[
+      Style[
+       Graphics[{
+         Thickness[0.18], 
+         RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+         Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+        PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 
+       0.68 Inherited], Rational[1, 2] Pi, {-1.65, -1}]]]]],ExpressionUUID->
+  "7cc22a9d-414e-409a-b6a2-11992d06d8c9"],
+ Cell[BoxData[
+  TemplateBox[{1},
+   "Spacer1"]],ExpressionUUID->"56560d14-816a-485a-926f-029803a863e8"],
+ "Applications",
+ "\[NonBreakingSpace]\[NonBreakingSpace]",
+ Cell["(1)", "ExampleCount",ExpressionUUID->
+  "4613d892-84c1-42cb-8862-388342847563"]
+}], "ExampleSection", "ExampleSection",
+ WholeCellGroupOpener->True,
+ CacheGraphics->False,
+ CellID->710164,ExpressionUUID->"41623ddf-223c-4f91-8269-3357e14ac6b9"],
+
+Cell["\<\
+Add a term of your own to the stored linear shift of the W mass.\
+\>", "ExampleText",
+ CellID->710159,ExpressionUUID->"0adcdbd0-c3a4-42e0-b686-a3b362f55d9d"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"massData", "=", 
+   RowBox[{"GetObservables", "[", 
+    RowBox[{"\"\<Current\>\"", ",", "\"\<ZandWpole_ee\>\"", ",", "All", ",", 
+     "All", ",", "\"\<MW\>\""}], "]"}]}], ";"}]], "Input",
+ CellProlog:>(If[
+    Not[
+     ValueQ[$CellContext`$MaeliVersion]], 
+    Block[{Print}, 
+     Get["Maeli/Maeli.m"]]]; Null),
+ CellLabel->"In[1]:=",
+ CellID->710160,ExpressionUUID->"356be98b-a76c-4429-a5d5-c2e954f61c15"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"extra", "=", 
+   RowBox[{"BuildLikelihood", "[", 
+    RowBox[{"\"\<W mass plus\>\"", ",", "massData", ",", 
+     RowBox[{"\"\<Overrides\>\"", "\[Rule]", 
+      RowBox[{"{", 
+       RowBox[{"\"\<MW\>\"", "\[Rule]", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"BSMShift", "[", "\"\<MW\>\"", "]"}], "[", "\"\<Linear\>\"",
+           "]"}], "+", 
+         RowBox[{"{", 
+          RowBox[{"0.01", " ", "myC"}], "}"}]}]}], "}"}]}]}], "]"}]}], 
+  ";"}]], "Input",
+ CellProlog:>(If[
+    Not[
+     ValueQ[$CellContext`$MaeliVersion]], 
+    Block[{Print}, 
+     Get["Maeli/Maeli.m"]]]; Null),
+ CellLabel->"In[2]:=",
+ CellID->710161,ExpressionUUID->"8a81459b-7539-4184-b14e-611073fe0c78"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Chi2Function", "[", 
+   RowBox[{"extra", ",", 
+    RowBox[{"{", "myC", "}"}]}], "]"}], "[", "1.", "]"}]], "Input",
+ CellProlog:>(If[
+    Not[
+     ValueQ[$CellContext`$MaeliVersion]], 
+    Block[{Print}, 
+     Get["Maeli/Maeli.m"]]]; Null),
+ CellLabel->"In[3]:=",
+ CellID->710162,ExpressionUUID->"9946e97e-c5e7-4819-bea3-e20cc9ebe704"],
+
+Cell[BoxData["0.3124999999987922`"], "Output",
+ CellLabel->"Out[3]=",
+ CellID->710163,ExpressionUUID->"abae0875-101b-426d-92f1-00014bda9beb"]
+}, Open  ]]
+}, Closed]]
+}, Open  ]],
+
+Cell[BoxData[GridBox[{
+   {
+    DynamicBox[FEPrivate`ImportImage[
+      FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+       "RelatedFunction.png"]],
+     ImageSizeCache->{50., {26.47265625, 33.52734375}}], GridBox[{
+      {
+       StyleBox[
+        RowBox[{"See", " ", "Also"}], "SeeAlsoSection"]},
+      {Cell[TextData[{
+        Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["SMPrediction"]], "paclet:MaeliHelp/ref/SMPrediction", 
+           "MaeliHelp Package Symbol"},
+          "PackageLink",
+          BaseStyle->"InlineFormula"]], "InlineFormula",
+         FontFamily->"Source Sans Pro",ExpressionUUID->
+         "022defb4-e28e-4fcf-adc8-976367fc028e"],
+        "\[NonBreakingSpace]",
+        StyleBox[
+        "\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+         "InlineSeparator"],
+        " ",
+        Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["BuildLikelihood"]], 
+           "paclet:MaeliHelp/ref/BuildLikelihood", "MaeliHelp Package Symbol"},
+          "PackageLink",
+          BaseStyle->"InlineFormula"]], "InlineFormula",
+         FontFamily->"Source Sans Pro",ExpressionUUID->
+         "1e2f2e3b-690e-4be7-9b3a-ecb2783a16d7"],
+        "\[NonBreakingSpace]",
+        StyleBox[
+        "\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+         "InlineSeparator"],
+        " ",
+        Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["GetObservables"]], 
+           "paclet:MaeliHelp/ref/GetObservables", "MaeliHelp Package Symbol"},
+          
+          "PackageLink",
+          BaseStyle->"InlineFormula"]], "InlineFormula",
+         FontFamily->"Source Sans Pro",ExpressionUUID->
+         "17410a8a-5b6b-4286-8d19-f6ffe816e5ed"]
+       }], "SeeAlso",ExpressionUUID->"27f0f844-d8ce-4c0d-a468-723d3064473d"]}
+     }]}
+  }]], "SeeAlsoSection",ExpressionUUID->"2f3a056d-80ce-4073-8a74-\
+65d2861294a9"],
+
+Cell[BoxData[GridBox[{
+   {
+    DynamicBox[FEPrivate`ImportImage[
+      FrontEnd`FileName[{"Documentation", "FooterIcons"}, "RelatedGuide.png"]],
+     ImageSizeCache->{50., {26.47265625, 33.52734375}}], GridBox[{
+      {
+       StyleBox[
+        RowBox[{"Related", " ", "Guides"}], "MoreAboutSection"]},
+      {
+       RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["Maeli"]], "paclet:MaeliHelp/guide/Maeli"},
+          "RefLinkPlain",
+          BaseStyle->{"MoreAbout"}]], "MoreAbout",ExpressionUUID->
+         "85200a80-8ca3-48e7-915e-813fafbebaa3"]}]}
+     }]}
+  }]], "MoreAboutSection",ExpressionUUID->"fd15e626-9ad4-4361-a258-\
+d1a78636816d"],
+
+Cell[" ", "FooterCell",ExpressionUUID->"1212b990-c350-4856-b207-321c6255a2e5"]
+},
+Saveable->False,
+ScreenStyleEnvironment->"Working",
+WindowSize->{900, 830},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+WindowTitle->"BSMShift",
+Visible->True,
+TaggingRules->{
+ "ModificationHighlight" -> False, "ColorType" -> "", "LinkTrails" -> "", 
+  "ExampleCounter" -> 1, 
+  "Openers" -> {
+   "PrimaryExamplesSection" -> Open, "ExampleSection" -> {"0" -> Open}, 
+    "AllOptsTable" -> Closed}, "NewStyles" -> True, 
+  "CitationPopupData" -> $Failed, "ShowCitation" -> False, "HasOptions" -> 
+  True, "RootCaptions" -> "", "HeaderCoreAreaLink" -> {}, 
+  "Metadata" -> {
+   "built" -> "{2026, 12, 23, 13, 38, 27.335908}", 
+    "history" -> {"", "", "", ""}, "context" -> "Global`", 
+    "keywords" -> {
+     "BSMShift", "Maeli", "SMEFT", "Inspecting the data", "SMEFT shift", 
+      "predictions", "linear", "quadratic"}, "specialkeywords" -> {}, 
+    "tutorialcollectionlinks" -> {}, "index" -> True, "label" -> 
+    "Maeli Help Symbol", "language" -> "en", "paclet" -> "MaeliHelp", 
+    "status" -> "None", "summary" -> 
+    "BSMShift[obs] returns the stored BSM shift of an observable, one \
+polynomial per bin, the linear and quadratic parts apart. BSMShift[obs, opts] \
+chooses the perturbative order.", "synonyms" -> {}, "tabletags" -> {}, 
+    "title" -> "BSMShift", "titlemodifier" -> "", "metadescription" -> "", 
+    "windowtitle" -> "BSMShift", "type" -> "Symbol", "uri" -> 
+    "MaeliHelp/ref/BSMShift"}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "Reference.nb"],
+ExpressionUUID->"965b19c1-4e26-4ef1-b481-6c37538c8d5a"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[576, 21, 5171, 128, 70, "AnchorBarGrid",ExpressionUUID->"0e2d5951-962d-4f1a-b981-f7f2dee7a256",
+ CellID->1],
+Cell[5750, 151, 89, 0, 70, "ContextNameCell",ExpressionUUID->"046839b2-3209-4b61-bdfe-88646d04cd35"],
+Cell[CellGroupData[{
+Cell[5864, 155, 551, 14, 70, "ObjectNameGrid",ExpressionUUID->"07c62aea-25c0-4ad6-9d5b-dc4ac6da671d"],
+Cell[6418, 171, 1343, 35, 70, "Usage",ExpressionUUID->"8c747905-4769-4823-916c-6ef188a9a0d6",
+ CellID->710181]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7798, 211, 1443, 34, 70, "NotesSection",ExpressionUUID->"f51f62e2-cb00-4f4b-9438-f345359e3837",
+ CellGroupingRules->{"SectionGrouping", 50},
+ CellID->427734111],
+Cell[9244, 247, 382, 6, 70, "Notes",ExpressionUUID->"5e21c1f7-c113-4398-bd4e-cc3cabe48745",
+ CellID->710142],
+Cell[9629, 255, 269, 5, 70, "Notes",ExpressionUUID->"f51c59fc-dce4-45a8-adab-6247e89d59ae",
+ CellID->710143],
+Cell[9901, 262, 187, 4, 70, "Notes",ExpressionUUID->"b614f38e-37b7-473f-a091-bfab6a1755e3",
+ CellID->710144],
+Cell[10091, 268, 604, 12, 70, "3ColumnTableMod",ExpressionUUID->"04d17bd8-72aa-494f-8547-74d012edb22f",
+ CellID->710145],
+Cell[10698, 282, 231, 4, 70, "Notes",ExpressionUUID->"344ab5e1-d60a-4118-a321-7815ea959fb4",
+ CellID->710146]
+}, Closed]],
+Cell[10944, 289, 80, 0, 70, "PageDelimiter",ExpressionUUID->"78adc443-22d1-4609-b88c-e1c6b3709c7e"],
+Cell[CellGroupData[{
+Cell[11049, 293, 1401, 37, 70, "PrimaryExamplesSection",ExpressionUUID->"7bc2f8c4-3a61-4c7d-8f4e-57528a4b416d",
+ CellID->1299437068],
+Cell[12453, 332, 465, 14, 70, "Input",ExpressionUUID->"ce3be1d9-9b72-4726-9c2d-4f57b2bae9dc",
+ CellOpen->False,
+ CellID->507004],
+Cell[CellGroupData[{
+Cell[12943, 350, 1236, 31, 70, "ExampleSection",ExpressionUUID->"61e0d335-0a39-4ae1-9650-820a5ef198d0",
+ CellID->1877595533],
+Cell[14182, 383, 131, 1, 70, "ExampleText",ExpressionUUID->"d4c152d5-4917-4904-bb19-8a117c35f86c",
+ CellID->710147],
+Cell[CellGroupData[{
+Cell[14338, 388, 335, 10, 70, "Input",ExpressionUUID->"26d48c5b-2644-4379-95de-955ebe192af4",
+ CellID->710148],
+Cell[14676, 400, 3615, 92, 70, "Output",ExpressionUUID->"c909254e-7912-4d90-8acb-5e5dba9951ba",
+ CellID->710149]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[18340, 498, 1223, 31, 70, "ExampleSection",ExpressionUUID->"711c4fd5-3f32-4c33-84d0-b2f22a4fdc22",
+ CellID->710153],
+Cell[19566, 531, 154, 2, 70, "ExampleText",ExpressionUUID->"8f45a4eb-aa7d-4297-baee-4ea2a5ec0bf1",
+ CellID->710150],
+Cell[CellGroupData[{
+Cell[19745, 537, 409, 12, 70, "Input",ExpressionUUID->"1f3ee6c6-b74b-4e29-9fb5-eae89f4d7a8c",
+ CellID->710151],
+Cell[20157, 551, 124, 2, 70, "Output",ExpressionUUID->"4ed25404-d239-48c7-8bd1-4581351bcde0",
+ CellID->710152]
+}, Open  ]]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[20330, 559, 1225, 31, 70, "ExampleSection",ExpressionUUID->"90f508cc-f3c2-47c7-8b2c-882527c3c06e",
+ CellID->710158],
+Cell[CellGroupData[{
+Cell[21580, 594, 1237, 31, 70, "ExampleSubsection",ExpressionUUID->"3affd656-d0d3-416d-b013-f23c59eddb7c",
+ CellID->710157],
+Cell[22820, 627, 148, 1, 70, "ExampleText",ExpressionUUID->"a2fb270b-1cd7-49e9-b4c6-d80608c1213a",
+ CellID->710154],
+Cell[CellGroupData[{
+Cell[22993, 632, 637, 19, 70, "Input",ExpressionUUID->"89545ad2-48a3-4149-9eb6-85e8299adfe7",
+ CellID->710155],
+Cell[23633, 653, 169, 4, 70, "Output",ExpressionUUID->"42c24954-3f1e-41b2-a1dc-353d35985915",
+ CellID->710156]
+}, Open  ]]
+}, Closed]]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[23863, 664, 1230, 31, 70, "ExampleSection",ExpressionUUID->"41623ddf-223c-4f91-8269-3357e14ac6b9",
+ CellID->710164],
+Cell[25096, 697, 167, 3, 70, "ExampleText",ExpressionUUID->"0adcdbd0-c3a4-42e0-b686-a3b362f55d9d",
+ CellID->710159],
+Cell[25266, 702, 444, 12, 70, "Input",ExpressionUUID->"356be98b-a76c-4429-a5d5-c2e954f61c15",
+ CellID->710160],
+Cell[25713, 716, 722, 21, 70, "Input",ExpressionUUID->"8a81459b-7539-4184-b14e-611073fe0c78",
+ CellID->710161],
+Cell[CellGroupData[{
+Cell[26460, 741, 370, 11, 70, "Input",ExpressionUUID->"9946e97e-c5e7-4819-bea3-e20cc9ebe704",
+ CellID->710162],
+Cell[26833, 754, 141, 2, 70, "Output",ExpressionUUID->"abae0875-101b-426d-92f1-00014bda9beb",
+ CellID->710163]
+}, Open  ]]
+}, Closed]]
+}, Open  ]],
+Cell[27013, 761, 1931, 51, 70, "SeeAlsoSection",ExpressionUUID->"2f3a056d-80ce-4073-8a74-65d2861294a9"],
+Cell[28947, 814, 711, 18, 70, "MoreAboutSection",ExpressionUUID->"fd15e626-9ad4-4361-a258-d1a78636816d"],
+Cell[29661, 834, 78, 0, 70, "FooterCell",ExpressionUUID->"1212b990-c350-4856-b207-321c6255a2e5"]
+}
+]
+*)
+
+(* End of internal cache information *)

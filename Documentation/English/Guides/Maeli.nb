@@ -1,0 +1,1506 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     58959,       1497]
+NotebookOptionsPosition[     47851,       1282]
+NotebookOutlinePosition[     49692,       1325]
+CellTagsIndexPosition[     49649,       1322]
+WindowTitle->Maeli
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[GridBox[{
+   {GridBox[{
+      {
+       ItemBox[Cell[BoxData[
+         RowBox[{
+          TemplateBox[{12},
+           "Spacer1"], Cell["MAELI HELP GUIDE", "PacletNameCell",
+           TextAlignment->Center,ExpressionUUID->
+           "5b17a0e0-b098-4e20-9371-59c9a128d0b9"], 
+          TemplateBox[{8},
+           "Spacer1"]}]],
+         TextAlignment->Center,ExpressionUUID->
+         "fafc992f-73af-49d2-a75b-200e26522cd6"],
+        Background->LightDarkSwitched[
+          RGBColor[0.85098, 0.396078, 0]],
+        ItemSize->Full], ""}
+     },
+     GridBoxAlignment->{"Rows" -> {{Center}}},
+     GridBoxItemSize->{"Columns" -> {Full, 
+         Scaled[0.02]}, "Rows" -> {{2.5}}}], Cell[TextData[{
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "Functions",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "5ca5913d-9465-41a1-8dc4-d45e2c41e412"]
+         }],ExpressionUUID->"1cbed46a-8297-4e57-90f5-7712c6828bae"],
+         StripOnInput->False],{
+        StyleBox["\"AddPriors\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/AddPriors"], 
+         StyleBox["\"BoundTable\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/BoundTable"], 
+         StyleBox["\"BSMShift\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/BSMShift"], 
+         StyleBox[
+          "\"BuildLikelihood\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/BuildLikelihood"], 
+         StyleBox[
+          "\"BuildPullTable\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/BuildPullTable"], 
+         StyleBox[
+          "\"Chi2Function\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/Chi2Function"], 
+         StyleBox[
+          "\"Chi2Gradient\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/Chi2Gradient"], 
+         StyleBox["\"Chi2Hessian\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/Chi2Hessian"], 
+         StyleBox[
+          "\"Chi2QuadraticForm\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/Chi2QuadraticForm"], 
+         StyleBox["\"Chi2Slice\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/Chi2Slice"], 
+         StyleBox[
+          "\"ConstrainingObs\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/ConstrainingObs"], 
+         StyleBox["\"DeltaChi2\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/DeltaChi2"], 
+         StyleBox[
+          "\"DeltaChi2Plot\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/DeltaChi2Plot"], 
+         StyleBox[
+          "\"EvalPullTable\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/EvalPullTable"], 
+         StyleBox[
+          "\"ExportLikelihood\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/ExportLikelihood"], 
+         StyleBox[
+          "\"FlavorInvariants\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/FlavorInvariants"], 
+         StyleBox["\"FlavorRules\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/FlavorRules"], 
+         StyleBox["\"FlavorSU\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/FlavorSU"], 
+         StyleBox[
+          "\"FlavorSymmetry\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/FlavorSymmetry"], 
+         StyleBox["\"FlavorU\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/FlavorU"], 
+         StyleBox["\"FlavorU1\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/FlavorU1"], 
+         StyleBox["\"FromWCxf\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/FromWCxf"], 
+         StyleBox[
+          "\"GetObservables\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/GetObservables"], 
+         StyleBox[
+          "\"HessianMarginalize\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/HessianMarginalize"], 
+         StyleBox[
+          "\"ImportLikelihood\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/ImportLikelihood"], 
+         StyleBox[
+          "\"ImposeFlavorSymmetry\"", "SeeAlsoRelated", StripOnInput -> 
+           False] :> Documentation`HelpLookup[
+          "paclet:MaeliHelp/ref/ImposeFlavorSymmetry"], 
+         StyleBox[
+          "\"LikelihoodObject\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/LikelihoodObject"], 
+         StyleBox["\"loadClasses\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/loadClasses"], 
+         StyleBox["\"loadEras\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/loadEras"], 
+         StyleBox[
+          "\"MaeliBasisMatrix\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/MaeliBasisMatrix"], 
+         StyleBox[
+          "\"MaeliChangeBasis\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/MaeliChangeBasis"], 
+         StyleBox[
+          "\"MaeliCheckForUpdate\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/MaeliCheckForUpdate"],
+          StyleBox[
+          "\"MaeliEvolve\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/MaeliEvolve"], 
+         StyleBox[
+          "\"MaeliEvolveInfo\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/MaeliEvolveInfo"], 
+         StyleBox[
+          "\"MaeliEvolveMatrix\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/MaeliEvolveMatrix"], 
+         StyleBox[
+          "\"MaeliEvolveScaleFunction\"", "SeeAlsoRelated", StripOnInput -> 
+           False] :> Documentation`HelpLookup[
+          "paclet:MaeliHelp/ref/MaeliEvolveScaleFunction"], 
+         StyleBox[
+          "\"MaeliFunction\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/MaeliFunction"], 
+         StyleBox[
+          "\"MaeliSMCoupling\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/MaeliSMCoupling"], 
+         StyleBox[
+          "\"MergeLikelihoods\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/MergeLikelihoods"], 
+         StyleBox[
+          "\"ObservableLabel\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/ObservableLabel"], 
+         StyleBox[
+          "\"PrintDatasetSummary\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/PrintDatasetSummary"],
+          StyleBox[
+          "\"PrintObservables\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/PrintObservables"], 
+         StyleBox[
+          "\"SingleOperatorBounds\"", "SeeAlsoRelated", StripOnInput -> 
+           False] :> Documentation`HelpLookup[
+          "paclet:MaeliHelp/ref/SingleOperatorBounds"], 
+         StyleBox[
+          "\"SMInputPriorsFCCee\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/SMInputPriorsFCCee"], 
+         StyleBox[
+          "\"SMInputPriorsPDG2025\"", "SeeAlsoRelated", StripOnInput -> 
+           False] :> Documentation`HelpLookup[
+          "paclet:MaeliHelp/ref/SMInputPriorsPDG2025"], 
+         StyleBox[
+          "\"SMInputShifts\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/SMInputShifts"], 
+         StyleBox[
+          "\"SMInputsPDG2025\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/SMInputsPDG2025"], 
+         StyleBox["\"SMP\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/SMP"], 
+         StyleBox[
+          "\"SMPrediction\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/SMPrediction"], 
+         StyleBox["\"ToWCxf\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/ref/ToWCxf"]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"GuideFunction"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "ab8033c0-5a7d-4359-ad73-0f2702740bbc"],
+     "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "Tech Notes",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "d5a3f848-ea27-4947-8c1e-8821dc53c1f2"]
+         }],ExpressionUUID->"be5b27ec-053c-4a97-b0f1-5c5f4b43a968"],
+         StripOnInput->False],{
+        "\"Your first SMEFT fit\"" :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/tutorial/FirstFit"], 
+         "\"Comparing LEP and FCC-ee sensitivity\"" :> 
+         Documentation`HelpLookup[
+          "paclet:MaeliHelp/tutorial/PoleProjections"], 
+         "\"Constraining a UV model\"" :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/tutorial/ModelLimit"], 
+         "\"Profiling Standard Model inputs\"" :> 
+         Documentation`HelpLookup["paclet:MaeliHelp/tutorial/ProfileInputs"]},
+        
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"GuideTutorial"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "5546deb7-ca05-4b29-a829-850d4b42d47e"],
+     "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
+\[ThickSpace]",
+     Cell[BoxData[
+      TagBox[
+       ActionMenuBox[
+        FrameBox[Cell[TextData[{
+          "URL",
+          " ",
+          Cell[BoxData[
+           GraphicsBox[
+            {GrayLevel[0.66667], Thickness[0.13], 
+             LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]},
+            AspectRatio->1,
+            ImageSize->20,
+            PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
+           "dc0221c5-a740-4173-bf38-d194d09b8286"]
+         }],ExpressionUUID->"4f948b71-c255-4ff1-a0a6-deb0422c236a"],
+         StripOnInput->False],{
+        "\"MaeliHelp/guide/Maeli\"" :> None, 
+         "\"Copy Wolfram Documentation Center URL\"" :> 
+         CopyToClipboard["MaeliHelp/guide/Maeli"], Delimiter, 
+         "\"Copy web URL\"" :> 
+         Module[{DocumentationSearch`Private`nb$}, 
+           DocumentationSearch`Private`nb$ = 
+            NotebookPut[
+             Notebook[{
+               Cell[BoxData[
+                 MakeBoxes[
+                  Hyperlink[
+                   "http://reference.wolfram.com/language/MaeliHelp/guide/\
+Maeli.html"], StandardForm]], "Input", TextClipboardType -> "PlainText"]}, 
+               Visible -> False]]; 
+           SelectionMove[DocumentationSearch`Private`nb$, All, Notebook]; 
+           FrontEndTokenExecute[DocumentationSearch`Private`nb$, "Copy"]; 
+           NotebookClose[DocumentationSearch`Private`nb$]; Null], 
+         "\"Go to web URL\"" :> 
+         FrontEndExecute[{
+           NotebookLocate[{
+             URL[If[TrueQ[False], 
+                 "http://reference.wolfram.com/system-modeler/", 
+                 "http://reference.wolfram.com/language/"] <> 
+               "MaeliHelp/guide/Maeli" <> ".html"], None}]}]},
+        Appearance->None,
+        MenuAppearance->Automatic,
+        MenuStyle->"URLMenu"],
+       MouseAppearanceTag["LinkHand"]]],
+      LineSpacing->{1.4, 0},ExpressionUUID->
+      "9058c3aa-832c-439a-844d-36f9a84d5385"]
+    }], "AnchorBar",
+     CacheGraphics->False,ExpressionUUID->
+     "227550d3-b855-4723-9520-bbcf77ddedc2"]}
+  }]], "AnchorBarGrid",
+ CellID->1,ExpressionUUID->"0e73a441-bb4f-41a4-abe1-6a77a90c600a"],
+
+Cell[CellGroupData[{
+
+Cell["Maeli", "GuideTitle",
+ CellID->890065,ExpressionUUID->"db80e05f-6e36-4df8-89a1-af25bd401a44"],
+
+Cell["\<\
+Maeli builds \[Chi]\.b2 likelihoods of SMEFT Wilson coefficients from \
+electroweak and collider data. A first fit takes four steps: select data with \
+GetObservables, build the likelihood with BuildLikelihood, find limits with \
+SingleOperatorBounds or BoundTable, and draw regions with DeltaChi2Plot. The \
+worked analyses go through these steps.\
+\>", "GuideAbstract",
+ CellID->890066,ExpressionUUID->"0d24e794-56fd-4735-8b5a-d2c063e4205d"],
+
+Cell["\<\
+These pages describe Maeli 0.5.0; the saved results need its complete \
+release. Wilson coefficients are dimensionless, with a reference scale of 1 \
+TeV. The scales of the running are in GeV.\
+\>", "GuideAbstract",
+ CellID->890067,ExpressionUUID->"a41eb040-fc4b-4645-8f18-7d62fc242170"],
+
+Cell["\t", "GuideDelimiterSubsection",ExpressionUUID->"fc13e844-7ce3-4be6-a1ac-6db45ee95a62"],
+
+Cell[CellGroupData[{
+
+Cell["Worked analyses", "GuideFunctionsSubsection",
+ CellID->890069,ExpressionUUID->"f24352b3-51b0-45e0-9aae-40bbd1ec168b"],
+
+Cell[TextData[ButtonBox["Your first SMEFT fit",
+ BaseStyle->"Link",
+ ButtonData->"paclet:MaeliHelp/tutorial/FirstFit"]], "GuideText",
+ CellID->890070,ExpressionUUID->"64053830-7108-4e61-a8ad-f73779206adc"],
+
+Cell[TextData[ButtonBox["Comparing LEP and FCC-ee sensitivity",
+ BaseStyle->"Link",
+ ButtonData->"paclet:MaeliHelp/tutorial/PoleProjections"]], "GuideText",
+ CellID->890071,ExpressionUUID->"418143c5-21f5-455a-9e10-ed2d5270065e"],
+
+Cell[TextData[ButtonBox["Constraining a UV model",
+ BaseStyle->"Link",
+ ButtonData->"paclet:MaeliHelp/tutorial/ModelLimit"]], "GuideText",
+ CellID->890072,ExpressionUUID->"ebc6ba0c-9a1e-4259-8d5d-237b827ae6dd"],
+
+Cell[TextData[ButtonBox["Profiling Standard Model inputs",
+ BaseStyle->"Link",
+ ButtonData->"paclet:MaeliHelp/tutorial/ProfileInputs"]], "GuideText",
+ CellID->890073,ExpressionUUID->"2dc1e9fa-58d8-4a77-b1e2-9e931857fef4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Selecting measurements", "GuideFunctionsSubsection",
+ CellID->890001,ExpressionUUID->"2d587153-0e7b-4b79-9a4d-5d99669a3b82"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["GetObservables"]], "paclet:MaeliHelp/ref/GetObservables", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "6d1a391d-9130-4597-b565-27c3a2e3317c"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " selects measurement blocks for the requested era"
+}], "GuideText",
+ CellID->890002,ExpressionUUID->"d3f52638-9758-4038-8b28-3878ac8f34b5"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BuildLikelihood"]], "paclet:MaeliHelp/ref/BuildLikelihood", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "6e169b38-2056-472c-b6e0-58cd34a6dcd8"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " builds a correlated likelihood from measurement blocks"
+}], "GuideText",
+ CellID->890003,ExpressionUUID->"a60277a6-54dc-4f5f-bef7-8e5b3b86c620"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Intervals and confidence regions", "GuideFunctionsSubsection",
+ CellID->890004,ExpressionUUID->"55e0881f-2cf4-4f12-b724-72bd78f58842"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SingleOperatorBounds"]], 
+    "paclet:MaeliHelp/ref/SingleOperatorBounds", "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "1c72964c-ce77-4daf-bf2c-8d140137d89e"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " returns the edges of the bound on each variable, varied on its own, with \
+the scale in TeV and the observable at each edge (for a disjoint allowed set, \
+\"Details\" -> True lists the allowed intervals)"
+}], "GuideText",
+ CellID->890005,ExpressionUUID->"8146c1c5-fe39-4a90-84aa-d055a8552454"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BoundTable"]], "paclet:MaeliHelp/ref/BoundTable", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "efdb3db3-d7b8-48bd-be20-00d36c6c8cc3"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " tabulates the limit on each variable, varied on its own, strongest first"
+}], "GuideText",
+ CellID->890006,ExpressionUUID->"15db1eec-505e-40c2-bfa8-08076425ac7e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["HessianMarginalize"]], 
+    "paclet:MaeliHelp/ref/HessianMarginalize", "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "696195d9-8860-4dcb-b4e9-e7c3dc7f8f2f"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the bounds on every coefficient of a Gaussian likelihood, each with \
+the others marginalized"
+}], "GuideText",
+ CellID->890007,ExpressionUUID->"2efb209b-334b-40da-b5fc-28a91b4a0c3c"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DeltaChi2"]], "paclet:MaeliHelp/ref/DeltaChi2", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "1f384ca3-90c3-45cd-802e-e2db7e5c4c30"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " returns the minimum and the increase of \[Chi]\.b2 above it in the plane \
+of two variables"
+}], "GuideText",
+ CellID->890008,ExpressionUUID->"064dd937-c380-4bf0-b8e8-075b9b20c733"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["DeltaChi2Plot"]], "paclet:MaeliHelp/ref/DeltaChi2Plot", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "0291a7ef-53b8-4dfb-b3a6-e34d04d878a6"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " draws the allowed region in the plane of two variables"
+}], "GuideText",
+ CellID->890009,ExpressionUUID->"a2e92091-d888-415a-b4c7-1eafa415926a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Evaluating a likelihood", "GuideFunctionsSubsection",
+ CellID->890010,ExpressionUUID->"3a5737d1-6e31-4e6d-ad60-a4acf438b274"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Chi2Function"]], "paclet:MaeliHelp/ref/Chi2Function", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "bffb3ad7-4b2c-416c-843b-bf08ea7741dc"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the value of \[Chi]\.b2 at point, where point lists one number for \
+each of the variables vars"
+}], "GuideText",
+ CellID->890011,ExpressionUUID->"1c420f93-dedd-43fe-bb05-6796eb4afaed"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Chi2Gradient"]], "paclet:MaeliHelp/ref/Chi2Gradient", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "54011350-a0a4-4874-bb3d-6a76472ca6c6"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the gradient of \[Chi]\.b2 with respect to vars at point, where \
+point lists one number for each of the variables vars"
+}], "GuideText",
+ CellID->890012,ExpressionUUID->"ee402bea-4d77-4e6c-8627-a3fb5a3035cd"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Chi2Hessian"]], "paclet:MaeliHelp/ref/Chi2Hessian", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "fc7daab3-55ae-484e-8dbd-ca1089e6bcab"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the Hessian matrix of \[Chi]\.b2 with respect to vars at point, \
+where point lists one number for each of the variables vars"
+}], "GuideText",
+ CellID->890013,ExpressionUUID->"d14573ca-b589-4111-974e-0b021eb5ee9e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Chi2Slice"]], "paclet:MaeliHelp/ref/Chi2Slice", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "0ab7f3f8-6c9e-48b1-9274-06b6178bf50d"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives \[Chi]\.b2 as an expression in the listed variables, with all other \
+coordinates at zero"
+}], "GuideText",
+ CellID->890014,ExpressionUUID->"ddaede32-f131-4bb5-9027-aafc3ff74616"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["Chi2QuadraticForm"]], "paclet:MaeliHelp/ref/Chi2QuadraticForm",
+     "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "12d1d6ed-5c6d-4134-84dd-0a30a3d28aa1"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " writes \[Chi]\.b2 as a quadratic form in all variables of the likelihood"
+}], "GuideText",
+ CellID->890015,ExpressionUUID->"abe952f0-aabc-4b27-b34a-c552d599ba4a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Inspecting the data", "GuideFunctionsSubsection",
+ CellID->890016,ExpressionUUID->"52aeaf2b-1738-4a72-8596-b78b6470261f"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["PrintObservables"]], "paclet:MaeliHelp/ref/PrintObservables", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "84244fc7-1c09-430b-8d4c-b2288580c9f1"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " prints the measurement blocks grouped by era, class and subclass"
+}], "GuideText",
+ CellID->890017,ExpressionUUID->"64deb284-91b9-4c72-863c-7c29738cd7aa"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["PrintDatasetSummary"]], 
+    "paclet:MaeliHelp/ref/PrintDatasetSummary", "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "6b752eed-c2c0-4cb1-b039-de3546a38af7"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " prints a census of the data available in this kernel"
+}], "GuideText",
+ CellID->890018,ExpressionUUID->"c643c55d-821d-454c-9b03-f6bb141b1e5c"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SMPrediction"]], "paclet:MaeliHelp/ref/SMPrediction", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "5bfc7732-6db3-4306-a9b5-4544a66e953c"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " returns the Standard Model prediction of an observable, one value per bin"
+}], "GuideText",
+ CellID->890019,ExpressionUUID->"675e2e05-8059-4077-9763-08872f994e9e"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BSMShift"]], "paclet:MaeliHelp/ref/BSMShift", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "7adbd4ed-5b4a-43f7-a29a-3f474fb85ba8"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " returns the stored BSM shift of an observable, one polynomial per bin, the \
+linear and quadratic parts apart"
+}], "GuideText",
+ CellID->890020,ExpressionUUID->"2045b917-9539-4472-b7ca-81af07ef5c5c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Pulls and diagnostics", "GuideFunctionsSubsection",
+ CellID->890021,ExpressionUUID->"3a967f34-f121-47ef-95a2-4d457d0c92ce"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ObservableLabel"]], "paclet:MaeliHelp/ref/ObservableLabel", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "f679673a-ea1f-4648-8f7c-adc88b4c6a2b"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the typeset label of the observable named by the string obs"
+}], "GuideText",
+ CellID->890022,ExpressionUUID->"5a513b74-456b-4948-a2b0-d949332bd105"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["BuildPullTable"]], "paclet:MaeliHelp/ref/BuildPullTable", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "4fc7f66c-cbd6-427e-b243-16fb5a72d118"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " adds the pull rows to a likelihood built without them"
+}], "GuideText",
+ CellID->890023,ExpressionUUID->"45a21552-044a-4919-b451-df24d270cfe2"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["EvalPullTable"]], "paclet:MaeliHelp/ref/EvalPullTable", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "dbb68a9d-e14e-4529-aca3-473f96f62079"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " lists the pull rows at the point, the row whose \[Chi]\.b2 rises most from \
+the SM point first"
+}], "GuideText",
+ CellID->890024,ExpressionUUID->"c9524c4a-0406-4127-950c-20628e26f882"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ConstrainingObs"]], "paclet:MaeliHelp/ref/ConstrainingObs", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "a656241e-011c-471d-907d-ce150369d282"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " returns the label and experiment of the observable whose \[Chi]\.b2 rises \
+most from the SM point"
+}], "GuideText",
+ CellID->890025,ExpressionUUID->"65a084b7-8b23-437f-8794-2f4dcc2c6964"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Working with fits", "GuideFunctionsSubsection",
+ CellID->890026,ExpressionUUID->"ac2fa5aa-ce0b-4825-a1ac-0d65bf17a76a"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["LikelihoodObject"]], "paclet:MaeliHelp/ref/LikelihoodObject", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "062b67be-37c2-48d7-a22f-90893ec0a0f3"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " represents a selection of measurements, its \[Chi]\.b2 and the options \
+used to build it"
+}], "GuideText",
+ CellID->890027,ExpressionUUID->"3e920893-a0f4-4d79-9af6-b2a73214b736"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MaeliFunction"]], "paclet:MaeliHelp/ref/MaeliFunction", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "854aeca5-2680-449c-af97-61a95d09a785"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " is the numerical function that Chi2Function and Chi2Gradient return when \
+no point is given, and Chi2Hessian when the Hessian depends on the point"
+}], "GuideText",
+ CellID->890028,ExpressionUUID->"0e5a2b84-daa2-4ee5-83aa-d38c5616e25a"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MergeLikelihoods"]], "paclet:MaeliHelp/ref/MergeLikelihoods", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "59aa23a2-81be-43e9-8f44-9e2e32182151"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " adds the \[Chi]\.b2 of a list of likelihoods"
+}], "GuideText",
+ CellID->890029,ExpressionUUID->"7d0c2c10-6665-451f-a4cc-736720c5dbe5"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["AddPriors"]], "paclet:MaeliHelp/ref/AddPriors", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "638bf7c8-f2bc-4590-8b52-3904e4d72a9f"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " adds independent Gaussian penalties to a likelihood"
+}], "GuideText",
+ CellID->890030,ExpressionUUID->"6942bf6f-e621-4e26-b80f-85125e8ea2e5"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SMP"]], "paclet:MaeliHelp/ref/SMP", "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "40d031c9-48a3-41ad-b5e8-882ea997a37e"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " denotes a Standard Model input or its fractional shift"
+}], "GuideText",
+ CellID->890031,ExpressionUUID->"5f8ee13d-99f1-4060-b285-a33901fa9f4d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Saving and restoring fits", "GuideFunctionsSubsection",
+ CellID->890032,ExpressionUUID->"9cf5c41d-e269-4224-a41d-a18c00bfd438"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ExportLikelihood"]], "paclet:MaeliHelp/ref/ExportLikelihood", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "47119256-63b8-4547-bc6b-9feefa4a4316"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " saves a likelihood, with its recorded settings, to a file"
+}], "GuideText",
+ CellID->890033,ExpressionUUID->"269af81c-da5f-4675-902e-580e507653ca"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ImportLikelihood"]], "paclet:MaeliHelp/ref/ImportLikelihood", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "a7f03b5a-d1d1-46c9-9350-264d532f89e5"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " reads a likelihood saved with ExportLikelihood"
+}], "GuideText",
+ CellID->890034,ExpressionUUID->"968f662e-f1ec-47f4-9670-64b873fa65eb"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Standard Model inputs and priors", "GuideFunctionsSubsection",
+ CellID->890035,ExpressionUUID->"7e10e112-1672-47c3-b036-2ec84aed2d9b"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SMInputsPDG2025"]], "paclet:MaeliHelp/ref/SMInputsPDG2025", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "bd1d61cc-0107-470c-9d87-9298a873b96b"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the reference values of the five SM inputs, as replacement rules"
+}], "GuideText",
+ CellID->890036,ExpressionUUID->"d503275b-a194-4196-83f6-e0285a419a03"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SMInputShifts"]], "paclet:MaeliHelp/ref/SMInputShifts", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "47b1c1b5-0133-4e64-8220-4a6345318ec5"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " lists the five fractional SM input coordinates in their standard order"
+}], "GuideText",
+ CellID->890037,ExpressionUUID->"3109ea4d-9460-4442-b347-ecc371f39014"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SMInputPriorsPDG2025"]], 
+    "paclet:MaeliHelp/ref/SMInputPriorsPDG2025", "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "6f866d1b-192a-4036-ae21-48ad45a77ea2"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the fractional widths, at one standard deviation, of priors on the \
+SM inputs for current fits (PDG 2025)"
+}], "GuideText",
+ CellID->890038,ExpressionUUID->"ad2738cd-df01-4c00-a431-5ecc040766e1"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["SMInputPriorsFCCee"]], 
+    "paclet:MaeliHelp/ref/SMInputPriorsFCCee", "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "afbb185b-ec1d-4586-aef4-581cc357733b"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the fractional widths, at one standard deviation, of priors on the \
+SM inputs for FCC-ee projections"
+}], "GuideText",
+ CellID->890039,ExpressionUUID->"be8259c6-ab2e-4450-82e2-edb95d00a270"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Evolution and basis conventions", "GuideFunctionsSubsection",
+ CellID->890040,ExpressionUUID->"7639736a-6a0d-4d11-9a35-10773bee6f88"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MaeliEvolve"]], "paclet:MaeliHelp/ref/MaeliEvolve", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "6787cb4b-e22b-45ea-a946-bdae0bcbeb7a"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " expresses a coefficient at the final scale in terms of coefficients at the \
+initial scale"
+}], "GuideText",
+ CellID->890041,ExpressionUUID->"8b8a27d3-540e-4373-901c-199ade56af8a"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MaeliEvolveMatrix"]], "paclet:MaeliHelp/ref/MaeliEvolveMatrix",
+     "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "bf281b16-24eb-49fd-b9b4-181d85b2bfcd"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " returns the matrix that gives the target coefficients at the final scale \
+from the coefficients at the initial scale"
+}], "GuideText",
+ CellID->890042,ExpressionUUID->"0be6d1a1-b1c6-4caa-800a-4d6ccd266a83"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MaeliEvolveScaleFunction"]], 
+    "paclet:MaeliHelp/ref/MaeliEvolveScaleFunction", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "12e44acc-7ec6-45e0-9747-3e5c8a1a21e6"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " is a numerical function f of the scale in GeV, returned by \
+MaeliSMCoupling[name]; MaeliEvolveMatrix with a symbolic initial scale \[Mu] \
+gives f[\[Mu]]"
+}], "GuideText",
+ CellID->890043,ExpressionUUID->"7102d8eb-0698-4f57-bcec-f1f6127db9fb"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MaeliSMCoupling"]], "paclet:MaeliHelp/ref/MaeliSMCoupling", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "893a8ee3-c18c-4558-bb1d-c67ae56478fe"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " evaluates a Standard Model coupling on the trajectory used for Maeli \
+evolution"
+}], "GuideText",
+ CellID->890044,ExpressionUUID->"d89308db-0cb0-4c43-9f44-10f50d90597a"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MaeliEvolveInfo"]], "paclet:MaeliHelp/ref/MaeliEvolveInfo", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "ac13776e-cde0-48f2-bb59-c2aa97881d41"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " describes the installed data of the running: loop orders, range of scales \
+and more"
+}], "GuideText",
+ CellID->890045,ExpressionUUID->"ae54ba99-1241-4e76-a549-3c710a23b700"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MaeliBasisMatrix"]], "paclet:MaeliHelp/ref/MaeliBasisMatrix", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "6e135120-73b0-40b5-821e-60fad58a275e"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " returns the matrix of the change of basis at the scale \[Mu] in GeV"
+}], "GuideText",
+ CellID->890046,ExpressionUUID->"382ce016-d0e2-4212-b0ff-71f06ea38aba"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MaeliChangeBasis"]], "paclet:MaeliHelp/ref/MaeliChangeBasis", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "d1a27c98-e8bb-4c89-980e-9dfb1c0db642"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " converts coefficient values to the other basis at the scale \[Mu] in GeV"
+}], "GuideText",
+ CellID->890047,ExpressionUUID->"a51d3470-6c9b-4fa4-a719-9f6e27de763d"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FromWCxf"]], "paclet:MaeliHelp/ref/FromWCxf", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "7c2b192e-2ded-49c7-aa43-613e4033d7a2"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " converts values of Wilson coefficients from the WCxf convention to the \
+symmetric convention of Maeli"
+}], "GuideText",
+ CellID->890048,ExpressionUUID->"b057f5da-cd1c-47b8-93c9-3df0c6b2d49c"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ToWCxf"]], "paclet:MaeliHelp/ref/ToWCxf", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "ee3b35fa-fc7f-43fb-812d-beba415c90ee"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " converts values of Wilson coefficients from the symmetric convention of \
+Maeli to the WCxf convention"
+}], "GuideText",
+ CellID->890049,ExpressionUUID->"550c9647-03ca-4663-bf1f-a304070c481d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Flavor symmetries", "GuideFunctionsSubsection",
+ CellID->890050,ExpressionUUID->"d15ad203-35b4-4ced-b9cf-1f276d6dc65b"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FlavorSymmetry"]], "paclet:MaeliHelp/ref/FlavorSymmetry", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "e20aec52-dafa-4248-bff5-5e8425a0289a"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the list of flavor symmetry factors of a preset"
+}], "GuideText",
+ CellID->890051,ExpressionUUID->"1c4a9d15-53ac-4388-8632-1dc19eb03567"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FlavorInvariants"]], "paclet:MaeliHelp/ref/FlavorInvariants", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "752d1b96-e188-4813-95a2-eaf561232cdf"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " describes a symmetry, given by name or as a list of factors: its \
+parameters, factors, counts and tensors"
+}], "GuideText",
+ CellID->890052,ExpressionUUID->"ef1a4181-34b6-494b-aade-c802c0f79372"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FlavorRules"]], "paclet:MaeliHelp/ref/FlavorRules", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "e8cbc715-a3bd-48cc-aa09-3e33e9b5f9d2"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the rules that express every coefficient component in the parameters \
+of the symmetry"
+}], "GuideText",
+ CellID->890053,ExpressionUUID->"5e721d9a-3605-44c2-941a-1bb4a1c9b2d4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["ImposeFlavorSymmetry"]], 
+    "paclet:MaeliHelp/ref/ImposeFlavorSymmetry", "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "08acb49f-7f37-41cf-8833-1c6ad000206f"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " rewrites a likelihood in the CP-even parameters of a flavor symmetry"
+}], "GuideText",
+ CellID->890054,ExpressionUUID->"54af3712-1d87-43b2-91dc-494a84c875c4"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FlavorU"]], "paclet:MaeliHelp/ref/FlavorU", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "d10fd913-9647-4949-9f6d-5fa333ee782f"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " is a unitary flavor symmetry acting on the listed generations of a field"
+}], "GuideText",
+ CellID->890055,ExpressionUUID->"4297fe34-a0c4-4533-910b-1d93fe97323c"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FlavorSU"]], "paclet:MaeliHelp/ref/FlavorSU", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "887cda9a-8a56-497e-a90d-6c70c3c4f4a3"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " is a special unitary flavor symmetry acting on two or three generations of \
+a field"
+}], "GuideText",
+ CellID->890056,ExpressionUUID->"56d5db2e-e5f0-411c-a485-b9961ac431e8"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["FlavorU1"]], "paclet:MaeliHelp/ref/FlavorU1", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "339bf19d-6a8a-4f49-b6c1-c63ecf36f1a4"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " is a phase symmetry, given by the charges of fields and generations"
+}], "GuideText",
+ CellID->890057,ExpressionUUID->"1f78deb5-7fa1-451a-a5fc-df17ddc2dea4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Loading and numerical settings", "GuideFunctionsSubsection",
+ CellID->890058,ExpressionUUID->"fbf3175e-d56b-4e1b-8a67-c84a2bcdb4bd"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["$MaeliVersion"]], "paclet:MaeliHelp/ref/$MaeliVersion", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "d59dc082-9661-42c2-8d61-06a3c488dc71"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " gives the version of the loaded Maeli package"
+}], "GuideText",
+ CellID->890059,ExpressionUUID->"96091c51-9a47-4052-8a14-0dc6de520c1d"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["$SymbolicChi2MaxTerms"]], 
+    "paclet:MaeliHelp/ref/$SymbolicChi2MaxTerms", "MaeliHelp Package Symbol"},
+   
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "f047a52e-dccb-4c45-afcb-3a28dfefce2a"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " is the largest number of terms for which BuildLikelihood writes the \
+symbolic \[Chi]\.b2 by default"
+}], "GuideText",
+ CellID->890060,ExpressionUUID->"6204aab5-84d4-4f4e-b3ef-5978e5adddeb"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["$ScaleArrayMaxBytes"]], 
+    "paclet:MaeliHelp/ref/$ScaleArrayMaxBytes", "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "94da52ae-a0c4-41ae-a0a5-ae97f93c02ae"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " limits the memory kept for the running of a likelihood whose high scale is \
+a symbol"
+}], "GuideText",
+ CellID->890061,ExpressionUUID->"c4b52a55-58e2-4c06-9294-2daea342e054"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["loadEras"]], "paclet:MaeliHelp/ref/loadEras", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "268dbbcf-c210-4027-9cc2-7ad863c84d06"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " selects the eras to load when evaluating Maeli.m"
+}], "GuideText",
+ CellID->890062,ExpressionUUID->"3cfed380-c84a-4712-b287-4ad7998ff83f"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["loadClasses"]], "paclet:MaeliHelp/ref/loadClasses", 
+    "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "1689a448-465b-47b7-8349-45bf2b14c0e1"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " selects the classes of data that Maeli.m loads"
+}], "GuideText",
+ CellID->890063,ExpressionUUID->"9e206769-00cd-4e2f-bfa4-5b00cc2b9069"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  TemplateBox[{
+    Cell[
+     TextData["MaeliCheckForUpdate"]], 
+    "paclet:MaeliHelp/ref/MaeliCheckForUpdate", "MaeliHelp Package Symbol"},
+   "PackageLink",
+   BaseStyle->"InlineFunctionSans"]], "InlineFunctionSans",ExpressionUUID->
+  "002c9baf-6ae7-4b5d-82ae-b50b144ce84c"],
+ " ",
+ StyleBox["\[LongDash]", "GuideEmDash"],
+ " compares the loaded version of Maeli with the current release and offers \
+to install it"
+}], "GuideText",
+ CellID->890064,ExpressionUUID->"34c58c5b-b74f-468e-8739-0eaa5c3b72ff"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[GridBox[{
+   {
+    DynamicBox[FEPrivate`ImportImage[
+      FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+       "RelatedTutorial.png"]],
+     ImageSizeCache->{50., {26.47265625, 33.52734375}}], GridBox[{
+      {
+       StyleBox[
+        RowBox[{"Tech", " ", "Notes"}], "GuideTutorialsSection"]},
+      {
+       RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["Your first SMEFT fit"]], 
+           "paclet:MaeliHelp/tutorial/FirstFit"},
+          "RefLinkPlain",
+          BaseStyle->{"GuideTutorial"}]], "GuideTutorial",ExpressionUUID->
+         "8be420da-17a6-43c5-b99c-b7d9e68a650c"]}]},
+      {
+       RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["Comparing LEP and FCC-ee sensitivity"]], 
+           "paclet:MaeliHelp/tutorial/PoleProjections"},
+          "RefLinkPlain",
+          BaseStyle->{"GuideTutorial"}]], "GuideTutorial",ExpressionUUID->
+         "780e9cf5-8b57-446f-ba3f-cb0b1c6794be"]}]},
+      {
+       RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["Constraining a UV model"]], 
+           "paclet:MaeliHelp/tutorial/ModelLimit"},
+          "RefLinkPlain",
+          BaseStyle->{"GuideTutorial"}]], "GuideTutorial",ExpressionUUID->
+         "2f287e40-7802-4d9f-8397-a28be30368cb"]}]},
+      {
+       RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[
+         TemplateBox[{
+           Cell[
+            TextData["Profiling Standard Model inputs"]], 
+           "paclet:MaeliHelp/tutorial/ProfileInputs"},
+          "RefLinkPlain",
+          BaseStyle->{"GuideTutorial"}]], "GuideTutorial",ExpressionUUID->
+         "46a5919a-5a90-4c75-aba8-b610d1117c7a"]}]}
+     }]}
+  }]], "GuideTutorialsSection",ExpressionUUID->"787786a0-e584-4176-b4e0-\
+5c568f91017e"],
+
+Cell[" ", "FooterCell",ExpressionUUID->"b07d7dc9-1ccc-4aa3-ba5b-73fcba0b5727"]
+},
+Saveable->False,
+ScreenStyleEnvironment->"Working",
+WindowSize->{900, 830},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+WindowTitle->"Maeli",
+Visible->True,
+TaggingRules->{
+ "ModificationHighlight" -> False, "ColorType" -> "", "LinkTrails" -> "", 
+  "ExampleCounter" -> 1, 
+  "Openers" -> {
+   "PrimaryExamplesSection" -> Open, "ExampleSection" -> {"0" -> Open}}, 
+  "NewStyles" -> True, "CitationPopupData" -> {$Failed, ""}, "ShowCitation" -> 
+  False, "RootCaptions" -> "", "HeaderCoreAreaLink" -> {}, 
+  "Metadata" -> {
+   "built" -> "{2026, 12, 23, 13, 38, 19.061615}", 
+    "history" -> {"", "", "", ""}, "context" -> "Global`", 
+    "keywords" -> {"Maeli", "Maeli", "SMEFT", "Maeli", "likelihood"}, 
+    "specialkeywords" -> {}, "tutorialcollectionlinks" -> {}, "index" -> True,
+     "label" -> "Maeli Help Guide", "language" -> "en", "paclet" -> 
+    "MaeliHelp", "status" -> "None", "summary" -> 
+    "Maeli builds \\[Chi]\.b2 likelihoods of SMEFT Wilson coefficients from \
+electroweak and collider data. A first fit takes four steps: select data with \
+GetObservables, build the likelihood with BuildLikelihood, find limits with \
+SingleOperatorBounds or BoundTable, and draw regions with DeltaChi2Plot. The \
+worked analyses go through these steps.", "synonyms" -> {}, "tabletags" -> {},
+     "title" -> "Maeli", "titlemodifier" -> "", "metadescription" -> "", 
+    "windowtitle" -> "Maeli", "type" -> "Guide", "uri" -> 
+    "MaeliHelp/guide/Maeli"}},
+CacheGraphics->False,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "Reference.nb"],
+ExpressionUUID->"965b19c1-4e26-4ef1-b481-6c37538c8d5a"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[573, 21, 13483, 267, 70, "AnchorBarGrid",ExpressionUUID->"0e73a441-bb4f-41a4-abe1-6a77a90c600a",
+ CellID->1],
+Cell[CellGroupData[{
+Cell[14081, 292, 99, 1, 70, "GuideTitle",ExpressionUUID->"db80e05f-6e36-4df8-89a1-af25bd401a44",
+ CellID->890065],
+Cell[14183, 295, 453, 7, 70, "GuideAbstract",ExpressionUUID->"0d24e794-56fd-4735-8b5a-d2c063e4205d",
+ CellID->890066],
+Cell[14639, 304, 297, 5, 70, "GuideAbstract",ExpressionUUID->"a41eb040-fc4b-4645-8f18-7d62fc242170",
+ CellID->890067],
+Cell[14939, 311, 93, 0, 70, "GuideDelimiterSubsection",ExpressionUUID->"fc13e844-7ce3-4be6-a1ac-6db45ee95a62"],
+Cell[CellGroupData[{
+Cell[15057, 315, 123, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"f24352b3-51b0-45e0-9aae-40bbd1ec168b",
+ CellID->890069],
+Cell[15183, 318, 205, 3, 70, "GuideText",ExpressionUUID->"64053830-7108-4e61-a8ad-f73779206adc",
+ CellID->890070],
+Cell[15391, 323, 228, 3, 70, "GuideText",ExpressionUUID->"418143c5-21f5-455a-9e10-ed2d5270065e",
+ CellID->890071],
+Cell[15622, 328, 210, 3, 70, "GuideText",ExpressionUUID->"ebc6ba0c-9a1e-4259-8d5d-237b827ae6dd",
+ CellID->890072],
+Cell[15835, 333, 221, 3, 70, "GuideText",ExpressionUUID->"2dc1e9fa-58d8-4a77-b1e2-9e931857fef4",
+ CellID->890073]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16093, 341, 130, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"2d587153-0e7b-4b79-9a4d-5d99669a3b82",
+ CellID->890001],
+Cell[16226, 344, 489, 13, 70, "GuideText",ExpressionUUID->"d3f52638-9758-4038-8b28-3878ac8f34b5",
+ CellID->890002],
+Cell[16718, 359, 497, 13, 70, "GuideText",ExpressionUUID->"a60277a6-54dc-4f5f-bef7-8e5b3b86c620",
+ CellID->890003]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[17252, 377, 140, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"55e0881f-2cf4-4f12-b724-72bd78f58842",
+ CellID->890004],
+Cell[17395, 380, 656, 15, 70, "GuideText",ExpressionUUID->"8146c1c5-fe39-4a90-84aa-d055a8552454",
+ CellID->890005],
+Cell[18054, 397, 505, 13, 70, "GuideText",ExpressionUUID->"15db1eec-505e-40c2-bfa8-08076425ac7e",
+ CellID->890006],
+Cell[18562, 412, 548, 14, 70, "GuideText",ExpressionUUID->"2efb209b-334b-40da-b5fc-28a91b4a0c3c",
+ CellID->890007],
+Cell[19113, 428, 522, 14, 70, "GuideText",ExpressionUUID->"064dd937-c380-4bf0-b8e8-075b9b20c733",
+ CellID->890008],
+Cell[19638, 444, 493, 13, 70, "GuideText",ExpressionUUID->"a2e92091-d888-415a-b4c7-1eafa415926a",
+ CellID->890009]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[20168, 462, 131, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"3a5737d1-6e31-4e6d-ad60-a4acf438b274",
+ CellID->890010],
+Cell[20302, 465, 538, 14, 70, "GuideText",ExpressionUUID->"1c420f93-dedd-43fe-bb05-6796eb4afaed",
+ CellID->890011],
+Cell[20843, 481, 562, 14, 70, "GuideText",ExpressionUUID->"ee402bea-4d77-4e6c-8627-a3fb5a3035cd",
+ CellID->890012],
+Cell[21408, 497, 566, 14, 70, "GuideText",ExpressionUUID->"d14573ca-b589-4111-974e-0b021eb5ee9e",
+ CellID->890013],
+Cell[21977, 513, 526, 14, 70, "GuideText",ExpressionUUID->"ddaede32-f131-4bb5-9027-aafc3ff74616",
+ CellID->890014],
+Cell[22506, 529, 519, 13, 70, "GuideText",ExpressionUUID->"abe952f0-aabc-4b27-b34a-c552d599ba4a",
+ CellID->890015]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[23062, 547, 127, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"52aeaf2b-1738-4a72-8596-b78b6470261f",
+ CellID->890016],
+Cell[23192, 550, 509, 13, 70, "GuideText",ExpressionUUID->"64deb284-91b9-4c72-863c-7c29738cd7aa",
+ CellID->890017],
+Cell[23704, 565, 503, 13, 70, "GuideText",ExpressionUUID->"c643c55d-821d-454c-9b03-f6bb141b1e5c",
+ CellID->890018],
+Cell[24210, 580, 510, 13, 70, "GuideText",ExpressionUUID->"675e2e05-8059-4077-9763-08872f994e9e",
+ CellID->890019],
+Cell[24723, 595, 538, 14, 70, "GuideText",ExpressionUUID->"2045b917-9539-4472-b7ca-81af07ef5c5c",
+ CellID->890020]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[25298, 614, 129, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"3a967f34-f121-47ef-95a2-4d457d0c92ce",
+ CellID->890021],
+Cell[25430, 617, 508, 13, 70, "GuideText",ExpressionUUID->"5a513b74-456b-4948-a2b0-d949332bd105",
+ CellID->890022],
+Cell[25941, 632, 494, 13, 70, "GuideText",ExpressionUUID->"45a21552-044a-4919-b451-df24d270cfe2",
+ CellID->890023],
+Cell[26438, 647, 534, 14, 70, "GuideText",ExpressionUUID->"c9524c4a-0406-4127-950c-20628e26f882",
+ CellID->890024],
+Cell[26975, 663, 541, 14, 70, "GuideText",ExpressionUUID->"65a084b7-8b23-437f-8794-2f4dcc2c6964",
+ CellID->890025]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[27553, 682, 125, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"ac2fa5aa-ce0b-4825-a1ac-0d65bf17a76a",
+ CellID->890026],
+Cell[27681, 685, 534, 14, 70, "GuideText",ExpressionUUID->"3e920893-a0f4-4d79-9af6-b2a73214b736",
+ CellID->890027],
+Cell[28218, 701, 586, 14, 70, "GuideText",ExpressionUUID->"0e5a2b84-daa2-4ee5-83aa-d38c5616e25a",
+ CellID->890028],
+Cell[28807, 717, 489, 13, 70, "GuideText",ExpressionUUID->"7d0c2c10-6665-451f-a4cc-736720c5dbe5",
+ CellID->890029],
+Cell[29299, 732, 482, 13, 70, "GuideText",ExpressionUUID->"6942bf6f-e621-4e26-b80f-85125e8ea2e5",
+ CellID->890030],
+Cell[29784, 747, 468, 12, 70, "GuideText",ExpressionUUID->"5f8ee13d-99f1-4060-b285-a33901fa9f4d",
+ CellID->890031]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[30289, 764, 133, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"9cf5c41d-e269-4224-a41d-a18c00bfd438",
+ CellID->890032],
+Cell[30425, 767, 502, 13, 70, "GuideText",ExpressionUUID->"269af81c-da5f-4675-902e-580e507653ca",
+ CellID->890033],
+Cell[30930, 782, 491, 13, 70, "GuideText",ExpressionUUID->"968f662e-f1ec-47f4-9670-64b873fa65eb",
+ CellID->890034]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[31458, 800, 140, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"7e10e112-1672-47c3-b036-2ec84aed2d9b",
+ CellID->890035],
+Cell[31601, 803, 513, 13, 70, "GuideText",ExpressionUUID->"d503275b-a194-4196-83f6-e0285a419a03",
+ CellID->890036],
+Cell[32117, 818, 509, 13, 70, "GuideText",ExpressionUUID->"3109ea4d-9460-4442-b347-ecc371f39014",
+ CellID->890037],
+Cell[32629, 833, 565, 14, 70, "GuideText",ExpressionUUID->"ad2738cd-df01-4c00-a431-5ecc040766e1",
+ CellID->890038],
+Cell[33197, 849, 556, 14, 70, "GuideText",ExpressionUUID->"be8259c6-ab2e-4450-82e2-edb95d00a270",
+ CellID->890039]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[33790, 868, 139, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"7639736a-6a0d-4d11-9a35-10773bee6f88",
+ CellID->890040],
+Cell[33932, 871, 525, 14, 70, "GuideText",ExpressionUUID->"8b8a27d3-540e-4373-901c-199ade56af8a",
+ CellID->890041],
+Cell[34460, 887, 564, 14, 70, "GuideText",ExpressionUUID->"0be6d1a1-b1c6-4caa-800a-4d6ccd266a83",
+ CellID->890042],
+Cell[35027, 903, 620, 16, 70, "GuideText",ExpressionUUID->"7102d8eb-0698-4f57-bcec-f1f6127db9fb",
+ CellID->890043],
+Cell[35650, 921, 523, 14, 70, "GuideText",ExpressionUUID->"d89308db-0cb0-4c43-9f44-10f50d90597a",
+ CellID->890044],
+Cell[36176, 937, 527, 14, 70, "GuideText",ExpressionUUID->"ae54ba99-1241-4e76-a549-3c710a23b700",
+ CellID->890045],
+Cell[36706, 953, 512, 13, 70, "GuideText",ExpressionUUID->"382ce016-d0e2-4212-b0ff-71f06ea38aba",
+ CellID->890046],
+Cell[37221, 968, 517, 13, 70, "GuideText",ExpressionUUID->"a51d3470-6c9b-4fa4-a719-9f6e27de763d",
+ CellID->890047],
+Cell[37741, 983, 531, 14, 70, "GuideText",ExpressionUUID->"b057f5da-cd1c-47b8-93c9-3df0c6b2d49c",
+ CellID->890048],
+Cell[38275, 999, 527, 14, 70, "GuideText",ExpressionUUID->"550c9647-03ca-4663-bf1f-a304070c481d",
+ CellID->890049]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[38839, 1018, 125, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"d15ad203-35b4-4ced-b9cf-1f276d6dc65b",
+ CellID->890050],
+Cell[38967, 1021, 494, 13, 70, "GuideText",ExpressionUUID->"1c4a9d15-53ac-4388-8632-1dc19eb03567",
+ CellID->890051],
+Cell[39464, 1036, 551, 14, 70, "GuideText",ExpressionUUID->"ef1a4181-34b6-494b-aade-c802c0f79372",
+ CellID->890052],
+Cell[40018, 1052, 527, 14, 70, "GuideText",ExpressionUUID->"5e721d9a-3605-44c2-941a-1bb4a1c9b2d4",
+ CellID->890053],
+Cell[40548, 1068, 521, 13, 70, "GuideText",ExpressionUUID->"54af3712-1d87-43b2-91dc-494a84c875c4",
+ CellID->890054],
+Cell[41072, 1083, 499, 13, 70, "GuideText",ExpressionUUID->"4297fe34-a0c4-4533-910b-1d93fe97323c",
+ CellID->890055],
+Cell[41574, 1098, 513, 14, 70, "GuideText",ExpressionUUID->"56d5db2e-e5f0-411c-a485-b9961ac431e8",
+ CellID->890056],
+Cell[42090, 1114, 496, 13, 70, "GuideText",ExpressionUUID->"1f78deb5-7fa1-451a-a5fc-df17ddc2dea4",
+ CellID->890057]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[42623, 1132, 138, 1, 70, "GuideFunctionsSubsection",ExpressionUUID->"fbf3175e-d56b-4e1b-8a67-c84a2bcdb4bd",
+ CellID->890058],
+Cell[42764, 1135, 484, 13, 70, "GuideText",ExpressionUUID->"96091c51-9a47-4052-8a14-0dc6de520c1d",
+ CellID->890059],
+Cell[43251, 1150, 559, 15, 70, "GuideText",ExpressionUUID->"6204aab5-84d4-4f4e-b3ef-5978e5adddeb",
+ CellID->890060],
+Cell[43813, 1167, 536, 14, 70, "GuideText",ExpressionUUID->"c4b52a55-58e2-4c06-9294-2daea342e054",
+ CellID->890061],
+Cell[44352, 1183, 477, 13, 70, "GuideText",ExpressionUUID->"3cfed380-c84a-4712-b287-4ad7998ff83f",
+ CellID->890062],
+Cell[44832, 1198, 481, 13, 70, "GuideText",ExpressionUUID->"9e206769-00cd-4e2f-bfa4-5b00cc2b9069",
+ CellID->890063],
+Cell[45316, 1213, 539, 14, 70, "GuideText",ExpressionUUID->"34c58c5b-b74f-468e-8739-0eaa5c3b72ff",
+ CellID->890064]
+}, Open  ]]
+}, Open  ]],
+Cell[45882, 1231, 1884, 47, 70, "GuideTutorialsSection",ExpressionUUID->"787786a0-e584-4176-b4e0-5c568f91017e"],
+Cell[47769, 1280, 78, 0, 70, "FooterCell",ExpressionUUID->"b07d7dc9-1ccc-4aa3-ba5b-73fcba0b5727"]
+}
+]
+*)
+
+(* End of internal cache information *)
