@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "67ee6598-0714-4541-9978-3d3a27e169ab"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -369,7 +369,7 @@ Treat symbols in the values as real (the default with a scale) or as complex \
  CellID->710325,ExpressionUUID->"5e6f14b0-d083-4e94-bc2d-79b38ea20fb4"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.1 release, loaded with \
+The examples need the complete Maeli 0.5.2 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710326,ExpressionUUID->"8182ecf6-9598-43ee-b3c5-9c353532231e"]

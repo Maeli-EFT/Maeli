@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "1895ea0b-eead-4f6b-8af6-90d4286b9f37"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -497,7 +497,7 @@ those columns; None, the coefficients in the order given. With \"Sides\" -> \
  CellID->710157,ExpressionUUID->"1479f65f-7144-4b5b-a7d1-151dbfebddaa"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.1 release, loaded with \
+The examples need the complete Maeli 0.5.2 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710158,ExpressionUUID->"ab0f3854-6469-423c-8c7c-00b5c2dc7090"]

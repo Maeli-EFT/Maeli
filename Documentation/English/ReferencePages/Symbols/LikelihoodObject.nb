@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "c29189f6-08a6-467c-9c03-36bffcea85da"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -263,7 +263,7 @@ the recorded options.\
  CellID->710004,ExpressionUUID->"f8992559-6e0f-4f7c-9c4f-74ecb6f17aa9"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.1 release, loaded with \
+The examples need the complete Maeli 0.5.2 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710005,ExpressionUUID->"ae394640-e7ce-4e36-8d21-28fed3aa4593"]

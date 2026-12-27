@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "24e60287-b157-44af-b2e6-9ec2847d4b74"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -243,7 +243,7 @@ ImposeFlavorSymmetry or the \"FlavorSymmetry\" option of BuildLikelihood.\
  CellID->710193,ExpressionUUID->"a05ed58f-d18d-4c11-87da-acbd1358923a"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.1 release, loaded with \
+The examples need the complete Maeli 0.5.2 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710194,ExpressionUUID->"0d6a0149-fe08-4f21-9ee7-328f7388c1bd"]

@@ -32,9 +32,9 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "1d717574-762e-4e18-afc8-3bf6acf7068c"],
-        Background->LightDarkSwitched[
+        Background->                  
           RGBColor[
-          0.3843137254901961, 0.4627450980392157, 0.7019607843137254]],
+          0.3843137254901961, 0.4627450980392157, 0.7019607843137254] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},

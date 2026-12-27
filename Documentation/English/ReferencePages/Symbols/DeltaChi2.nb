@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "3250a873-0969-4256-a368-24fe501f27c5"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -400,7 +400,7 @@ Minimize \[Chi]\.b2 over the named variables at every point of the plane: \
  CellID->710442,ExpressionUUID->"ee0aaca0-8078-4222-b29a-e544ef2e1d76"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.1 release, loaded with \
+The examples need the complete Maeli 0.5.2 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710443,ExpressionUUID->"da92ae0f-bb94-4615-9732-c96a93b34dce"]

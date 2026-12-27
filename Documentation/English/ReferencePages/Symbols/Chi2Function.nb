@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "66f70edf-32a9-48af-8f34-34c975e2af15"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -375,7 +375,7 @@ their minimum.\
  CellID->710006,ExpressionUUID->"49ae0cac-d3b5-4388-9ab3-eb4ecbf39729"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.1 release, loaded with \
+The examples need the complete Maeli 0.5.2 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710007,ExpressionUUID->"5ecf9e86-9841-4c43-bec0-7723454b8ad1"]
@@ -1698,7 +1698,7 @@ N9+sxz3Oxmt4qC6l2lTifzhNi/M=
          Part[#, 1]], 
         (Identity[#]& )[
          Part[#, 2]]}& )}},
-  PlotInteractivity:>True,
+                          
   PlotRange->{{-0.015, 0.01}, {-0.5377767617214388, 8.097063902766315}},
   PlotRangeClipping->True,
   PlotRangePadding->{{

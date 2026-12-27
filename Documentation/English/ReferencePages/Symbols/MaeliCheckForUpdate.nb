@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "bd816670-0f2f-4b6e-af2d-22b51e08a51f"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -284,7 +284,7 @@ Ask in a notebook (Automatic), install without asking (True) or only report \
  CellID->710170,ExpressionUUID->"30a98215-973e-4620-b4f0-6f40f77e57fa"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.1 release, loaded with \
+The examples need the complete Maeli 0.5.2 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710171,ExpressionUUID->"2a37270c-db50-4ed4-b514-2b640882cbca"]
@@ -554,7 +554,7 @@ Cell[BoxData["$MaeliVersion"], "Input",
  CellLabel->"In[1]:=",
  CellID->710181,ExpressionUUID->"70a8c2cf-cbaa-4862-92df-4eff3ec2f899"],
 
-Cell[BoxData["\<\"0.5.1\"\>"], "Output",
+Cell[BoxData["\<\"0.5.2\"\>"], "Output",
  CellLabel->"Out[1]=",
  CellID->710182,ExpressionUUID->"f0970f1b-da5c-49b1-b9ca-96f043471c8a"]
 }, Open  ]]

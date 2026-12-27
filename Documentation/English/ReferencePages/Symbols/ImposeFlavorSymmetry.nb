@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "07aca2c7-7619-4c99-8c4a-0ef6469d6fbe"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -265,7 +265,7 @@ to BuildLikelihood instead. A likelihood can carry only one symmetry.\
  CellID->710140,ExpressionUUID->"f3574922-98b9-409d-a644-8011047b2184"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.1 release, loaded with \
+The examples need the complete Maeli 0.5.2 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710141,ExpressionUUID->"15c59e84-a007-4b41-be4b-65f76b912cee"]

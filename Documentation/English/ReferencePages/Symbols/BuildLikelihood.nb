@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "69544e90-965e-4b65-b5d4-9ff734e8a1b9"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -714,7 +714,7 @@ Run held code on each parallel kernel before your own running function.\
  CellID->610013,ExpressionUUID->"36178eb2-b358-4b16-99bc-a2bcb823e481"],
 
 Cell[TextData[{
- "The examples need the complete Maeli 0.5.1 release, loaded with ",
+ "The examples need the complete Maeli 0.5.2 release, loaded with ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"Get", "[", "\"\<Maeli/Maeli.m\>\"", "]"}], "InlineCode"]], 
@@ -1422,7 +1422,7 @@ LY/n6k0Vwv4PD3OX2A==
          Part[#, 1]], 
         (Identity[#]& )[
          Part[#, 2]]}& )}},
-  PlotInteractivity:>True,
+                          
   PlotRange->{{-0.016, 0.009}, {0., 7.811748857205497}},
   PlotRangeClipping->True,
   PlotRangePadding->{{

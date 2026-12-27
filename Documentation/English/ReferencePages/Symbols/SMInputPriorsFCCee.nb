@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "727054ad-5d66-411c-88c2-a13dee04f522"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -241,7 +241,7 @@ the angular ratios are measurement blocks, not priors.\
  CellID->710104,ExpressionUUID->"46ee7e26-63a8-40fc-8df9-83523127cfb5"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.1 release, loaded with \
+The examples need the complete Maeli 0.5.2 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710105,ExpressionUUID->"b6362ccb-4ec5-4f38-9cba-0e5012bb19d3"]

@@ -32,9 +32,9 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "338fcd84-4a24-46f6-8ba4-a496d9a16d16"],
-        Background->LightDarkSwitched[
+        Background->                  
           RGBColor[
-          0.3843137254901961, 0.4627450980392157, 0.7019607843137254]],
+          0.3843137254901961, 0.4627450980392157, 0.7019607843137254] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -1069,7 +1069,7 @@ t0IeFvtgvpIe+sEyA52d7C8r9MVsY6dbaZiB/g8Kisl7
          Part[#, 1]], 
         (Identity[#]& )[
          Part[#, 2]]}& )}},
-  PlotInteractivity:>True,
+                          
   PlotRange->{All, All},
   PlotRangeClipping->True,
   PlotRangePadding->{{

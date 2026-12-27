@@ -170,6 +170,11 @@ documentation as an issue at
 with the Maeli version (`$MaeliVersion`), the Mathematica version, the
 operating system and the lines that show the problem.
 
+## New in 0.5.2
+
+The help pages no longer show a red error box in versions of Mathematica before
+14.3. The data and the results are those of version 0.5.1.
+
 ## New in 0.5.1
 
 Maeli works with Mathematica 12.1 and later. The changes concern the installer,

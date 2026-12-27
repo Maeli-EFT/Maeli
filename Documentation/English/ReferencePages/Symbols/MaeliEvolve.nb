@@ -32,8 +32,8 @@ Cell[BoxData[GridBox[{
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
          "b70dbc71-7e2a-41f6-9a7d-9e90c08fdc72"],
-        Background->LightDarkSwitched[
-          RGBColor[0.490196, 0.576471, 0.690196]],
+        Background->                  
+          RGBColor[0.490196, 0.576471, 0.690196] ,
         ItemSize->Full], ""}
      },
      GridBoxAlignment->{"Rows" -> {{Center}}},
@@ -323,7 +323,7 @@ Write the coefficients at the initial scale in another context.\
  CellID->710006,ExpressionUUID->"eba01718-fb78-41d2-8af6-05c803d8a3b1"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.1 release, loaded with \
+The examples need the complete Maeli 0.5.2 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710007,ExpressionUUID->"53178955-d76b-4c52-9016-291060dc1d6e"]
@@ -1144,7 +1144,7 @@ dDZNOWk3R1mkWyyFG/bYdB2SE7jN86iRxVE4/GNcQmg3gaXJ55n7tlO4Vs90
          Part[#, 1]], 
         (Identity[#]& )[
          Part[#, 2]]}& )}},
-  PlotInteractivity:>True,
+                          
   PlotRange->NCache[{{0, 
       Log[100]}, {-0.4977318834683825, -0.26267131810690286`}}, {{
      0, 4.605170185988092}, {-0.4977318834683825, -0.26267131810690286`}}],
