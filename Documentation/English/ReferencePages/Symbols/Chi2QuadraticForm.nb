@@ -284,8 +284,8 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "a3a12c11-ff99-46fb-8a99-57ddc11e4f74"], 
     RowBox[{"\"\<AllowAbsent\>\"", " ", 
-     TemplateBox[{710370},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Allow variables that the likelihood does not have, for example in a list \
 shared by several likelihoods. Such variables have no effect. Check the \
 spelling first.\
@@ -297,7 +297,7 @@ spelling first.\
  CellID->710349,ExpressionUUID->"3807b936-1197-4544-af02-977eae8f5e63"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710350,ExpressionUUID->"dee90528-86e8-473d-b5d7-1d59305ad14e"]

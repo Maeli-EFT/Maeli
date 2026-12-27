@@ -331,61 +331,61 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "6a91a5cd-1189-4084-a8a0-e7f46913cd15"], 
     RowBox[{"\"\<Fixed\>\"", " ", 
-     TemplateBox[{710465},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", "}"}], Cell[
     "Give rules that hold other coefficients at fixed values.", "TableText",
      ExpressionUUID->"6f70b8bb-7770-44dc-af67-0708255a370e"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "83dded2a-d63c-43af-bc78-d1aead33bfd9"], 
     RowBox[{"\"\<Model\>\"", " ", 
-     TemplateBox[{710471},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Express the coefficients through the two parameters of the axes.\
 \>", "TableText",ExpressionUUID->"d4b68b03-a7a2-4786-af2b-cfa6f761d15b"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "adbc8992-c3b6-4032-b8b0-97d13a2d3225"], 
     RowBox[{"\"\<Minimum\>\"", " ", 
-     TemplateBox[{710477},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Count the levels from the fitted minimum (Automatic), from the SM point (\"SM\
 \") or from a given value of \[Chi]\.b2.\
 \>", "TableText",ExpressionUUID->"d197ab84-806c-4085-82d1-7b458ce1c37d"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "c2acac00-5510-4c3a-9ba9-14adbdf5b7a5"], 
     RowBox[{"\"\<MinimumRegion\>\"", " ", 
-     TemplateBox[{710483},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Search the minimum inside a rectangle, given in the order of the axes.\
 \>", "TableText",ExpressionUUID->"9b5e74d0-2250-4a4b-bdc1-9a64704986a6"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "f6304757-a9b4-4c50-ab16-937f7bca569c"], 
     RowBox[{"\"\<Combine\>\"", " ", 
-     TemplateBox[{710492},
-      "ExampleJumpLink"]}], "False", Cell[
+     ""                   
+                        }], "False", Cell[
     "Add the sum of the likelihoods to their individual results.", 
      "TableText",ExpressionUUID->"54280328-c0d3-42b2-896e-43ccba7ce324"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "196093b7-e424-4102-9e50-9fa47572aa43"], 
     RowBox[{"\"\<Region\>\"", " ", 
-     TemplateBox[{710501},
-      "ExampleJumpLink"]}], "\"\<SM\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<SM\>\"", Cell["\<\
 Count the levels from the minimum on the SM side (\"SM\") or from the lowest \
 minimum (\"Global\").\
 \>", "TableText",ExpressionUUID->"b0be7529-c135-46ed-99f4-9eb7eeec23c1"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "4325efbc-f98c-403f-a79b-58c669f6d1cd"], 
     RowBox[{"\"\<DeltaChi2\>\"", " ", 
-     TemplateBox[{710507},
-      "ExampleJumpLink"]}], "5.99`", Cell["\<\
+     ""                   
+                        }], "5.99`", Cell["\<\
 Give one level or a list of levels. With \"Region\" -> \"SM\" the largest \
 level sets the region around the SM point.\
 \>", "TableText",ExpressionUUID->"b3f90bd0-01f5-4b60-827d-f3552489c5e5"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "acbc7e4d-8ec0-4d28-8262-381490787c60"], 
     RowBox[{"\"\<Profile\>\"", " ", 
-     TemplateBox[{710514},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Minimize \[Chi]\.b2 over the named variables at every point of the plane: \
 \"SMInputs\", a list of variables, or one entry per likelihood (None, \
 \"SMInputs\" or a list). They must enter the predictions linearly.\
@@ -400,7 +400,7 @@ Minimize \[Chi]\.b2 over the named variables at every point of the plane: \
  CellID->710442,ExpressionUUID->"ee0aaca0-8078-4222-b29a-e544ef2e1d76"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710443,ExpressionUUID->"da92ae0f-bb94-4615-9732-c96a93b34dce"]

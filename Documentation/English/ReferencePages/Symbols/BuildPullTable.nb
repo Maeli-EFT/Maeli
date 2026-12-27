@@ -280,15 +280,15 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "a8f064dc-722b-4983-806f-86ad4371f40a"], 
     RowBox[{"\"\<Verbose\>\"", " ", 
-     TemplateBox[{710077},
-      "ExampleJumpLink"]}], "True", Cell[
+     ""                   
+                        }], "True", Cell[
     "Print progress.", "TableText",ExpressionUUID->
      "9d23dbb0-b2b4-4a5f-8de6-93bc97efa746"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "183b202e-2072-4023-884e-3db6ce541dff"], 
     RowBox[{"\"\<Pulls\>\"", " ", 
-     TemplateBox[{710084},
-      "ExampleJumpLink"]}], "\"\<blocks\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<blocks\>\"", Cell["\<\
 Make one row per observable (\"blocks\") or one row per bin (\"bins\").\
 \>", "TableText",ExpressionUUID->"e3db295d-a9d2-477e-bf03-ccf5a82c786f"]}
   }]], "3ColumnTableMod",
@@ -298,7 +298,7 @@ Make one row per observable (\"blocks\") or one row per bin (\"bins\").\
  CellID->710063,ExpressionUUID->"af91b59e-5ec4-4e47-ba37-d367da4e0838"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710064,ExpressionUUID->"c492456d-6a09-4ff7-8380-f5182c5b8b7e"]

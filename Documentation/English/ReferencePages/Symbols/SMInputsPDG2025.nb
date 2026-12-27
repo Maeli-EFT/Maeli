@@ -240,7 +240,7 @@ The fractional shifts SMP[\"dMZ\"] and so on are zero at these values.\
  CellID->710002,ExpressionUUID->"8011af9e-0a1c-4bb3-ad21-3b631ea99fea"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710003,ExpressionUUID->"7e9032bf-4bf0-4525-a80e-c213f8cfc9f2"]

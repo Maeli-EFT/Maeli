@@ -272,23 +272,23 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "1a38016f-4012-43f6-9ec3-8e6b01491d5e"], 
     RowBox[{"\"\<Format\>\"", " ", 
-     TemplateBox[{710031},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Take the format from the file extension (Automatic), or give \"WXF\" or \
 \"Mathematica\".\
 \>", "TableText",ExpressionUUID->"c6d4ff0e-0516-47fd-8e96-a371a3e5b39c"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "ef0d1f4c-e652-4862-8b44-c0475d1a7b12"], 
     RowBox[{"\"\<Compress\>\"", " ", 
-     TemplateBox[{710040},
-      "ExampleJumpLink"]}], "False", Cell[
+     ""                   
+                        }], "False", Cell[
     "Compress the symbolic \[Chi]\.b2 and pull table in the file.", 
      "TableText",ExpressionUUID->"ae252053-37e5-4878-b516-b2a3472b5929"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "8da7c6bb-b0e6-47fb-aad3-2e041cb329de"], 
     RowBox[{"\"\<Verbose\>\"", " ", 
-     TemplateBox[{710049},
-      "ExampleJumpLink"]}], "True", Cell[
+     ""                   
+                        }], "True", Cell[
     "Print progress and information about the file.", "TableText",
      ExpressionUUID->"7b7df1e8-1148-4631-9988-7dc6d66549f6"]}
   }]], "3ColumnTableMod",
@@ -298,7 +298,7 @@ Take the format from the file extension (Automatic), or give \"WXF\" or \
  CellID->710004,ExpressionUUID->"8f2bb918-419c-4503-996d-ad4a2466ce75"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710005,ExpressionUUID->"4eb18a89-156b-4bb3-b1e2-06da98970440"]

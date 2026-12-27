@@ -314,8 +314,8 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "71fb2398-0519-4e5c-b420-8cb50dcdaee0"], 
     RowBox[{"\"\<AllowAbsent\>\"", " ", 
-     TemplateBox[{710211},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Accept a symbol that is neither a variable of the likelihood nor a Wilson \
 coefficient, a flavor parameter or an SM-input shift; it becomes a new \
 variable that only the prior constrains. Without it such a name is an ERROR \
@@ -330,7 +330,7 @@ or \"Model\" still apply.\
  CellID->710183,ExpressionUUID->"edcd885e-0027-4338-bf0a-c903a156733e"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710184,ExpressionUUID->"033a0a7b-62a8-4c8d-9cdd-55a6ef4f5f4c"]

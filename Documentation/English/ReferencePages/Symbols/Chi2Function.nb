@@ -336,16 +336,16 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "d8302055-7e2d-49e8-ab62-41f9f0e48fc2"], 
     RowBox[{"\"\<Fixed\>\"", " ", 
-     TemplateBox[{710034},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", "}"}], Cell[
     "Give rules that hold other coefficients at fixed values.", "TableText",
      ExpressionUUID->"e32a257e-b328-465d-b5af-86efeaa03197"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "b9ae8a75-3067-42ac-9e50-1d6f42f5a0d9"], 
     RowBox[{"\"\<AllowAbsent\>\"", " ", 
-     TemplateBox[{710040},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Allow variables that the likelihood does not have, for example in a list \
 shared by several likelihoods. Such variables have no effect. Check the \
 spelling first.\
@@ -353,8 +353,8 @@ spelling first.\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "dc71b874-9dec-4aad-a0ee-cc292b172e2e"], 
     RowBox[{"\"\<Profile\>\"", " ", 
-     TemplateBox[{710047},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Minimize \[Chi]\.b2 over the named variables at every point. \"SMInputs\" \
 names the SM-input shifts that are neither listed nor fixed. They must enter \
 the predictions linearly, and data or priors must constrain them.\
@@ -362,8 +362,8 @@ the predictions linearly, and data or priors must constrain them.\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "6cb38d5a-2b54-4b5a-808c-fe9fb03a417f"], 
     RowBox[{"\"\<Details\>\"", " ", 
-     TemplateBox[{710054},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 With True, give the \[Chi]\.b2 and the values of the profiled variables at \
 their minimum.\
 \>", "TableText",ExpressionUUID->"a455b011-b063-4efb-941c-8eadbd99ab02"]}
@@ -375,7 +375,7 @@ their minimum.\
  CellID->710006,ExpressionUUID->"49ae0cac-d3b5-4388-9ab3-eb4ecbf39729"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710007,ExpressionUUID->"5ecf9e86-9841-4c43-bec0-7723454b8ad1"]

@@ -512,98 +512,98 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "47e27dbf-b4db-46d3-ab82-df98517d06e4"], 
     RowBox[{"\"\<EFTtruncation\>\"", " ", 
-     TemplateBox[{610060},
-      "ExampleJumpLink"]}], "\"\<Linear\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<Linear\>\"", Cell["\<\
 Keep the SMEFT shifts linear in the coefficients, or add the quadratic terms \
 with \"Quadratic\".\
 \>", "TableText",ExpressionUUID->"39f483a8-29d4-4ed4-9c30-33ccdeb34e19"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "90406ee1-fd9e-400a-8477-dfecb6a60c56"], 
     RowBox[{"\"\<PertOrder\>\"", " ", 
-     TemplateBox[{610068},
-      "ExampleJumpLink"]}], "\"\<NLO\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<NLO\>\"", Cell["\<\
 Use NLO shifts where available and LO otherwise, or \"LO\" throughout.\
 \>", "TableText",ExpressionUUID->"36945b01-5f20-44eb-85ba-81bfaa523569"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "72c6a8d3-65d8-4340-a1c8-2784556dc358"], 
     RowBox[{"\"\<SMPredictions\>\"", " ", 
-     TemplateBox[{610075},
-      "ExampleJumpLink"]}], "\"\<Best\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<Best\>\"", Cell["\<\
 Use the most precise SM prediction, or the one at the order of \"PertOrder\" \
 with \"OrderMatched\".\
 \>", "TableText",ExpressionUUID->"f6be4fb0-39c2-4498-956c-1bbb324c3b32"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "30596052-36d3-4e42-afce-30d732bfb798"], 
     RowBox[{"\"\<BSMKFactorLift\>\"", " ", 
-     TemplateBox[{610086},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Scale the shifts by the ratio of the chosen SM prediction to the one at their \
 own order.\
 \>", "TableText",ExpressionUUID->"02224735-85a1-4ad3-965a-8bf40e5d2754"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "c6ff2267-fbc9-4f96-8e67-90c0c8b21c7d"], 
     RowBox[{"\"\<ParametricSM\>\"", " ", 
-     TemplateBox[{610095},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Make the five SM inputs variables, with \"Linear\" (also True), \"Quadratic\" \
 or \"Exact\" dependence.\
 \>", "TableText",ExpressionUUID->"7bd8ee53-6f1d-4b94-922f-91d5195fb0ea"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "d9a0acfe-bec7-4e2d-9d01-206cd7aa8327"], 
     RowBox[{"\"\<HiScale\>\"", " ", 
-     TemplateBox[{610110},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Give the coefficients at one high scale in GeV, from which Maeli runs them to \
 each measurement. A symbol makes the scale a variable.\
 \>", "TableText",ExpressionUUID->"9f30156e-bbcf-418b-9066-67a5b8780bc5"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "90223904-bb97-4355-98f7-a8945e044d66"], 
     RowBox[{"\"\<RGLoopOrder\>\"", " ", 
-     TemplateBox[{610118},
-      "ExampleJumpLink"]}], "2", Cell[
+     ""                   
+                        }], "2", Cell[
     "Run at two loops (2) or at one loop (1).", "TableText",ExpressionUUID->
      "a8a72142-baf0-4871-95c2-9cb9d5051431"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "4acab0d1-b3a6-42ba-9fa8-be93f41479bd"], 
     RowBox[{"\"\<Coefficients\>\"", " ", 
-     TemplateBox[{610125},
-      "ExampleJumpLink"]}], "All", Cell[
+     ""                   
+                        }], "All", Cell[
     "List the coefficients that may be nonzero at the high scale.", 
      "TableText",ExpressionUUID->"567a4049-268e-40f2-922a-4d4c51d297eb"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "c7c12555-68e3-46d0-89f0-be1da2df9655"], 
     RowBox[{"\"\<FlavorSymmetry\>\"", " ", 
-     TemplateBox[{610135},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Impose a flavor symmetry, given by name or as a list of factors.\
 \>", "TableText",ExpressionUUID->"1876c2ac-bb39-4980-aaf3-864f1df5bec4"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "8759ec59-09ac-44b1-82bd-e52fe7379362"], 
     RowBox[{"\"\<Model\>\"", " ", 
-     TemplateBox[{610145},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Give the coefficients as expressions in the parameters of a model.\
 \>", "TableText",ExpressionUUID->"c38e6abf-3221-48f7-8785-580cfa94582b"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "b4cbbbec-7f86-473a-b47f-8ec3637b3dbc"], 
     RowBox[{"\"\<RGEFunc\>\"", " ", 
-     TemplateBox[{610155},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Use your own running function of the coefficient, the scale of the \
 measurement and the high scale.\
 \>", "TableText",ExpressionUUID->"a93bd0a1-f5eb-4bda-a4c5-dd4bc010873e"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "3a2d1d54-8f59-4068-88f4-977aa4d43300"], 
     RowBox[{"\"\<BypassRGE\>\"", " ", 
-     TemplateBox[{610162},
-      "ExampleJumpLink"]}], "False", Cell[
+     ""                   
+                        }], "False", Cell[
     "Run nothing, whatever the other options say.", "TableText",
      ExpressionUUID->"474568fe-df82-4403-9428-f98ba7dfba83"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "25334494-642e-41ee-b9a2-e675503bfdca"], 
     RowBox[{"\"\<Overrides\>\"", " ", 
-     TemplateBox[{610171},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", "}"}], Cell["\<\
 Replace the SMEFT shift of an observable by your own expression, in the units \
 of the observable.\
@@ -611,45 +611,45 @@ of the observable.\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "fca98017-7c4b-4b7f-a7b0-890d2bb0f398"], 
     RowBox[{"\"\<DataOverrides\>\"", " ", 
-     TemplateBox[{610180},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", "}"}], Cell["\<\
 Change data fields, errors, correlations or scales for this build.\
 \>", "TableText",ExpressionUUID->"c4501c2b-ad83-4c8a-a1ef-597db8e8461a"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "60b26e18-9bad-43a4-a9e7-edea8fd730e6"], 
     RowBox[{"\"\<AsimovCentrals\>\"", " ", 
-     TemplateBox[{610190},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Replace the measured central values by SM predictions: True, \"Best\" or \
 \"OrderMatched\".\
 \>", "TableText",ExpressionUUID->"e2e13f3c-91d7-49c3-b410-2d6a23d6430c"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "e8150060-2b60-4027-bcd8-3d3085d39c54"], 
     RowBox[{"\"\<StatErrScale\>\"", " ", 
-     TemplateBox[{610198},
-      "ExampleJumpLink"]}], "1.`", Cell["\<\
+     ""                   
+                        }], "1.`", Cell["\<\
 Multiply the statistical errors of measurements whose errors are split.\
 \>", "TableText",ExpressionUUID->"0db2474d-94f4-46a7-9a94-71767febbf06"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "97af84d3-1402-4074-b6ab-13fb3cb6aaee"], 
     RowBox[{"\"\<SystErrScale\>\"", " ", 
-     TemplateBox[{610205},
-      "ExampleJumpLink"]}], "1.`", Cell["\<\
+     ""                   
+                        }], "1.`", Cell["\<\
 Multiply the systematic errors of measurements whose errors are split.\
 \>", "TableText",ExpressionUUID->"29b14a8e-5679-4b09-817d-64a5b4b15cfe"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "26b6bf92-808c-497f-ab0e-05c4e20d9a03"], 
     RowBox[{"\"\<ExpErrScale\>\"", " ", 
-     TemplateBox[{610213},
-      "ExampleJumpLink"]}], "1.`", Cell["\<\
+     ""                   
+                        }], "1.`", Cell["\<\
 Multiply the experimental errors of measurements that give one combined error.\
 \>", "TableText",ExpressionUUID->"58ad3ce8-824a-44ff-aea3-6c770051b0e7"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "7951ee45-89b0-4fa6-a767-1c7fe344199a"], 
     RowBox[{"\"\<ThErrScale\>\"", " ", 
-     TemplateBox[{610220},
-      "ExampleJumpLink"]}], "1.`", Cell["\<\
+     ""                   
+                        }], "1.`", Cell["\<\
 Multiply the theory errors of each observable; the shared systematics of a \
 block (the theory error of the LEP2 leptonic asymmetries, the S0 part of the \
 FCC-ee ZH theory errors) are not scaled.\
@@ -657,45 +657,45 @@ FCC-ee ZH theory errors) are not scaled.\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "4fbcf95d-b47f-4dc7-85f8-957ae032b1de"], 
     RowBox[{"\"\<SymbolicChi2\>\"", " ", 
-     TemplateBox[{610229},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Write the symbolic \[Chi]\.b2 up to a size limit (Automatic), always (True) \
 or never (False).\
 \>", "TableText",ExpressionUUID->"32e45418-ca89-419e-bf49-302d810680d9"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "59255deb-6d53-4383-9b62-4134ec371c15"], 
     RowBox[{"\"\<BuildPullTable\>\"", " ", 
-     TemplateBox[{610238},
-      "ExampleJumpLink"]}], "True", Cell[
+     ""                   
+                        }], "True", Cell[
     "Make the pull rows of the individual observables.", "TableText",
      ExpressionUUID->"8be5e1ff-55bc-4494-a53a-d64d66fa24e5"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "fda946cd-de29-4d13-9596-27233c479414"], 
     RowBox[{"\"\<Pulls\>\"", " ", 
-     TemplateBox[{610248},
-      "ExampleJumpLink"]}], "\"\<blocks\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<blocks\>\"", Cell["\<\
 Make one pull row per observable (\"blocks\") or per bin (\"bins\").\
 \>", "TableText",ExpressionUUID->"a6ba59b1-9edb-4cba-82e9-5fe1c31f4ce6"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "e044c0ac-d865-47bf-8340-71b7b28a56a9"], 
     RowBox[{"\"\<Parallel\>\"", " ", 
-     TemplateBox[{610257},
-      "ExampleJumpLink"]}], "False", Cell[
+     ""                   
+                        }], "False", Cell[
     "Evaluate your own running function on parallel kernels.", "TableText",
      ExpressionUUID->"5a6c5fd0-d591-4ab0-9b41-15cded5c7c36"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "cc8d87e5-ab9a-4c40-8a5f-f2ee2785cc01"], 
     RowBox[{"\"\<ParallelInit\>\"", " ", 
-     TemplateBox[{610265},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"Hold", "[", "Null", "]"}], Cell["\<\
 Run held code on each parallel kernel before your own running function.\
 \>", "TableText",ExpressionUUID->"07c5fba7-c155-4913-8766-ae8bf7eda11d"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "6e5519ad-65ff-428d-9ba8-d015866a1226"], 
     RowBox[{"\"\<Verbose\>\"", " ", 
-     TemplateBox[{610271},
-      "ExampleJumpLink"]}], "True", Cell[
+     ""                   
+                        }], "True", Cell[
     "Print progress.", "TableText",ExpressionUUID->
      "118af561-6731-4ddc-b7a0-0c8cd4371f91"]}
   }]], "3ColumnTableMod",
@@ -714,7 +714,7 @@ Run held code on each parallel kernel before your own running function.\
  CellID->610013,ExpressionUUID->"36178eb2-b358-4b16-99bc-a2bcb823e481"],
 
 Cell[TextData[{
- "The examples need the complete Maeli 0.5.2 release, loaded with ",
+ "The examples need the complete Maeli 0.5.3 release, loaded with ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"Get", "[", "\"\<Maeli/Maeli.m\>\"", "]"}], "InlineCode"]], 

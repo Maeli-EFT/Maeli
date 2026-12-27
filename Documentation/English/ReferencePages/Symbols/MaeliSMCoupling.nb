@@ -267,7 +267,7 @@ the Wilson coefficients uses them at both loop orders. Scales are in GeV.\
  CellID->710175,ExpressionUUID->"6f17403e-9829-4ca2-b840-97827967ae48"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710176,ExpressionUUID->"d9d26b3c-b283-46a6-8941-1f0c409bb0fe"]

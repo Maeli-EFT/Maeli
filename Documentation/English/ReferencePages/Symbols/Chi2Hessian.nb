@@ -335,16 +335,16 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "9c8180a1-1541-4c12-ab96-a7463dc1318f"], 
     RowBox[{"\"\<Fixed\>\"", " ", 
-     TemplateBox[{710230},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", "}"}], Cell[
     "Give rules that hold other coefficients at fixed values.", "TableText",
      ExpressionUUID->"fdd7f5b9-9adf-404e-b49a-47d51166efe9"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "a474d061-ca1e-4a7c-bc2e-f26e19a235cc"], 
     RowBox[{"\"\<AllowAbsent\>\"", " ", 
-     TemplateBox[{710236},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Allow variables that the likelihood does not have, for example in a list \
 shared by several likelihoods. Such variables have no effect. Check the \
 spelling first.\
@@ -356,7 +356,7 @@ spelling first.\
  CellID->710195,ExpressionUUID->"597a7219-f584-486a-8e1e-7a50d7e5925f"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710196,ExpressionUUID->"8394c519-ebe6-43d2-bc8d-1d5a96c6c964"]

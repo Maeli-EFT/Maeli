@@ -270,8 +270,8 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "ebfff122-6ea0-40fb-b256-208484728373"], 
     RowBox[{"\"\<PertOrder\>\"", " ", 
-     TemplateBox[{710157},
-      "ExampleJumpLink"]}], "\"\<NLO\>\"", Cell[
+     ""                   
+                        }], "\"\<NLO\>\"", Cell[
     "Use the \"NLO\" shift where available, or the \"LO\" one.", "TableText",
      ExpressionUUID->"a4670611-7580-489c-b3aa-87e146240949"]}
   }]], "3ColumnTableMod",
@@ -281,7 +281,7 @@ Cell[BoxData[GridBox[{
  CellID->710145,ExpressionUUID->"04d17bd8-72aa-494f-8547-74d012edb22f"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710146,ExpressionUUID->"344ab5e1-d60a-4118-a321-7815ea959fb4"]

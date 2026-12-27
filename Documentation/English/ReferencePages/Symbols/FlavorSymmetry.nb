@@ -264,7 +264,7 @@ singlets, the lepton doublet and the charged-lepton singlet.\
  CellID->710004,ExpressionUUID->"e67a27b8-e6b7-4f9b-9dc2-f91e3e4e8b41"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710005,ExpressionUUID->"0dad4309-cc70-44e0-b32a-6385aa44a5d6"]

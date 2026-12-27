@@ -268,15 +268,15 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "96272ceb-1b6a-45b8-b073-dee7fccdd573"], 
     RowBox[{"\"\<MapOrder\>\"", " ", 
-     TemplateBox[{710276},
-      "ExampleJumpLink"]}], "1", Cell[
+     ""                   
+                        }], "1", Cell[
     "Use the tree map (0) or include its one-loop correction (1).", 
      "TableText",ExpressionUUID->"4ef9156a-b84d-4d9f-a616-d334fb4da1b2"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "c380af1f-3793-4d0d-a407-dc9de1c1c6e8"], 
     RowBox[{"\"\<Inverse\>\"", " ", 
-     TemplateBox[{710281},
-      "ExampleJumpLink"]}], "\"\<Exact\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<Exact\>\"", Cell["\<\
 From Warsaw to Mainz, use the exact inverse (\"Exact\") or its expansion to \
 first order (\"FirstOrder\").\
 \>", "TableText",ExpressionUUID->"052f8b10-535e-4819-ae02-5f838ffeca00"]}
@@ -287,7 +287,7 @@ first order (\"FirstOrder\").\
  CellID->710266,ExpressionUUID->"25939438-9b80-417e-abf4-8685719824d1"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710267,ExpressionUUID->"0d8c58cc-3ff1-4228-8787-fb425ff04f61"]

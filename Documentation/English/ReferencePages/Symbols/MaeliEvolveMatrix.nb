@@ -288,23 +288,23 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "604a00df-b7c0-4388-a758-aefc6bf2542a"], 
     RowBox[{"\"\<RGLoopOrder\>\"", " ", 
-     TemplateBox[{710089},
-      "ExampleJumpLink"]}], "2", Cell[
+     ""                   
+                        }], "2", Cell[
     "Run at two loops (2) or at one loop (1).", "TableText",ExpressionUUID->
      "67c828e4-f354-4dcb-8b41-455653b52f49"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "68b3b062-dc3a-4728-bbca-3e450ae2d810"], 
     RowBox[{"\"\<Sources\>\"", " ", 
-     TemplateBox[{710093},
-      "ExampleJumpLink"]}], "All", Cell["\<\
+     ""                   
+                        }], "All", Cell["\<\
 Give the coefficients at the initial scale that may be nonzero. The default \
 is all of them.\
 \>", "TableText",ExpressionUUID->"183f9864-43e9-487c-a75b-861357abe74a"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "bbc3c6f8-6a82-4a1e-a543-bfdc8ba4b880"], 
     RowBox[{"\"\<SourceMap\>\"", " ", 
-     TemplateBox[{710098},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Multiply the matrix from the right by a matrix with one row per column of the \
 full matrix.\
 \>", "TableText",ExpressionUUID->"749b5cb1-4337-4e75-805a-71c5dacf1479"]}
@@ -315,7 +315,7 @@ full matrix.\
  CellID->710074,ExpressionUUID->"acc4ad34-35c8-4471-a470-21ad7d368a0f"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710075,ExpressionUUID->"75fae7ae-c46e-4e4d-9ead-821a634ffc83"]

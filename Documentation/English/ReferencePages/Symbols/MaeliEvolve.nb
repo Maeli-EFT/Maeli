@@ -297,23 +297,23 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "eb6b2869-5109-4a19-bda1-4bcfce899e27"], 
     RowBox[{"\"\<RGLoopOrder\>\"", " ", 
-     TemplateBox[{710022},
-      "ExampleJumpLink"]}], "2", Cell[
+     ""                   
+                        }], "2", Cell[
     "Run at two loops (2) or at one loop (1).", "TableText",ExpressionUUID->
      "31886520-0857-4941-98d4-f28ddafdd708"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "87f13387-445b-4726-a377-ea149e8e92c9"], 
     RowBox[{"\"\<Sources\>\"", " ", 
-     TemplateBox[{710026},
-      "ExampleJumpLink"]}], "All", Cell["\<\
+     ""                   
+                        }], "All", Cell["\<\
 Give the coefficients at the initial scale that may be nonzero. The default \
 is all of them.\
 \>", "TableText",ExpressionUUID->"86a4d0a9-69f6-4b36-b635-8c59accce724"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "884c0453-dd30-49c5-aa9b-cdf178e2120e"], 
     RowBox[{"\"\<SourceContext\>\"", " ", 
-     TemplateBox[{710031},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Write the coefficients at the initial scale in another context.\
 \>", "TableText",ExpressionUUID->"2103ee77-5243-4823-9d17-2539c31e5b00"]}
   }]], "3ColumnTableMod",
@@ -323,7 +323,7 @@ Write the coefficients at the initial scale in another context.\
  CellID->710006,ExpressionUUID->"eba01718-fb78-41d2-8af6-05c803d8a3b1"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710007,ExpressionUUID->"53178955-d76b-4c52-9016-291060dc1d6e"]

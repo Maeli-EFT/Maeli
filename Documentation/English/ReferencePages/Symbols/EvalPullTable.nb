@@ -298,38 +298,38 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "439db19d-583f-4ad9-9692-ffebbc40a8c6"], 
     RowBox[{"\"\<Reference\>\"", " ", 
-     TemplateBox[{710140},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Use another point, given as rules, as the reference instead of the SM point.\
 \>", "TableText",ExpressionUUID->"4659f2a8-ab62-455c-a4a1-9856978a96fa"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "e8b88838-5628-49e8-a85c-17a76040f7f4"], 
     RowBox[{"\"\<AllowAbsent\>\"", " ", 
-     TemplateBox[{710146},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Allow names in the point that the likelihood does not have, for example in a \
 point shared by several likelihoods.\
 \>", "TableText",ExpressionUUID->"a026dcf1-d7b3-4a68-8b54-9546d5d5c22e"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "2701d0d0-92b1-4303-a114-78158c88ff73"], 
     RowBox[{"\"\<Bins\>\"", " ", 
-     TemplateBox[{710152},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Name the channel or group of a bin (Automatic), also the kinematic range \
 (All), or only the observable (None).\
 \>", "TableText",ExpressionUUID->"8fbe14f9-6d08-4322-b3a4-bb35f1309de2"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "a516e47b-fcb0-4042-92bb-aacdc2ec9dca"], 
     RowBox[{"\"\<Digits\>\"", " ", 
-     TemplateBox[{710158},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Round the numbers to that many significant figures (Automatic: not rounded).\
 \>", "TableText",ExpressionUUID->"bc7e0460-454a-49ac-b3a6-a7886663beec"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "f4437483-4ecd-4a53-8840-47f57c438b78"], 
     RowBox[{"\"\<RankBy\>\"", " ", 
-     TemplateBox[{710164},
-      "ExampleJumpLink"]}], "\"\<DeltaChi2\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<DeltaChi2\>\"", Cell["\<\
 Rank by the rise of \[Chi]\.b2 (\"DeltaChi2\"), the change of \
 Sqrt[\[Chi]\.b2] (\"DeltaPull\"), or the move of the prediction in units of \
 the error (\"Shift\").\
@@ -342,7 +342,7 @@ the error (\"Shift\").\
  CellID->710122,ExpressionUUID->"4b531b01-38a1-47c2-9748-0e35afba0ec8"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710123,ExpressionUUID->"f71fe0d4-f2c7-47cc-8092-c9998d67a05a"]

@@ -371,38 +371,38 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "1e9f9de2-4c5b-4270-b2ab-e14722cd7efb"], 
     RowBox[{"\"\<DeltaChi2\>\"", " ", 
-     TemplateBox[{710184},
-      "ExampleJumpLink"]}], "4", Cell[
+     ""                   
+                        }], "4", Cell[
     "Set the increase in \[Chi]\.b2 above the reference minimum.", 
      "TableText",ExpressionUUID->"baedfe21-cfe0-4e6d-95c5-a03b9db91175"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "c764ecb2-c1fb-48bb-8a10-bf8c9db0e779"], 
     RowBox[{"\"\<Fixed\>\"", " ", 
-     TemplateBox[{710190},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", "}"}], Cell[
     "Give rules that hold other coefficients at fixed values.", "TableText",
      ExpressionUUID->"1c87585a-292b-4fd1-8d80-3821632b77d4"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "a332cac6-46fb-4c45-8fe4-39e89c122b48"], 
     RowBox[{"\"\<ConstrainingObs\>\"", " ", 
-     TemplateBox[{710196},
-      "ExampleJumpLink"]}], "True", Cell["\<\
+     ""                   
+                        }], "True", Cell["\<\
 Name the observable whose \[Chi]\.b2 rises most at each edge (see \"RankBy\").\
 \>", "TableText",ExpressionUUID->"b2552663-39fb-4037-9cf6-569e2e022134"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "75df8ccb-7970-4098-9df9-efe92c06bb0d"], 
     RowBox[{"\"\<Bins\>\"", " ", 
-     TemplateBox[{710205},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Name the channel or group of a bin (Automatic), also the kinematic range \
 (All), or only the observable (None).\
 \>", "TableText",ExpressionUUID->"e8291ea9-1958-4bfc-a58d-6138d9c0ca7c"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "384daf9b-d613-41de-b240-07adaa4d8a5f"], 
     RowBox[{"\"\<AllowAbsent\>\"", " ", 
-     TemplateBox[{710211},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Allow variables that the likelihood does not have, for example in a list \
 shared by several likelihoods. Such variables have no effect. Check the \
 spelling first.\
@@ -410,16 +410,16 @@ spelling first.\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "31d26c25-119f-4a66-9d08-dde31e38ab0a"], 
     RowBox[{"\"\<Region\>\"", " ", 
-     TemplateBox[{710217},
-      "ExampleJumpLink"]}], "\"\<SM\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<SM\>\"", Cell["\<\
 Count the interval from the minimum on the SM side with \"SM\", or from the \
 lowest minimum with \"Global\".\
 \>", "TableText",ExpressionUUID->"c982a378-8758-483c-a8f6-256f1071d538"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "10b9f5bc-935c-41ba-909b-ff72735ba193"], 
     RowBox[{"\"\<MassRange\>\"", " ", 
-     TemplateBox[{710223},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", 
      RowBox[{"250.`", ",", "2.5`*^19"}], "}"}], Cell[
     "Set the range in which a lower limit on a mass is searched.", 
@@ -427,8 +427,8 @@ lowest minimum with \"Global\".\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "0036b79f-8226-499d-937a-479cc3dfbc91"], 
     RowBox[{"\"\<RankBy\>\"", " ", 
-     TemplateBox[{710178},
-      "ExampleJumpLink"]}], "\"\<DeltaChi2\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<DeltaChi2\>\"", Cell["\<\
 Choose how the observable at an edge is ranked: by the rise of \[Chi]\.b2 \
 (\"DeltaChi2\"), the change of Sqrt[\[Chi]\.b2] (\"DeltaPull\"), or the move \
 of the prediction in units of the error (\"Shift\").\
@@ -436,15 +436,15 @@ of the prediction in units of the error (\"Shift\").\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "4b81cdb8-f46d-4678-919d-fa65be22e372"], 
     RowBox[{"\"\<Sides\>\"", " ", 
-     TemplateBox[{710229},
-      "ExampleJumpLink"]}], "\"\<Weaker\>\"", Cell[
+     ""                   
+                        }], "\"\<Weaker\>\"", Cell[
     "Show the weaker limit, or both edges with \"Both\".", "TableText",
      ExpressionUUID->"d96771f8-2e36-43c9-9b63-95f80890c3d3"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "6b4a3bd0-1bfc-4986-b5d5-02bf9b8ce9b5"], 
     RowBox[{"\"\<Quantity\>\"", " ", 
-     TemplateBox[{710235},
-      "ExampleJumpLink"]}], "\"\<EffScale\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<EffScale\>\"", Cell["\<\
 Show the scale in TeV with \"EffScale\", or the coefficient with \
 \"Coefficient\": the magnitude of the weaker edge, and the signed edges with \
 \"Sides\" -> \"Both\".\
@@ -452,15 +452,15 @@ Show the scale in TeV with \"EffScale\", or the coefficient with \
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "c67f824a-4f94-4627-9ff4-2f092a83bc39"], 
     RowBox[{"\"\<Digits\>\"", " ", 
-     TemplateBox[{710241},
-      "ExampleJumpLink"]}], "3", Cell[
+     ""                   
+                        }], "3", Cell[
     "Show the numbers with that many significant figures.", "TableText",
      ExpressionUUID->"bbbfa364-af31-454e-9085-18bd5453a88c"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "7618a4d3-3afe-414d-b69c-63d1d59fd54c"], 
     RowBox[{"\"\<Best\>\"", " ", 
-     TemplateBox[{710249},
-      "ExampleJumpLink"]}], "True", Cell["\<\
+     ""                   
+                        }], "True", Cell["\<\
 With several likelihoods, show the best likelihood, its observable and its \
 limit, and order the rows by that limit (True), or leave these columns out \
 and order the rows by the first likelihood\[CloseCurlyQuote]s limit (False).\
@@ -468,15 +468,15 @@ and order the rows by the first likelihood\[CloseCurlyQuote]s limit (False).\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "6a77fcb8-c58c-4c27-a112-ebf27a6a0988"], 
     RowBox[{"\"\<Notes\>\"", " ", 
-     TemplateBox[{710255},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Add a column naming the likelihood and status of each bound that is not plain.\
 \>", "TableText",ExpressionUUID->"08c76348-bf9f-4e29-a969-a6ef7846c442"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "5cd542af-de73-4bee-bb97-2905f12235c1"], 
     RowBox[{"\"\<SortBy\>\"", " ", 
-     TemplateBox[{710263},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Order the rows: Automatic as \"Best\" describes; a likelihood\
 \[CloseCurlyQuote]s name or position, by its limit (ties by the others in \
 list order); \"Best\", by the best limit also when \"Best\" -> False hides \
@@ -497,7 +497,7 @@ those columns; None, the coefficients in the order given. With \"Sides\" -> \
  CellID->710157,ExpressionUUID->"1479f65f-7144-4b5b-a7d1-151dbfebddaa"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710158,ExpressionUUID->"ab0f3854-6469-423c-8c7c-00b5c2dc7090"]

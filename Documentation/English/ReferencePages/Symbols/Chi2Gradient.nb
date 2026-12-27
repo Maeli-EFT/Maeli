@@ -333,16 +333,16 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "0eaff188-2b3f-43a8-9297-24f96bf22736"], 
     RowBox[{"\"\<Fixed\>\"", " ", 
-     TemplateBox[{710131},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", "}"}], Cell[
     "Give rules that hold other coefficients at fixed values.", "TableText",
      ExpressionUUID->"f4aae755-9ac1-4aa5-90c5-2fc81130a807"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "ddd3bcca-5ee3-456b-bb83-5451899fdc5a"], 
     RowBox[{"\"\<AllowAbsent\>\"", " ", 
-     TemplateBox[{710137},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Allow variables that the likelihood does not have, for example in a list \
 shared by several likelihoods. Such variables have no effect. Check the \
 spelling first.\
@@ -350,8 +350,8 @@ spelling first.\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "e6f57925-7bbf-45f7-920a-2d92315edc6a"], 
     RowBox[{"\"\<Profile\>\"", " ", 
-     TemplateBox[{710144},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Minimize \[Chi]\.b2 over the named variables at every point. \"SMInputs\" \
 names the SM-input shifts that are neither listed nor fixed. They must enter \
 the predictions linearly, and data or priors must constrain them.\
@@ -363,7 +363,7 @@ the predictions linearly, and data or priors must constrain them.\
  CellID->710103,ExpressionUUID->"4065b4e0-f22c-4534-9509-b809dfa1f992"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710104,ExpressionUUID->"592fd03a-eeae-487e-aafb-5a0582771eb9"]

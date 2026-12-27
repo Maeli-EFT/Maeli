@@ -226,11 +226,11 @@ Cell[TextData[Cell[BoxData[Cell[TextData[{
  CacheGraphics->False,
  CellID->933579948,ExpressionUUID->"ecc448fb-c314-4d14-a981-71325565bc78"],
 
-Cell["This documentation describes Maeli 0.5.2.", "Notes",
+Cell["This documentation describes Maeli 0.5.3.", "Notes",
  CellID->710001,ExpressionUUID->"bf92208a-b244-4df8-bce6-1fc8c1733498"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710002,ExpressionUUID->"fffba470-2963-4e22-8169-85f76ff3a70e"]
@@ -344,7 +344,7 @@ Cell[BoxData["$MaeliVersion"], "Input",
  CellLabel->"In[1]:=",
  CellID->710004,ExpressionUUID->"d87a9ebc-d679-4cd3-8792-c9fa3e46688c"],
 
-Cell[BoxData["\<\"0.5.2\"\>"], "Output",
+Cell[BoxData["\<\"0.5.3\"\>"], "Output",
  CellLabel->"Out[1]=",
  CellID->710005,ExpressionUUID->"666362c0-8538-40fb-957a-ef52ac0111f2"]
 }, Open  ]]
@@ -409,7 +409,7 @@ Cell[BoxData[
 
 Cell[BoxData[
  RowBox[{"{", 
-  RowBox[{"\<\"0.5.2\"\>", ",", 
+  RowBox[{"\<\"0.5.3\"\>", ",", 
    RowBox[{"{", 
     RowBox[{"1", ",", "2"}], "}"}]}], "}"}]], "Output",
  CellLabel->"Out[1]=",

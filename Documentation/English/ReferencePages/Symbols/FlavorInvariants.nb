@@ -262,7 +262,7 @@ A selection of measurements may depend on only some of the parameters.\
  CellID->710049,ExpressionUUID->"ae53d7f3-5a81-4d3f-a2b9-17f94ee124bd"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710050,ExpressionUUID->"424c1962-b0a4-4d94-8bfd-d927d5f222a3"]

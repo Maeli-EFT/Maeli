@@ -277,31 +277,31 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "d2291c8b-896b-4df5-98ba-fed96df3834f"], 
     RowBox[{"\"\<Reference\>\"", " ", 
-     TemplateBox[{710217},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Use another point, given as rules, as the reference instead of the SM point.\
 \>", "TableText",ExpressionUUID->"11e4338f-f714-4886-824e-7bbf55012f86"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "8f178c20-7a48-4f6f-997f-95f06adb9c12"], 
     RowBox[{"\"\<AllowAbsent\>\"", " ", 
-     TemplateBox[{710223},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Allow names in the point that the likelihood does not have, for example in a \
 point shared by several likelihoods.\
 \>", "TableText",ExpressionUUID->"540eb3ea-8512-45d7-a411-f24e401ec170"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "afeaa86a-87b2-4cb9-a126-cc7e108d2c1a"], 
     RowBox[{"\"\<Bins\>\"", " ", 
-     TemplateBox[{710232},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Name the channel or group of a bin (Automatic), also the kinematic range \
 (All), or only the observable (None).\
 \>", "TableText",ExpressionUUID->"1469af14-7a5a-4a52-91ef-f91e105f5584"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "493dfd8b-18d4-4bbe-8a2e-ee660f99ca21"], 
     RowBox[{"\"\<RankBy\>\"", " ", 
-     TemplateBox[{710238},
-      "ExampleJumpLink"]}], "\"\<DeltaChi2\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<DeltaChi2\>\"", Cell["\<\
 Rank by the rise of \[Chi]\.b2 (\"DeltaChi2\"), the change of \
 Sqrt[\[Chi]\.b2] (\"DeltaPull\"), or the move of the prediction in units of \
 the error (\"Shift\").\
@@ -314,7 +314,7 @@ the error (\"Shift\").\
  CellID->710199,ExpressionUUID->"76c683a2-4d2e-4c11-8f24-64f62b876b02"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710200,ExpressionUUID->"f298d80f-a497-416b-9a37-c2ae67adccc3"]

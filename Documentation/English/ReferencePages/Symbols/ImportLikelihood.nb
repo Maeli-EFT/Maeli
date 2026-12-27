@@ -269,16 +269,16 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "1c9b739b-86dd-4e9b-b5c5-7151e28e8095"], 
     RowBox[{"\"\<Format\>\"", " ", 
-     TemplateBox[{710112},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Take the format from the file extension (Automatic), or give \"WXF\" or \
 \"Mathematica\".\
 \>", "TableText",ExpressionUUID->"c951a096-3747-4105-af7a-a017f39a84bc"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "fadd272b-3245-4d90-9be8-4c1a1be754d6"], 
     RowBox[{"\"\<Verbose\>\"", " ", 
-     TemplateBox[{710121},
-      "ExampleJumpLink"]}], "True", Cell[
+     ""                   
+                        }], "True", Cell[
     "Print progress and information about the file.", "TableText",
      ExpressionUUID->"fbe1650c-3987-48f6-99af-418c5df71b67"]}
   }]], "3ColumnTableMod",
@@ -288,7 +288,7 @@ Take the format from the file extension (Automatic), or give \"WXF\" or \
  CellID->710085,ExpressionUUID->"a865a34d-bafa-4fbc-bb38-251d1e931423"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710086,ExpressionUUID->"0498455a-2d76-4c7d-b2e9-a958b93059d0"]

@@ -326,39 +326,39 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "fd83fe7f-0ce1-492a-8918-ea1c0582fafb"], 
     RowBox[{"\"\<From\>\"", " ", 
-     TemplateBox[{710342},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Take the basis of the input from the names (Automatic), or give \"Mainz\" or \
 \"Warsaw\".\
 \>", "TableText",ExpressionUUID->"6e891a4b-a8b6-4d18-94ad-9bfc35295712"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "f3aca60e-4f51-4f74-aca9-136d2053cd50"], 
     RowBox[{"\"\<MapOrder\>\"", " ", 
-     TemplateBox[{710346},
-      "ExampleJumpLink"]}], "1", Cell[
+     ""                   
+                        }], "1", Cell[
     "Use the tree map (0) or include its one-loop correction (1).", 
      "TableText",ExpressionUUID->"edeea29a-d1bf-4a1b-b6c4-59df565bbc2c"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "f4266e55-09fd-42bb-a17b-80eee2abb12f"], 
     RowBox[{"\"\<Inverse\>\"", " ", 
-     TemplateBox[{710350},
-      "ExampleJumpLink"]}], "\"\<Exact\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<Exact\>\"", Cell["\<\
 From Warsaw to Mainz, use the exact inverse (\"Exact\") or its expansion to \
 first order (\"FirstOrder\").\
 \>", "TableText",ExpressionUUID->"60bce531-cffa-4075-80fe-b50a35369d3b"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "52387f03-959e-4415-b76b-86668320fd74"], 
     RowBox[{"\"\<RealParameters\>\"", " ", 
-     TemplateBox[{710354},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Treat symbols in the values as real (the default with a scale) or as complex \
 (the default without).\
 \>", "TableText",ExpressionUUID->"a61281f8-2e4d-42ef-b298-a62eec9db102"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "e31774e9-eaf4-4d18-80e9-0edf76518e5e"], 
     RowBox[{"\"\<Context\>\"", " ", 
-     TemplateBox[{710358},
-      "ExampleJumpLink"]}], "Automatic", Cell[
+     ""                   
+                        }], "Automatic", Cell[
     "Put the coefficients of the result in another context.", "TableText",
      ExpressionUUID->"44e1eeb5-398a-4a8c-9e15-194e31b9e1fc"]}
   }]], "3ColumnTableMod",
@@ -369,7 +369,7 @@ Treat symbols in the values as real (the default with a scale) or as complex \
  CellID->710325,ExpressionUUID->"5e6f14b0-d083-4e94-bc2d-79b38ea20fb4"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710326,ExpressionUUID->"8182ecf6-9598-43ee-b3c5-9c353532231e"]

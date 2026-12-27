@@ -58,7 +58,7 @@
    ============================================================ *)
 
 (* The version of Maeli, printed in the load banner; equal to the version of CITATION.cff and of the User Guide. *)
-$MaeliVersion = "0.5.2";
+$MaeliVersion = "0.5.3";
 
 If[!ValueQ[loadEras],    loadEras    = {"Current", "Future"}];
 If[!ValueQ[loadClasses], loadClasses = All];

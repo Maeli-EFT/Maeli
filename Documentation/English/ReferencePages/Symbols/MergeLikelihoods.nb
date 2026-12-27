@@ -275,22 +275,22 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "b105033f-7aa0-4c55-9243-e7cdc3baffe6"], 
     RowBox[{"\"\<Name\>\"", " ", 
-     TemplateBox[{710119},
-      "ExampleJumpLink"]}], "Automatic", Cell[
+     ""                   
+                        }], "Automatic", Cell[
     "Name the merged likelihood.", "TableText",ExpressionUUID->
      "d2e6df27-d0c3-41ee-982c-6481fb736c3e"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "8b6ff495-2a86-4e46-b447-07075f6ea4ad"], 
     RowBox[{"\"\<Verbose\>\"", " ", 
-     TemplateBox[{710128},
-      "ExampleJumpLink"]}], "True", Cell[
+     ""                   
+                        }], "True", Cell[
     "Print progress.", "TableText",ExpressionUUID->
      "15629c78-6402-48d0-8ff2-b91201edb9a8"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "226773ac-cd27-4e7b-b9e6-e294e1fa5f60"], 
     RowBox[{"\"\<BuildPullTable\>\"", " ", 
-     TemplateBox[{710137},
-      "ExampleJumpLink"]}], "Inherit", Cell["\<\
+     ""                   
+                        }], "Inherit", Cell["\<\
 Inherit keeps the pull rows when all inputs have them. True makes missing \
 rows, and False drops all rows.\
 \>", "TableText",ExpressionUUID->"110d1ec8-74ae-4364-a634-be85e2625b00"]}
@@ -301,7 +301,7 @@ rows, and False drops all rows.\
  CellID->710101,ExpressionUUID->"a9a883c6-1528-492b-b5a3-0b1b2dc93e8c"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710102,ExpressionUUID->"fc5b31e7-39c2-4431-959e-6e17cf44dd7d"]

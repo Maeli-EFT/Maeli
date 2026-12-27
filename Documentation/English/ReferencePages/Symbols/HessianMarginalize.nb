@@ -333,23 +333,23 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "534d2456-d14a-48ae-bbc3-97e88fcf823c"], 
     RowBox[{"\"\<DeltaChi2\>\"", " ", 
-     TemplateBox[{710347},
-      "ExampleJumpLink"]}], "4", Cell[
+     ""                   
+                        }], "4", Cell[
     "Set the increase in \[Chi]\.b2 that defines an interval.", "TableText",
      ExpressionUUID->"d8534f05-f5a1-4e19-af3f-4fa9c98eadca"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "ca8f6d9e-e8fb-4458-8755-42b9e88d91c1"], 
     RowBox[{"\"\<Fixed\>\"", " ", 
-     TemplateBox[{710353},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", "}"}], Cell[
     "Give rules that hold other coefficients at fixed values.", "TableText",
      ExpressionUUID->"bad94f0b-f170-4cb4-a8f1-e83a48cbe506"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "1c5f62ed-49c3-4c9a-a852-0c34262b1e75"], 
     RowBox[{"\"\<AllowAbsent\>\"", " ", 
-     TemplateBox[{710359},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Allow variables that the likelihood does not have, for example in a list \
 shared by several likelihoods. Such variables have no effect. Check the \
 spelling first.\
@@ -357,16 +357,16 @@ spelling first.\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "d11703c3-3869-4d70-92fd-2774f0266464"], 
     RowBox[{"\"\<FlatTolerance\>\"", " ", 
-     TemplateBox[{710367},
-      "ExampleJumpLink"]}], "1.`*^-13", Cell["\<\
+     ""                   
+                        }], "1.`*^-13", Cell["\<\
 Set the singular value of the scaled response below which a direction counts \
 as flat.\
 \>", "TableText",ExpressionUUID->"e1fe423d-8c02-468a-ac3d-296e82bd84f1"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "20b7bf1c-e14a-48cc-bed1-28266252f70d"], 
     RowBox[{"\"\<WeakScale\>\"", " ", 
-     TemplateBox[{710373},
-      "ExampleJumpLink"]}], "0.5`", Cell[
+     ""                   
+                        }], "0.5`", Cell[
     "Set the scale in TeV below which a direction counts as weak.", 
      "TableText",ExpressionUUID->"ba1a315d-78b0-4ad0-a123-824fde537a67"]}
   }]], "3ColumnTableMod",
@@ -377,7 +377,7 @@ as flat.\
  CellID->710308,ExpressionUUID->"27743382-d0f7-488a-b252-d6ba22e8c602"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710309,ExpressionUUID->"11530d2e-b06c-48d6-8b6d-75026f3e7306"]

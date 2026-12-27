@@ -170,6 +170,11 @@ documentation as an issue at
 with the Maeli version (`$MaeliVersion`), the Mathematica version, the
 operating system and the lines that show the problem.
 
+## New in 0.5.3
+
+The option tables of the help pages no longer show pink boxes in versions of
+Mathematica before 13.2. The data and the results are those of version 0.5.2.
+
 ## New in 0.5.2
 
 The help pages no longer show a red error box in versions of Mathematica before

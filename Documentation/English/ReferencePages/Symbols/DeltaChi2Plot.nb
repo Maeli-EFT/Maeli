@@ -329,61 +329,61 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "624cb526-5162-44b5-ae0e-9b150df9138d"], 
     RowBox[{"\"\<Fixed\>\"", " ", 
-     TemplateBox[{710581},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", "}"}], Cell[
     "Give rules that hold other coefficients at fixed values.", "TableText",
      ExpressionUUID->"e910bfe7-c77f-46e6-b391-31c5e54110ca"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "77180b32-f94f-43e3-aa3a-a34c89852566"], 
     RowBox[{"\"\<Model\>\"", " ", 
-     TemplateBox[{710587},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Express the coefficients through the two parameters of the axes.\
 \>", "TableText",ExpressionUUID->"49325779-b731-4216-badc-915b75fee4ce"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "a20bf51c-2f67-4345-9361-fa421f38f08e"], 
     RowBox[{"\"\<Minimum\>\"", " ", 
-     TemplateBox[{710593},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Count the levels from the fitted minimum (Automatic), from the SM point (\"SM\
 \") or from a given value of \[Chi]\.b2.\
 \>", "TableText",ExpressionUUID->"c3976371-eef4-4947-98bf-2c111264d589"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "f1983719-5419-42ba-b884-55a8b5062637"], 
     RowBox[{"\"\<MinimumRegion\>\"", " ", 
-     TemplateBox[{710599},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Search the minimum inside a rectangle, given in the order of the axes.\
 \>", "TableText",ExpressionUUID->"a263e7f0-181e-45a8-9f2b-9d7db0303bc2"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "9b4b2ed9-75a8-46c3-a060-ec52220d701c"], 
     RowBox[{"\"\<Combine\>\"", " ", 
-     TemplateBox[{710607},
-      "ExampleJumpLink"]}], "False", Cell[
+     ""                   
+                        }], "False", Cell[
     "Add the sum of the likelihoods to their individual results.", 
      "TableText",ExpressionUUID->"1f318517-14f0-4577-8be6-8f17a93ac3ff"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "8d48d1ec-ee3f-4ec9-a429-8a3fc7a37bf6"], 
     RowBox[{"\"\<Region\>\"", " ", 
-     TemplateBox[{710616},
-      "ExampleJumpLink"]}], "\"\<SM\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<SM\>\"", Cell["\<\
 Count the levels from the minimum on the SM side (\"SM\") or from the lowest \
 minimum (\"Global\").\
 \>", "TableText",ExpressionUUID->"28b27e2e-b8e7-4f15-9030-0b60b9147e83"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "eb36ace5-a143-464e-92c0-ef2747b6d70c"], 
     RowBox[{"\"\<DeltaChi2\>\"", " ", 
-     TemplateBox[{710622},
-      "ExampleJumpLink"]}], "5.99`", Cell["\<\
+     ""                   
+                        }], "5.99`", Cell["\<\
 Give one level or a list of levels. With \"Region\" -> \"SM\" the largest \
 level sets the region around the SM point.\
 \>", "TableText",ExpressionUUID->"78a03973-4d29-46d0-90ca-f42b1c4016fd"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "5ae10966-e71d-43c1-b476-cf6004b1995a"], 
     RowBox[{"\"\<Profile\>\"", " ", 
-     TemplateBox[{710629},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Minimize \[Chi]\.b2 over the named variables at every point of the plane: \
 \"SMInputs\", a list of variables, or one entry per likelihood (None, \
 \"SMInputs\" or a list). They must enter the predictions linearly.\
@@ -391,66 +391,66 @@ Minimize \[Chi]\.b2 over the named variables at every point of the plane: \
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "19d09dc7-1855-4eec-8dc4-eb46427ed17a"], 
     RowBox[{"\"\<Filling\>\"", " ", 
-     TemplateBox[{710635},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Choose the allowed or excluded side, False for outlines, or an opacity from 0 \
 to 1.\
 \>", "TableText",ExpressionUUID->"4773a13f-818c-4b7c-96e4-0353aaa7c50a"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "b8f28480-3c2a-414b-8ea7-a9163f88359a"], 
     RowBox[{"\"\<BestFit\>\"", " ", 
-     TemplateBox[{710641},
-      "ExampleJumpLink"]}], "False", Cell[
+     ""                   
+                        }], "False", Cell[
     "Show the position of the fitted minimum.", "TableText",ExpressionUUID->
      "74d185d0-e901-419f-8390-3a2acb3ba451"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "931fe146-68ab-4d17-98c1-8867d67e3d06"], 
     RowBox[{"\"\<SMPoint\>\"", " ", 
-     TemplateBox[{710647},
-      "ExampleJumpLink"]}], "True", Cell[
+     ""                   
+                        }], "True", Cell[
     "Mark the SM point.", "TableText",ExpressionUUID->
      "fa450c26-249e-45d8-ad5d-b23c31ba08dc"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "5d96ccc4-9cfd-426d-bb91-5c92eae19c69"], 
     RowBox[{"\"\<TeX\>\"", " ", 
-     TemplateBox[{710653},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Typeset the axis labels with LaTeX when pdflatex is available (Automatic), or \
 with Mathematica (False).\
 \>", "TableText",ExpressionUUID->"95319845-e779-4cb8-8e32-fd1fb1a0df55"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "324ae978-047a-4ac8-9050-9e6cb32836a9"], 
     RowBox[{"PlotStyle", " ", 
-     TemplateBox[{710659},
-      "ExampleJumpLink"]}], "Automatic", Cell[
+     ""                   
+                        }], "Automatic", Cell[
     "Set the color and style of each region.", "TableText",ExpressionUUID->
      "295cdb02-5628-4a5d-ba26-7a4a3226d87e"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "dbaa3bdd-4217-4f79-a71e-9260b552273e"], 
     RowBox[{"PlotLegends", " ", 
-     TemplateBox[{710665},
-      "ExampleJumpLink"]}], "Automatic", Cell[
+     ""                   
+                        }], "Automatic", Cell[
     "Use automatic labels, a list of labels, Placed, or None.", "TableText",
      ExpressionUUID->"517b678c-8477-4666-af95-cf101acc365e"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "c9d283ff-a827-4df4-afe5-7188115bca4c"], 
     RowBox[{"PlotPoints", " ", 
-     TemplateBox[{710671},
-      "ExampleJumpLink"]}], "40", Cell["\<\
+     ""                   
+                        }], "40", Cell["\<\
 Set the number of initial sample points in each direction, at least five.\
 \>", "TableText",ExpressionUUID->"a2d78293-cdcd-4aea-b824-3260ddf989ed"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "d311f54e-9c09-4fb5-b745-a0e941bcdcb9"], 
     RowBox[{"MaxRecursion", " ", 
-     TemplateBox[{710677},
-      "ExampleJumpLink"]}], "2", Cell[
+     ""                   
+                        }], "2", Cell[
     "Set the maximum number of adaptive refinements.", "TableText",
      ExpressionUUID->"da4d5e9e-3f75-4e41-b175-38ec87fd2dfe"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "3a5a0340-3de1-41c5-b53a-598fdb19c01c"], 
     RowBox[{"ScalingFunctions", " ", 
-     TemplateBox[{710683},
-      "ExampleJumpLink"]}], "None", Cell["\<\
+     ""                   
+                        }], "None", Cell["\<\
 Use linear or logarithmic axes. A logarithmic axis needs positive limits.\
 \>", "TableText",ExpressionUUID->"784ef752-0164-43d5-bb33-5cd1ddd803e2"]}
   }]], "3ColumnTableMod",
@@ -467,7 +467,7 @@ Use linear or logarithmic axes. A logarithmic axis needs positive limits.\
  CellID->710563,ExpressionUUID->"5fe63ba5-1b4a-4af3-9bd9-0b2edbadd90d"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710564,ExpressionUUID->"1ead9b26-7380-4f7a-9a08-bdab7d614e2b"]

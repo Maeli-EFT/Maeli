@@ -290,23 +290,23 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "b1c9a2a1-538d-4d47-afc6-95f2c85a9f89"], 
     RowBox[{"Collider", " ", 
-     TemplateBox[{710022},
-      "ExampleJumpLink"]}], "\"\<FCCee\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<FCCee\>\"", Cell["\<\
 The projected electron\[Dash]positron data are those of FCC-ee, so \"FCCee\", \
 the default, is the only value.\
 \>", "TableText",ExpressionUUID->"f57f9eda-1d98-4864-bc70-50b96584a1a1"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "1bc6ffa9-98cb-4f44-9e4f-d9222288b902"], 
     RowBox[{"EWPOTheory", " ", 
-     TemplateBox[{710026},
-      "ExampleJumpLink"]}], "\"\<S1\>\"", Cell[
+     ""                   
+                        }], "\"\<S1\>\"", Cell[
     "Choose the projection scenario from \"S0\" through \"S3\".", "TableText",
      ExpressionUUID->"4fd4eaf8-e074-44c2-8b2d-909dba24e45f"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "74d8ddb2-7683-485c-93b5-b393c9010f17"], 
     RowBox[{"\"\<Experiment\>\"", " ", 
-     TemplateBox[{710030},
-      "ExampleJumpLink"]}], "All", Cell["\<\
+     ""                   
+                        }], "All", Cell["\<\
 Keep only the blocks of the named experiments, for an observable measured by \
 several: the electron and tau asymmetries by LEP and SLD.\
 \>", "TableText",ExpressionUUID->"5b66e782-4b47-4d86-b84f-8887ca39c837"]}
@@ -317,7 +317,7 @@ several: the electron and tau asymmetries by LEP and SLD.\
  CellID->710004,ExpressionUUID->"c417d19b-b525-4fa1-88db-9e3ef29e0754"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710005,ExpressionUUID->"a81d8e27-6be9-41b9-a659-c9bf5d17cfee"]

@@ -365,38 +365,38 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "64f99193-1f79-47dc-9541-675034a53270"], 
     RowBox[{"\"\<DeltaChi2\>\"", " ", 
-     TemplateBox[{710050},
-      "ExampleJumpLink"]}], "4", Cell[
+     ""                   
+                        }], "4", Cell[
     "Set the increase in \[Chi]\.b2 above the reference minimum.", 
      "TableText",ExpressionUUID->"95d71323-6c4e-4c88-aae9-e951083894bc"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "32c73715-f3d4-4e52-ba3d-d612fddad459"], 
     RowBox[{"\"\<Fixed\>\"", " ", 
-     TemplateBox[{710056},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", "}"}], Cell[
     "Give rules that hold other coefficients at fixed values.", "TableText",
      ExpressionUUID->"f0148335-0d8b-4e37-92cb-840600a91c3f"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "655f7165-0c2f-446d-a686-a6dbcf34437c"], 
     RowBox[{"\"\<ConstrainingObs\>\"", " ", 
-     TemplateBox[{710062},
-      "ExampleJumpLink"]}], "True", Cell["\<\
+     ""                   
+                        }], "True", Cell["\<\
 Name the observable whose \[Chi]\.b2 rises most at each edge (see \"RankBy\").\
 \>", "TableText",ExpressionUUID->"4dff45fc-a525-4b54-911b-4316c1da7881"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "273d1d60-5a07-4ecf-97fe-9ead025e0832"], 
     RowBox[{"\"\<Bins\>\"", " ", 
-     TemplateBox[{710073},
-      "ExampleJumpLink"]}], "Automatic", Cell["\<\
+     ""                   
+                        }], "Automatic", Cell["\<\
 Name the channel or group of a bin (Automatic), also the kinematic range \
 (All), or only the observable (None).\
 \>", "TableText",ExpressionUUID->"7e154a52-e90e-4d58-902c-414f735719bb"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "0fc0a5d1-69bf-41fe-8139-52e065ef51e2"], 
     RowBox[{"\"\<AllowAbsent\>\"", " ", 
-     TemplateBox[{710079},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Allow variables that the likelihood does not have, for example in a list \
 shared by several likelihoods. Such variables have no effect. Check the \
 spelling first.\
@@ -404,16 +404,16 @@ spelling first.\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "2e46aaa2-a9c6-4c4d-acfd-a28ccedb3089"], 
     RowBox[{"\"\<Region\>\"", " ", 
-     TemplateBox[{710085},
-      "ExampleJumpLink"]}], "\"\<SM\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<SM\>\"", Cell["\<\
 Count the interval from the minimum on the SM side with \"SM\", or from the \
 lowest minimum with \"Global\".\
 \>", "TableText",ExpressionUUID->"d386e6b9-c708-483a-8ff1-a7f9c4a4e692"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "a892c404-b752-420d-af2e-01f04ade08ba"], 
     RowBox[{"\"\<MassRange\>\"", " ", 
-     TemplateBox[{710091},
-      "ExampleJumpLink"]}], 
+     ""                   
+                        }], 
     RowBox[{"{", 
      RowBox[{"250.`", ",", "2.5`*^19"}], "}"}], Cell[
     "Set the range in which a lower limit on a mass is searched.", 
@@ -421,8 +421,8 @@ lowest minimum with \"Global\".\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "50f106db-c5bd-432f-b6a6-7be66b6fe7b5"], 
     RowBox[{"\"\<Details\>\"", " ", 
-     TemplateBox[{710097},
-      "ExampleJumpLink"]}], "False", Cell["\<\
+     ""                   
+                        }], "False", Cell["\<\
 Return the short form (False) or the detailed rows (True): a flat list, one \
 row per variable and likelihood, with the status, the level \[CapitalDelta]\
 \[Chi]\.b2, the reference minimum, every allowed interval, the edges and the \
@@ -432,8 +432,8 @@ likelihood (no \"Interval\").\
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "41b53919-fea5-4277-8a7a-0019065873b4"], 
     RowBox[{"\"\<RankBy\>\"", " ", 
-     TemplateBox[{710044},
-      "ExampleJumpLink"]}], "\"\<DeltaChi2\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<DeltaChi2\>\"", Cell["\<\
 Choose how the observable at an edge is ranked: by the rise of \[Chi]\.b2 \
 (\"DeltaChi2\"), the change of Sqrt[\[Chi]\.b2] (\"DeltaPull\"), or the move \
 of the prediction in units of the error (\"Shift\").\
@@ -448,7 +448,7 @@ of the prediction in units of the error (\"Shift\").\
  CellID->710012,ExpressionUUID->"9891f775-24fe-4f86-be84-88fd7adcf834"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710013,ExpressionUUID->"2b6800ed-3930-4e28-bc48-87b53e213813"]

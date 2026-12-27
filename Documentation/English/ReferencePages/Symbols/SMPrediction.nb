@@ -274,16 +274,16 @@ Cell[BoxData[GridBox[{
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "b74f38ef-a8fd-4299-b7ef-6429ecc7098b"], 
     RowBox[{"\"\<SMPredictions\>\"", " ", 
-     TemplateBox[{710108},
-      "ExampleJumpLink"]}], "\"\<Best\>\"", Cell["\<\
+     ""                   
+                        }], "\"\<Best\>\"", Cell["\<\
 Return the most precise prediction (\"Best\") or the one at the order of \
 \"PertOrder\" (\"OrderMatched\").\
 \>", "TableText",ExpressionUUID->"c35385c3-dd36-403b-8677-cebe6946be39"]},
    {Cell["      ", "TableRowIcon",ExpressionUUID->
      "c384e7b9-52db-41c8-9db8-c3ea62f66cc6"], 
     RowBox[{"\"\<PertOrder\>\"", " ", 
-     TemplateBox[{710112},
-      "ExampleJumpLink"]}], "\"\<NLO\>\"", Cell[
+     ""                   
+                        }], "\"\<NLO\>\"", Cell[
     "Use \"NLO\" where available, or \"LO\".", "TableText",ExpressionUUID->
      "c773b037-be08-4854-af84-26ccf36b3137"]}
   }]], "3ColumnTableMod",
@@ -293,7 +293,7 @@ Return the most precise prediction (\"Best\") or the one at the order of \
  CellID->710095,ExpressionUUID->"25c163f8-69ed-4d64-bef9-46b35b550533"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.2 release, loaded with \
+The examples need the complete Maeli 0.5.3 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710096,ExpressionUUID->"ad2e1bb1-cacf-43a0-b02f-e5b737cdb409"]
