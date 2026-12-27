@@ -134,6 +134,16 @@ inspect[dir_, prev_] := Module[{v = None},
 (* the highest folder of a path that does not exist yet (created by the installer, removed again on a failure) *)
 firstMissing[p_] := Module[{q = p}, While[!DirectoryQ[FileNameDrop[q, -1]], q = FileNameDrop[q, -1]]; q];
 
+(* download the archive; gives the HTTP status, or None without an answer. Options that a version of Mathematica does not
+   know make URLDownload fail (ProgressReporting is not in 12.1), so only known ones are given, and the plain call follows
+   when there is no status. The progress is shown in a notebook only (in a script it would be hundreds of lines).
+   For the same reason the cleanup below uses Internal`WithLocalSettings: WithCleanup exists from 12.2 on. *)
+download[url_, file_] := Module[{ask, r},
+  ask[o___] := Replace[Quiet[URLDownload[url, file, {"StatusCode"}, o]], {a_Association :> Lookup[a, "StatusCode", None]}];
+  r = ask @@ FilterRules[{TimeConstraint -> <|"Connecting" -> 30, "Reading" -> 3600|>, ProgressReporting -> TrueQ[$Notebooks]}, Options[URLDownload]];
+  If[!IntegerQ[r], r = ask[]];
+  If[IntegerQ[r], r, None]];
+
 (* step 4: load the new copy in a kernel of its own and build the LEP likelihood. True, or what went wrong *)
 loadTest[dir_, version_] := Module[{k, r},
   k = Cases[{Quiet[LaunchKernels[1]]}, _KernelObject, Infinity];
@@ -168,7 +178,7 @@ install[opts_] := Catch[Module[
         say["canceled; nothing was changed."]; Throw[dir, stopTag]],
       stop["Maeli ", vOld, " is installed in ", dir, ". To replace it from a script, set MaeliInstaller`$Options = {\"Overwrite\" -> True} first. Nothing was changed."]]];
 
-  WithCleanup[
+  Internal`WithLocalSettings[Null,
     If[!DirectoryQ[parent],
       made = firstMissing[parent];
       If[Quiet[CreateDirectory[parent, CreateIntermediateDirectories -> True]] === $Failed,
@@ -176,16 +186,14 @@ install[opts_] := Catch[Module[
     (* everything is prepared in a hidden folder beside the target (the same disk, so that the last step is a rename) *)
     work = FileNameJoin[{parent, ".maeli-install-" <> CreateUUID[]}];
     If[Quiet[CreateDirectory[work]] === $Failed, stop["no folder can be created in ", parent, ". Nothing was changed."]];
-    WithCleanup[
+    Internal`WithLocalSettings[Null,
       (* 1. download *)
       zip = FileNameJoin[{work, "maeli.zip"}];
       If[StringMatchQ[o["Source"], "http" ~~ ("s" | "") ~~ "://" ~~ __],
         say["downloading Maeli from ", o["Source"], " (about 90 MB) ..."];
-        status = Quiet[URLDownload[o["Source"], zip, {"StatusCode"}, TimeConstraint -> <|"Connecting" -> 30, "Reading" -> 3600|>,
-          ProgressReporting -> TrueQ[$Notebooks]]];   (* in a script the progress would be hundreds of lines *)
-        status = If[AssociationQ[status], status["StatusCode"], status];
+        status = download[o["Source"], zip];
         If[status =!= 200 || !FileExistsQ[zip],
-          stop["the download failed (", If[IntegerQ[status], "HTTP status " <> ToString[status], "no connection"], "). Nothing was changed."]],
+          stop["the download failed (", If[IntegerQ[status], "HTTP status " <> ToString[status], "no connection, or Mathematica could not download the file"], "). Nothing was changed. The README says how to install Maeli by hand."]],
         If[!FileExistsQ[o["Source"]] || Quiet[CopyFile[o["Source"], zip]] === $Failed,
           stop["the file ", o["Source"], " cannot be read. Nothing was changed."]]];
       If[Quiet[ExtractArchive[zip, FileNameJoin[{work, "x"}]]] === $Failed,

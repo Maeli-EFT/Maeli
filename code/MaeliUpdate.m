@@ -86,7 +86,7 @@ MaeliCheckForUpdate[opts : OptionsPattern[]] /;
     Return[result[False], Module]];
   (* the installer reads its options from MaeliInstaller`$Options: the caller's value is put back afterwards *)
   saved = OwnValues[MaeliInstaller`$Options];
-  res = WithCleanup[
+  res = Internal`WithLocalSettings[   (* WithCleanup exists from Mathematica 12.2 on *)
     MaeliInstaller`$Options = Join[{"Directory" -> dir, "Overwrite" -> True, "Expect" -> latest}, MaeliUpdate`$InstallerOptions],
     Quiet[Check[Import[base <> "install.wl", "Package"], $Failed, Import::nffil, Import::fmterr]],
     OwnValues[MaeliInstaller`$Options] = saved];
