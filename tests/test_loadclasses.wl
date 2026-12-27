@@ -141,7 +141,13 @@ report["a load clears parametric SM tables left by an earlier load",
   With[{r = run[buildP[GetObservables["Current", "XFixture"], "ParametricSM" -> True]]},
     r[[1]] === $Aborted && AnyTrue[r[[2]], StringContainsQ[#, "ERROR"] && StringContainsQ[#, "ParametricSM"] &]]];
 fxFull = fixture[All];
+(* a Mathematica older than 12.1: Maeli loads with a NOTE; none from 12.1 on ($VersionNumber is locked: a copy of Maeli.m
+   with the number written in) *)
+oldNote = Table[
+  Export[FileNameJoin[{tmp, "Maeli_v.m"}], StringReplace[ReadString["Maeli.m"], "$VersionNumber" -> v], "Text"];
+  With[{r = run[Get[FileNameJoin[{tmp, "Maeli_v.m"}]]]}, r[[1]] =!= $Aborted && StringContainsQ[ToString[r[[2]]], "12.1 or later"]], {v, {"12.0", "12.1"}}];
 DeleteDirectory[tmp, DeleteContents -> True];
+report["a version before 12.1 loads with a NOTE, 12.1 without", oldNote === {True, False}];
 report["full load of the copy needs no cross-class NOTE",
   fxFull =!= $Aborted && NoneTrue[fxFull[[4]], StringContainsQ[#, "NOTE: loadClasses"] &]];
 report["a dependency needed in both eras loads both (fixture): registry entry and likelihoods == full load",

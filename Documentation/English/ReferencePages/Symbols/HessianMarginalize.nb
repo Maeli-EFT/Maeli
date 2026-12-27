@@ -377,7 +377,7 @@ as flat.\
  CellID->710308,ExpressionUUID->"27743382-d0f7-488a-b252-d6ba22e8c602"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710309,ExpressionUUID->"11530d2e-b06c-48d6-8b6d-75026f3e7306"]

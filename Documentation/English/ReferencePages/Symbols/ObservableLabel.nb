@@ -314,7 +314,7 @@ identify a bin across sessions, keep the observable name and bin number.\
  CellID->710004,ExpressionUUID->"34dbdeb5-1f13-45f8-9585-af905686e176"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710005,ExpressionUUID->"fca49541-5e77-4933-b5bc-e2a3605ebdff"]

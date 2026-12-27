@@ -17,7 +17,7 @@ functions and the errors met most often.
 
 ## Running it
 
-Fresh numbers need the Maeli repository and a Wolfram kernel (Mathematica 15.0 was used for the numbers here).
+Fresh numbers need the Maeli repository and a Wolfram kernel (Mathematica 12.1 or later; 15.0 was used for the numbers here).
 Without a kernel you can still write the script for the user; then say that the numbers quoted in this file are
 its examples, not results of the user's run.
 
@@ -43,7 +43,7 @@ $MaeliVersion  (* the version, a string *)
 
 - **Version.** This file describes version 0.5.0 and later. The first lines of the load output name the
   version.
-- **Reference pages.** With Maeli in Wolfram Applications (or a copy loaded with its full path), select a symbol and choose Find Selected Function in the Help menu of Mathematica 15 or later (F1 on Windows and Linux). Choose MaeliHelp if several packages use the same name.
+- **Reference pages.** With Maeli in Wolfram Applications (or a copy loaded with its full path), select a symbol and choose Find Selected Function in the Help menu (F1 on Windows and Linux). Choose MaeliHelp if several packages use the same name.
 - **Scripts.** Run with `WolframKernel -script file.wl` (on macOS
   `/Applications/Wolfram.app/Contents/MacOS/WolframKernel`) or `wolframscript -file file.wl`. A script shows
   only what it prints: wrap the result in `Print`. In a notebook each cell shows its value.

@@ -448,7 +448,7 @@ of the prediction in units of the error (\"Shift\").\
  CellID->710012,ExpressionUUID->"9891f775-24fe-4f86-be84-88fd7adcf834"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710013,ExpressionUUID->"2b6800ed-3930-4e28-bc48-87b53e213813"]

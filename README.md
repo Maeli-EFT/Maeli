@@ -34,8 +34,9 @@ the Z pole, the top and the Higgs blocks are obtained, their uncertainties and t
 
 ## Requirements
 
-- Wolfram Mathematica (tested with version 15.0 on macOS; Maeli has not been
-  tested on Windows or Linux, and neither has its installer).
+- Wolfram Mathematica 12.1 or later. Maeli is developed and tested with version
+  15.0 on macOS; it has not been tested on Windows or Linux, and neither has
+  its installer.
 - Nothing else: the renormalization-group running of the Wilson coefficients
   to a high scale, at one and two loops, is included (`MaeliEvolve`; see the
   user guide). It was built using the two-loop beta functions of
@@ -168,6 +169,12 @@ documentation as an issue at
 [github.com/Maeli-EFT/Maeli/issues](https://github.com/Maeli-EFT/Maeli/issues),
 with the Maeli version (`$MaeliVersion`), the Mathematica version, the
 operating system and the lines that show the problem.
+
+## New in 0.5.1
+
+Maeli works with Mathematica 12.1 and later. The changes concern the installer,
+the help pages and the typeset labels of plots; the data and the results are
+those of version 0.5.0.
 
 ## New in 0.5.0
 

@@ -7406,7 +7406,9 @@ $dcTeXJob = 0;
 dcTeX[s_String, size_] := Module[{key = {s, size}, exe = dcPdflatex[], dir, final, job, src, read, make, gr},
   If[KeyExistsQ[$dcTeXCache, key], Return[$dcTeXCache[key]]];
   If[exe === None, Return[$Failed]];
+  (* the pages as graphics: the element is "PageGraphics" from Mathematica 12.2 on, "Pages" before *)
   read[file_] := Module[{g = Quiet[Check[Import[file, "PageGraphics"], $Failed]]},
+    If[!MatchQ[g, {_Graphics, ___}], g = Quiet[Check[Import[file, "Pages"], $Failed]]];
     If[MatchQ[g, {_Graphics, ___}] && !FreeQ[First[g], _FilledCurve] && FreeQ[First[g], _Text], First[g], $Failed]];
   make[] := Module[{proc, t0, okQ = False},
     job = FileNameJoin[{dir, "job_" <> IntegerString[$ProcessID] <> "_" <>
@@ -11793,12 +11795,12 @@ AddPriors[lik_Association, rulesRaw_, opts:OptionsPattern[]] /;
 (* ============================================================
    Block-selection API (4-level hierarchy)
 
-       era ∈ {"Current", "Future"}
-       class ∈ the classes present in code/ (e.g. "ZandWpole_ee",
+       era in {"Current", "Future"}
+       class in the classes present in code/ (e.g. "ZandWpole_ee",
                 "Top_LHC", "Higgs_LHC", "AbovePole_ee")
        (* ZandWpole_ee = e+e- Z/W-pole data only. *)
        (* Higgs_LHC = signal strengths + di-Higgs. *)
-       subclass ∈ depends-on-class (e.g. tt, 4top, Z_pole, signal_strength)
+       subclass in depends-on-class (e.g. tt, 4top, Z_pole, signal_strength)
 
    The accessor is GetObservables (below), with PrintObservables. The
    older selectors (ObservablesAll, ObservableClass,
@@ -13118,7 +13120,7 @@ ToWCxf[args___] := (
    The functions of the running (MaeliEvolve...) and MaeliCheckForUpdate
    carry their own usage messages.
    ============================================================ *)
-BuildLikelihood::usage = "BuildLikelihood[name, blocks, opts] builds the χ² likelihood of a list of measurement blocks (from GetObservables) as a function of the Wilson coefficients.";
+BuildLikelihood::usage = "BuildLikelihood[name, blocks, opts] builds the \[Chi]\.b2 likelihood of a list of measurement blocks (from GetObservables) as a function of the Wilson coefficients.";
 GetObservables::usage = "GetObservables[era, class, subclass, block, observable, opts] selects measurement blocks; each level is a string, a list of strings or All, and only the era is required.";
 PrintObservables::usage = "PrintObservables[era, ...] prints the blocks GetObservables would select, grouped by era, class and subclass; PrintObservables[lik] prints those of a likelihood.";
 PrintDatasetSummary::usage = "PrintDatasetSummary[] prints a census of the data loaded in this kernel.";
@@ -13126,24 +13128,24 @@ SMPrediction::usage = "SMPrediction[obs, opts] gives the Standard Model predicti
 BSMShift::usage = "BSMShift[obs, \"PertOrder\" -> \"LO\" | \"NLO\"] gives the stored SMEFT shift of an observable, one polynomial per bin, as <|\"Linear\" -> ..., \"Quadratic\" -> ...|>.";
 LikelihoodObject::usage = "LikelihoodObject[data] is a likelihood built by BuildLikelihood; lik[\"Chi2\"], lik[\"Variables\"], lik[\"Observables\"] and Keys[lik] give its parts.";
 MaeliFunction::usage = "MaeliFunction[data] is the numerical function that Chi2Function and Chi2Gradient return when no point is given, and Chi2Hessian when the Hessian depends on the point; f[x1, ...] or f[{x1, ...}] evaluates it.";
-Chi2Function::usage = "Chi2Function[lik, vars, point] gives χ² at the point (a list with one value per variable, the other coordinates at zero); Chi2Function[lik, vars] gives the function of the variables.";
-Chi2Gradient::usage = "Chi2Gradient[lik, vars, point] gives the gradient of χ² in the listed variables at the point; Chi2Gradient[lik, vars] gives it as a function.";
-Chi2Hessian::usage = "Chi2Hessian[lik, vars, point] gives the Hessian of χ² in the listed variables at the point; Chi2Hessian[lik, vars] gives the matrix when χ² is quadratic in vars, else a function.";
-Chi2Slice::usage = "Chi2Slice[lik, vars] gives χ² as an expression in the listed variables, the other coordinates at zero; elements may be rules var -> expression.";
-Chi2QuadraticForm::usage = "Chi2QuadraticForm[lik, vars] writes χ² as c0 + b.v + v.F.v in the listed variables; an ERROR unless χ² is quadratic in them.";
+Chi2Function::usage = "Chi2Function[lik, vars, point] gives \[Chi]\.b2 at the point (a list with one value per variable, the other coordinates at zero); Chi2Function[lik, vars] gives the function of the variables.";
+Chi2Gradient::usage = "Chi2Gradient[lik, vars, point] gives the gradient of \[Chi]\.b2 in the listed variables at the point; Chi2Gradient[lik, vars] gives it as a function.";
+Chi2Hessian::usage = "Chi2Hessian[lik, vars, point] gives the Hessian of \[Chi]\.b2 in the listed variables at the point; Chi2Hessian[lik, vars] gives the matrix when \[Chi]\.b2 is quadratic in vars, else a function.";
+Chi2Slice::usage = "Chi2Slice[lik, vars] gives \[Chi]\.b2 as an expression in the listed variables, the other coordinates at zero; elements may be rules var -> expression.";
+Chi2QuadraticForm::usage = "Chi2QuadraticForm[lik, vars] writes \[Chi]\.b2 as c0 + b.v + v.F.v in the listed variables; an ERROR unless \[Chi]\.b2 is quadratic in them.";
 SingleOperatorBounds::usage = "SingleOperatorBounds[lik, coefficients, opts] gives the allowed interval of each coefficient varied on its own, its effective scale in TeV and the observable at each edge.";
 BoundTable::usage = "BoundTable[lik or {liks}, coefficients, opts] tabulates the single-coefficient limits, strongest first; BoundTable[hm] tabulates a HessianMarginalize result.";
 HessianMarginalize::usage = "HessianMarginalize[lik, vars, opts] gives the bounds on each listed variable of a Gaussian likelihood with the others marginalized, the best fit, the covariance, the flat directions and the constrained ones.";
-DeltaChi2::usage = "DeltaChi2[lik or {liks}, {x, xmin, xmax}, {y, ymin, ymax}, opts] gives the minimum and the rise of χ² above it in the plane of two variables; in a plane of coefficients the ranges may be left out, {x, y}.";
+DeltaChi2::usage = "DeltaChi2[lik or {liks}, {x, xmin, xmax}, {y, ymin, ymax}, opts] gives the minimum and the rise of \[Chi]\.b2 above it in the plane of two variables; in a plane of coefficients the ranges may be left out, {x, y}.";
 DeltaChi2Plot::usage = "DeltaChi2Plot[lik or {liks}, {x, xmin, xmax}, {y, ymin, ymax}, opts] draws the allowed region in the plane of two variables; in a plane of coefficients the ranges may be left out, {x, y}.";
-MergeLikelihoods::usage = "MergeLikelihoods[{lik1, lik2, ...}] adds the χ² of independent likelihoods; it stops with an ERROR when they share a measurement (also one observable selected under two future scenarios), mix the eras of LHC data, or differ in Maeli's own running, flavor symmetry, \"Coefficients\" or \"Model\"; different observables under different scenarios give a NOTE, and some other differences a WARNING (e.g. \"EFTtruncation\", a running function of your own).";
-AddPriors::usage = "AddPriors[lik, {var -> σ, var -> {μ, σ}, ...}] adds independent Gaussian priors on variables, Wilson coefficients, SM-input shifts or linear combinations of them; \"AllowAbsent\" -> True also accepts other symbols as new variables.";
+MergeLikelihoods::usage = "MergeLikelihoods[{lik1, lik2, ...}] adds the \[Chi]\.b2 of independent likelihoods; it stops with an ERROR when they share a measurement (also one observable selected under two future scenarios), mix the eras of LHC data, or differ in Maeli's own running, flavor symmetry, \"Coefficients\" or \"Model\"; different observables under different scenarios give a NOTE, and some other differences a WARNING (e.g. \"EFTtruncation\", a running function of your own).";
+AddPriors::usage = "AddPriors[lik, {var -> \[Sigma], var -> {\[Mu], \[Sigma]}, ...}] adds independent Gaussian priors on variables, Wilson coefficients, SM-input shifts or linear combinations of them; \"AllowAbsent\" -> True also accepts other symbols as new variables.";
 SMP::usage = "SMP[name] denotes a Standard Model input; SMP[\"dMZ\"], SMP[\"dmt\"], SMP[\"dMH\"], SMP[\"dalphas\"], SMP[\"dalphaMZ\"] are the fractional input shifts of \"ParametricSM\".";
 ObservableLabel::usage = "ObservableLabel[obs] gives the label of an observable; ObservableLabel[obs, bin] the label of one bin; ObservableLabel[label, \"Text\" | \"TeX\"] converts a returned label.";
 FromWCxf::usage = "FromWCxf[{coefficient -> value, ...}] converts values of Wilson coefficients from the WCxf convention (wilson, flavio, smelli) to Maeli's symmetric one: each value is divided by the number of equal components it stands for (2 for Cll[1, 2, 2, 1], 4 for Cee[1, 1, 2, 2], 1 for most).";
 ToWCxf::usage = "ToWCxf[{coefficient -> value, ...}] converts values of Wilson coefficients from Maeli's symmetric convention to the WCxf one: each value is multiplied by the number of equal components it stands for.";
 BuildPullTable::usage = "BuildPullTable[lik, opts] gives the likelihood with its pull rows: unchanged when it has them and no option is given, otherwise with rows made by replaying its build (\"Pulls\" -> \"blocks\" or \"bins\").";
-EvalPullTable::usage = "EvalPullTable[lik, point, opts] lists the pull rows at a point (a list of rules), largest rise of χ² from the reference first.";
+EvalPullTable::usage = "EvalPullTable[lik, point, opts] lists the pull rows at a point (a list of rules), largest rise of \[Chi]\.b2 from the reference first.";
 ConstrainingObs::usage = "ConstrainingObs[lik, point, opts] gives {label, experiment} of the first pull row of EvalPullTable at the point.";
 ExportLikelihood::usage = "ExportLikelihood[lik, path, opts] saves a likelihood, with the settings of its build, to a .wxf or .m file.";
 ImportLikelihood::usage = "ImportLikelihood[path] reads a likelihood saved with ExportLikelihood.";
@@ -13160,7 +13162,7 @@ SMInputShifts::usage = "SMInputShifts lists the five fractional SM-input shifts 
 SMInputPriorsPDG2025::usage = "SMInputPriorsPDG2025 gives priors on the fractional SM-input shifts for current data (PDG 2025), for AddPriors.";
 SMInputPriorsFCCee::usage = "SMInputPriorsFCCee gives priors on the fractional SM-input shifts for FCC-ee projections, for AddPriors.";
 $MaeliVersion::usage = "$MaeliVersion is the version of the loaded Maeli package.";
-$SymbolicChi2MaxTerms::usage = "$SymbolicChi2MaxTerms is the largest number of terms (estimated from above) for which BuildLikelihood writes the symbolic χ² by default; with \"Model\" or a symbolic \"HiScale\" its size is also limited to 2 MB.";
+$SymbolicChi2MaxTerms::usage = "$SymbolicChi2MaxTerms is the largest number of terms (estimated from above) for which BuildLikelihood writes the symbolic \[Chi]\.b2 by default; with \"Model\" or a symbolic \"HiScale\" its size is also limited to 2 MB.";
 RegisterObs::usage = "RegisterObs[name, <|...|>] adds an observable of your own to the registry (User Guide, \"Adding your own data\").";
 $ScaleArrayMaxBytes::usage = "$ScaleArrayMaxBytes limits the memory kept for the running of a likelihood whose high scale is a symbol.";
 loadEras::usage = "loadEras, set before loading Maeli.m, selects the eras to load (e.g. {\"Current\"}).";

@@ -283,7 +283,7 @@ its numerical arrays and pull rows.\
  CellID->710097,ExpressionUUID->"fc0e7360-bac3-4de3-8c76-d1f4d4a55f22"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710098,ExpressionUUID->"17d944fa-130b-44a5-aa69-530c8d96f91f"]

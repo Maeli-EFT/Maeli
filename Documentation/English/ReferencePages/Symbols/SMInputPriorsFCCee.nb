@@ -241,7 +241,7 @@ the angular ratios are measurement blocks, not priors.\
  CellID->710104,ExpressionUUID->"46ee7e26-63a8-40fc-8df9-83523127cfb5"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710105,ExpressionUUID->"b6362ccb-4ec5-4f38-9cba-0e5012bb19d3"]

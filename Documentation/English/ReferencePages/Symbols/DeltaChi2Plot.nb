@@ -467,7 +467,7 @@ Use linear or logarithmic axes. A logarithmic axis needs positive limits.\
  CellID->710563,ExpressionUUID->"5fe63ba5-1b4a-4af3-9bd9-0b2edbadd90d"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710564,ExpressionUUID->"1ead9b26-7380-4f7a-9a08-bdab7d614e2b"]

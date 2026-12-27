@@ -61,8 +61,7 @@ move it into your Wolfram Applications folder, which this opens:
 SystemOpen[FileNameJoin[{$UserBaseDirectory, "Applications"}]]
 ```
 
-**Finding help.** In Mathematica 15 or later, start a new session after
-installation. Select `BuildLikelihood` in a notebook and choose Find Selected Function
+**Finding help.** Start a new session after installation. Select `BuildLikelihood` in a notebook and choose Find Selected Function
 in the Help menu (or right-click it and choose Get Help; the F1 key on Windows and Linux). Open *Details and Options* and use the arrow beside
 an option to see it in a calculation. *Related Guides* opens the Maeli guide
 and its four tutorials. If a name is shared with another package, choose

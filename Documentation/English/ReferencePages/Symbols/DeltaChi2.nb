@@ -400,7 +400,7 @@ Minimize \[Chi]\.b2 over the named variables at every point of the plane: \
  CellID->710442,ExpressionUUID->"ee0aaca0-8078-4222-b29a-e544ef2e1d76"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710443,ExpressionUUID->"da92ae0f-bb94-4615-9732-c96a93b34dce"]

@@ -375,7 +375,7 @@ their minimum.\
  CellID->710006,ExpressionUUID->"49ae0cac-d3b5-4388-9ab3-eb4ecbf39729"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710007,ExpressionUUID->"5ecf9e86-9841-4c43-bec0-7723454b8ad1"]

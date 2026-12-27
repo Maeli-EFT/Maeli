@@ -236,7 +236,7 @@ Cell["Some examples in this documentation need both eras.", "Notes",
  CellID->710101,ExpressionUUID->"a0f122d5-145c-4738-a51d-9eb16718d9e3"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710102,ExpressionUUID->"bceeb53f-dfaf-47a5-99d1-a889fa087757"]

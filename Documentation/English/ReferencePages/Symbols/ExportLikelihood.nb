@@ -298,7 +298,7 @@ Take the format from the file extension (Automatic), or give \"WXF\" or \
  CellID->710004,ExpressionUUID->"8f2bb918-419c-4503-996d-ad4a2466ce75"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710005,ExpressionUUID->"4eb18a89-156b-4bb3-b1e2-06da98970440"]

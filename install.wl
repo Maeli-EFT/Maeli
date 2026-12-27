@@ -165,8 +165,8 @@ install[opts_] := Catch[Module[
     FileNameJoin[FileNameSplit[ExpandFileName[o["Directory"]]]]];
   parent = FileNameDrop[dir, -1];
   prev = FileNameJoin[{parent, FileNameTake[dir] <> ".previous"}];
-  If[$VersionNumber < 15,
-    say["NOTE -- Maeli is developed and tested with Wolfram 15; this is ", NumberForm[$VersionNumber, {4, 1}], "."]];
+  If[$VersionNumber < 12.1,
+    say["NOTE -- Maeli is made for Mathematica 12.1 or later; this is version ", NumberForm[$VersionNumber, {4, 1}], ". Some functions may not work."]];
 
   (* what is in the target folder now *)
   vOld = inspect[dir, prev];

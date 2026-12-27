@@ -374,7 +374,7 @@ several: the electron and tau asymmetries by LEP and SLD.\
  CellID->710007,ExpressionUUID->"feeb5b93-c93b-41a6-b879-95d5d2f78550"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710008,ExpressionUUID->"757715c6-5bfd-439e-a542-c44405cb3803"]

@@ -323,7 +323,7 @@ Write the coefficients at the initial scale in another context.\
  CellID->710006,ExpressionUUID->"eba01718-fb78-41d2-8af6-05c803d8a3b1"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710007,ExpressionUUID->"53178955-d76b-4c52-9016-291060dc1d6e"]

@@ -342,7 +342,7 @@ the error (\"Shift\").\
  CellID->710122,ExpressionUUID->"4b531b01-38a1-47c2-9748-0e35afba0ec8"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710123,ExpressionUUID->"f71fe0d4-f2c7-47cc-8092-c9998d67a05a"]

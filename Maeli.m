@@ -58,7 +58,7 @@
    ============================================================ *)
 
 (* The version of Maeli, printed in the load banner; equal to the version of CITATION.cff and of the User Guide. *)
-$MaeliVersion = "0.5.0";
+$MaeliVersion = "0.5.1";
 
 If[!ValueQ[loadEras],    loadEras    = {"Current", "Future"}];
 If[!ValueQ[loadClasses], loadClasses = All];
@@ -294,6 +294,10 @@ Module[{root, classDirs, sectionLoad, classFilter},
   With[{up = FileNameJoin[{root, "code", "MaeliUpdate.m"}]}, If[FileExistsQ[up], Get[up]]];
 ];
 
+(* the oldest version Maeli is made for; an older one loads it with a NOTE and without the help, which needs 12.1 *)
+If[$VersionNumber < 12.1,
+  Print["NOTE: Maeli is made for Mathematica 12.1 or later; this is version ", ToString[NumberForm[$VersionNumber, {4, 1}]], ". Some functions may not work."]];
+
 (* The native help (the paclet MaeliHelp: PacletInfo.wl and Documentation/ beside this file; nothing is done
    when they are missing). Mathematica finds a paclet only in
    the Applications folder, so a copy loaded by its path from another folder registers its help here, after a
@@ -303,7 +307,7 @@ Module[{root = DirectoryName[$InputFileName], canon, others, left},
   (* one spelling of a folder: absolute, without a final separator (DirectoryName ends with one, a paclet's
      "Location" does not) *)
   canon[p_] := FileNameJoin[FileNameSplit[ExpandFileName[p]]];
-  If[StringQ[root] && root =!= "" && FileExistsQ[FileNameJoin[{root, "PacletInfo.wl"}]],
+  If[$VersionNumber >= 12.1 && StringQ[root] && root =!= "" && FileExistsQ[FileNameJoin[{root, "PacletInfo.wl"}]],
     root = canon[root];
     others = Select[PacletFind["MaeliHelp"], canon[#["Location"]] =!= root &];
     Scan[Quiet[PacletDirectoryUnload[#["Location"]]] &, others];
@@ -318,7 +322,7 @@ Module[{root = DirectoryName[$InputFileName], canon, others, left},
    guide page of the help, when this copy has its help, and one example to copy; in a script or a terminal the same as
    text. The example is left out when the data it selects were not loaded (loadEras, loadClasses). *)
 Module[{root = DirectoryName[$InputFileName], helpQ, guide, grey, example, exampleQ},
-  helpQ = StringQ[root] && root =!= "" && FileExistsQ[FileNameJoin[{root, "PacletInfo.wl"}]];
+  helpQ = $VersionNumber >= 12.1 && StringQ[root] && root =!= "" && FileExistsQ[FileNameJoin[{root, "PacletInfo.wl"}]];
   guide = SelectFirst[{FileNameJoin[{"docs", "UserGuide.pdf"}], FileNameJoin[{"release", "docs", "UserGuide.pdf"}]},
             FileExistsQ[FileNameJoin[{root, #}]] &, FileNameJoin[{"docs", "UserGuide.pdf"}]];
   example = "likLEP = BuildLikelihood[\"LEP\", GetObservables[\"Current\", \"ZandWpole_ee\"]]";

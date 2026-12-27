@@ -497,7 +497,7 @@ those columns; None, the coefficients in the order given. With \"Sides\" -> \
  CellID->710157,ExpressionUUID->"1479f65f-7144-4b5b-a7d1-151dbfebddaa"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710158,ExpressionUUID->"ab0f3854-6469-423c-8c7c-00b5c2dc7090"]

@@ -241,7 +241,7 @@ to the Wilson coefficients.\
  CellID->710034,ExpressionUUID->"4f36588b-f880-43f9-8371-dc40c201acc9"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710035,ExpressionUUID->"a66c23fb-e669-4e49-8910-97b9cf049159"]

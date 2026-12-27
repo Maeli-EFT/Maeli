@@ -315,7 +315,7 @@ full matrix.\
  CellID->710074,ExpressionUUID->"acc4ad34-35c8-4471-a470-21ad7d368a0f"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.0 release, loaded with \
+The examples need the complete Maeli 0.5.1 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710075,ExpressionUUID->"75fae7ae-c46e-4e4d-9ead-821a634ffc83"]
