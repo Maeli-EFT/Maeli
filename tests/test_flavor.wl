@@ -444,7 +444,9 @@ With[{x = CHq1[1, 1], y = CHq1[2, 2], p = CHq1["ii"], k = 2^44},
  report["a coefficient 2^44 x - (2^44 - 1) y keeps its response (linear and quadratic)",
   Module[{l = mw[k x - (k - 1) y], s, l2 = mw[k x^2 - (k - 1) y^2], s2},
    s = imp[l, "U2^5"]; s2 = imp[l2, "U2^5"];
-   s["Variables"] === {p} && agree[chiAt[s, {p -> 0.001}], chiAt[l, {x -> 0.001, y -> 0.001}]] && agree[chiAt[s, {p -> 0.001}], chiAt[mw[zz], {zz -> 0.001}]] &&
+   (* the original is a difference of two numbers of order 10^10 in machine numbers: good to 1e-3 or exact, depending on the
+      processor (a fused multiply-add on Apple processors, none on Intel ones); the result is exact *)
+   s["Variables"] === {p} && Abs[chiAt[s, {p -> 0.001}]/chiAt[l, {x -> 0.001, y -> 0.001}] - 1] < 0.003 && agree[chiAt[s, {p -> 0.001}], chiAt[mw[zz], {zz -> 0.001}]] &&
     (* the quadratic one: = the original at the mapped point; both evaluate the canceling form in machine numbers, good to 1e-2 *)
     s2["Variables"] === {p} && agree[chiAt[s2, {p -> 0.3}], chiAt[l2, {x -> 0.3, y -> 0.3}]] &&
     Abs[chiAt[s2, {p -> 0.3}]/chiAt[mw[zz^2], {zz -> 0.3}] - 1] < 0.05 && Abs[chiAt[s2, {p -> 0.3}]/chiAt[mw[0. zz], {zz -> 0.3}] - 1] > 0.5]];

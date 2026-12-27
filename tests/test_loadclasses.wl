@@ -116,6 +116,8 @@ CopyFile[FileNameJoin[{root, "Maeli.m"}], FileNameJoin[{tmp, "Maeli.m"}]];
    left in the kernel by an earlier load of an installation that has them *)
 Quiet[DeleteDirectory[FileNameJoin[{tmp, "code", "SMPredictions"}], DeleteContents -> True]];
 SMShiftTable = <|"stale" -> <|"Linear" -> {0}|>|>;
+(* the folder is made first: Export does not create it in older versions of Mathematica *)
+CreateDirectory[FileNameJoin[{tmp, "code", "Datasets", #, "XFixture"}]] & /@ {"Current", "Future"};
 fixtureBlock[era_, name_, expt_] := Export[FileNameJoin[{tmp, "code", "Datasets", era, "XFixture", "fixture.m"}],
   "AppendTo[DatasetSingletons, <|\"Era\" -> \"" <> era <> "\", \"Class\" -> \"XFixture\", " <>
   "\"Subclass\" -> \"Z_pole\", \"Subclasses\" -> {\"Z_pole\"}, \"Name\" -> \"" <> name <> "\", " <>
