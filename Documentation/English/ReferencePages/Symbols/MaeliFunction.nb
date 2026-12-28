@@ -249,7 +249,7 @@ InputForm can be large.\
  CellID->710053,ExpressionUUID->"eaa2df34-7e26-43ec-a7ba-56d95b86bb48"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710054,ExpressionUUID->"a7e4dc29-89df-47ff-8edd-bec911e63d2b"]

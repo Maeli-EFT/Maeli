@@ -301,7 +301,7 @@ rows, and False drops all rows.\
  CellID->710101,ExpressionUUID->"a9a883c6-1528-492b-b5a3-0b1b2dc93e8c"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710102,ExpressionUUID->"fc5b31e7-39c2-4431-959e-6e17cf44dd7d"]

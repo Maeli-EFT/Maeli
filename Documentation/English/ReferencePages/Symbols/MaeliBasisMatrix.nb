@@ -287,7 +287,7 @@ first order (\"FirstOrder\").\
  CellID->710266,ExpressionUUID->"25939438-9b80-417e-abf4-8685719824d1"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710267,ExpressionUUID->"0d8c58cc-3ff1-4228-8787-fb425ff04f61"]

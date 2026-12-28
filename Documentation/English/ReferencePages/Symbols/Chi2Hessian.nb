@@ -356,7 +356,7 @@ spelling first.\
  CellID->710195,ExpressionUUID->"597a7219-f584-486a-8e1e-7a50d7e5925f"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710196,ExpressionUUID->"8394c519-ebe6-43d2-bc8d-1d5a96c6c964"]

@@ -252,7 +252,7 @@ also works. Outside the range of the data the result is Indeterminate.\
  CellID->710133,ExpressionUUID->"84cc7805-7bc6-4481-87cd-e30b76b727dc"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710134,ExpressionUUID->"131bb364-4f53-48e6-b429-d92dc18407c8"]

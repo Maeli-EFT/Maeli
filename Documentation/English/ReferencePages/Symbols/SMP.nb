@@ -256,7 +256,7 @@ not assign values to SMP[...]; give values through Chi2Function or rules.\
  CellID->710251,ExpressionUUID->"6a1733ef-86e1-4154-bcaa-9a2971736ef2"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710252,ExpressionUUID->"fe5a76de-143f-478f-aff7-4e0b3acfe103"]

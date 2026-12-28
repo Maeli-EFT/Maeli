@@ -245,7 +245,7 @@ memory.\
  CellID->710033,ExpressionUUID->"4947907f-67b4-4437-b4a5-83dfafcca64b"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710034,ExpressionUUID->"60aadd8f-997c-4ad7-8a28-dde7189c196f"]

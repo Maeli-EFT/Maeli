@@ -269,7 +269,7 @@ name given as a string stop with an ERROR.\
  CellID->710452,ExpressionUUID->"379aabb4-d840-404f-9adb-7325d4471f09"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710453,ExpressionUUID->"37c7f674-c120-4288-a371-6ee2da2efc88"]

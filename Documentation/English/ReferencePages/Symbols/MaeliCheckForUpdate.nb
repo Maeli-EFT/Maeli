@@ -284,7 +284,7 @@ Ask in a notebook (Automatic), install without asking (True) or only report \
  CellID->710170,ExpressionUUID->"30a98215-973e-4620-b4f0-6f40f77e57fa"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710171,ExpressionUUID->"2a37270c-db50-4ed4-b514-2b640882cbca"]
@@ -554,7 +554,7 @@ Cell[BoxData["$MaeliVersion"], "Input",
  CellLabel->"In[1]:=",
  CellID->710181,ExpressionUUID->"70a8c2cf-cbaa-4862-92df-4eff3ec2f899"],
 
-Cell[BoxData["\<\"0.5.3\"\>"], "Output",
+Cell[BoxData["\<\"0.5.4\"\>"], "Output",
  CellLabel->"Out[1]=",
  CellID->710182,ExpressionUUID->"f0970f1b-da5c-49b1-b9ca-96f043471c8a"]
 }, Open  ]]

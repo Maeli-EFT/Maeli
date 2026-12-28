@@ -714,7 +714,7 @@ Run held code on each parallel kernel before your own running function.\
  CellID->610013,ExpressionUUID->"36178eb2-b358-4b16-99bc-a2bcb823e481"],
 
 Cell[TextData[{
- "The examples need the complete Maeli 0.5.3 release, loaded with ",
+ "The examples need the complete Maeli 0.5.4 release, loaded with ",
  Cell[BoxData[
   StyleBox[
    RowBox[{"Get", "[", "\"\<Maeli/Maeli.m\>\"", "]"}], "InlineCode"]], 

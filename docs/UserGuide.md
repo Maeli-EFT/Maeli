@@ -1154,7 +1154,10 @@ DeltaChi2[higgs, {CuH[3, 3], CHbox}]  (* "Minimum", "Chi2Min", "DeltaChi2", ... 
 - Other options: `"Filling"`, `"BestFit"`, `"SMPoint"`, `PlotStyle`,
   `PlotLegends`, `PlotPoints`, `ScalingFunctions` and every option of
   `Graphics`. Labels such as `CuH[3,3]` become $C_{uH}^{33}$, set by
-  `pdflatex` when it is installed.
+  `pdflatex` when it is installed. Install Ghostscript (`gs`, version 9.15 or later)
+  too: Maeli uses it to turn the letters into outlines. Mathematica 12.1 cannot show
+  LaTeX labels without it, and later versions leave out wide accents such as
+  `\widehat`. Without these programs Mathematica sets the labels.
 - The look: each region is filled opaque in a light shade of its color
   (the colors of Mathematica 15's plots), the largest area painted first,
   so where regions overlap the smaller one lies on top, and every edge is

@@ -363,7 +363,7 @@ the predictions linearly, and data or priors must constrain them.\
  CellID->710103,ExpressionUUID->"4065b4e0-f22c-4534-9509-b809dfa1f992"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710104,ExpressionUUID->"592fd03a-eeae-487e-aafb-5a0582771eb9"]

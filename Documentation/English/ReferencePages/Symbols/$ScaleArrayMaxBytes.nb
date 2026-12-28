@@ -245,7 +245,7 @@ the other coefficients out is justified.\
  CellID->710067,ExpressionUUID->"25d483f8-9b78-4b69-b57f-8259ec423bb5"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710068,ExpressionUUID->"554c1f19-2f5e-43e3-bc2b-d67c8ba7b65f"]

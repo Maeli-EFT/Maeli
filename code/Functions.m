@@ -7362,8 +7362,8 @@ BoundTable[args___] := (
    ScalingFunctions -> {"Log" | None, "Log" | None} are understood.
    On a log axis the plot coordinate is Log10 of the value.
    Labels: "TeX" -> Automatic sets them with pdflatex when it is found
-   (no other package is needed), otherwise with Mathematica's own
-   typesetting.
+   (and Ghostscript, which Mathematica before 12.2 needs), otherwise
+   with Mathematica's own typesetting.
    ============================================================ *)
 
 $DeltaChi2PlotStyle = {Frame -> True, PlotRangePadding -> None, PlotRangeClipping -> True,
@@ -7386,31 +7386,54 @@ Options[DeltaChi2Plot] = Join[Options[DeltaChi2],
 
 (* ---------- labels ---------- *)
 
-(* the pdflatex executable, or None *)
-dcPdflatex[] := dcPdflatex[] = Module[{dirs, exe},
-  exe = If[$OperatingSystem === "Windows", "pdflatex.exe", "pdflatex"];
+(* the full path of a program, or None *)
+dcProgram[name_String] := Module[{dirs},
   dirs = Join[
     StringSplit[Replace[Environment["PATH"], Except[_String] -> ""],
                 If[$OperatingSystem === "Windows", ";", ":"]],
-    {"/Library/TeX/texbin", "/usr/local/bin", "/opt/homebrew/bin", "/usr/bin", "/usr/texbin"}];
-  First[Select[FileNameJoin[{#, exe}] & /@ dirs, FileExistsQ], None]];
+    {"/Library/TeX/texbin", "/usr/local/bin", "/opt/homebrew/bin", "/opt/local/bin", "/usr/bin", "/usr/texbin"}];
+  First[Select[FileNameJoin[{#, If[$OperatingSystem === "Windows", name <> ".exe", name]}] & /@ dirs, FileExistsQ], None]];
+dcPdflatex[] := dcPdflatex[] = dcProgram["pdflatex"];
+(* Ghostscript, or None; the option -dNoOutputFonts exists from version 9.15 on *)
+dcGhostscript[] := dcGhostscript[] = Module[{gs = dcProgram[If[$OperatingSystem === "Windows", "gswin64c", "gs"]], v},
+  v = If[gs === None, "", Quiet[RunProcess[{gs, "--version"}, "StandardOutput"]]];
+  v = If[StringQ[v], StringCases[v, StartOfString ~~ a : DigitCharacter .. ~~ "." ~~ b : DigitCharacter .. :>
+                                      FromDigits /@ {a, b}], {}];
+  If[v === {} || !OrderedQ[{{9, 15}, First[v]}], None, gs]];
+
+(* why no label can be set by LaTeX, or None. The importer of PDF files of Mathematica before 12.2 leaves out Greek
+   letters and symbols of LaTeX's fonts without a message, so it is used only on files without fonts (from Ghostscript). *)
+dcOldImporterQ[] := $VersionNumber < 12.2;
+dcTeXMissing[] := Which[
+  dcPdflatex[] === None, "pdflatex was not found",
+  dcGhostscript[] === None && dcOldImporterQ[],
+    "Ghostscript (gs) was not found, and LaTeX labels need it in Mathematica before 12.2",
+  True, None];
+
+(* run a program, at most 20 seconds: True when it ends without an error *)
+dcRunProgram[cmd_List] := Module[{proc = StartProcess[cmd], t0 = AbsoluteTime[]},
+  While[ProcessStatus[proc] === "Running" && AbsoluteTime[] - t0 < 20, Pause[0.02]];
+  If[ProcessStatus[proc] === "Running", KillProcess[proc]; False, ProcessInformation[proc, "ExitCode"] === 0]];
 
 (* a formula set by pdflatex and read back as outlines: a Graphics, or
-   $Failed. Each label is made once and kept in the temporary folder;
-   a file there that cannot be read is made again. pdflatex runs on a
-   file of its own (so that two kernels do not write the same one), with
-   -no-shell-escape, and is stopped after 20 seconds. The string is
-   LaTeX source and is run as such: give only your own. *)
+   $Failed. Ghostscript, when it is there, first turns the letters into
+   outlines: Import misplaces some letters of LaTeX's fonts slightly and
+   leaves out wide accents. Each label is made once and kept in the
+   temporary folder; a file there that cannot be read is made again.
+   pdflatex runs on a file of its own (so that two kernels do not write
+   the same one), with -no-shell-escape. The string is LaTeX source and
+   is run as such: give only your own. *)
 $dcTeXCache = <||>;
 $dcTeXJob = 0;
-dcTeX[s_String, size_] := Module[{key = {s, size}, exe = dcPdflatex[], dir, final, job, src, read, make, gr},
+dcTeX[s_String, size_] := Module[{key = {s, size}, exe = dcPdflatex[], gs, dir, final, job, src, read, make, gr},
   If[KeyExistsQ[$dcTeXCache, key], Return[$dcTeXCache[key]]];
-  If[exe === None, Return[$Failed]];
+  If[dcTeXMissing[] =!= None, Return[$Failed]];
+  gs = dcGhostscript[];
   (* the pages as graphics: the element is "PageGraphics" from Mathematica 12.2 on, "Pages" before *)
   read[file_] := Module[{g = Quiet[Check[Import[file, "PageGraphics"], $Failed]]},
-    If[!MatchQ[g, {_Graphics, ___}], g = Quiet[Check[Import[file, "Pages"], $Failed]]];
+    If[!MatchQ[g, {_Graphics, ___}] && gs =!= None, g = Quiet[Check[Import[file, "Pages"], $Failed]]];
     If[MatchQ[g, {_Graphics, ___}] && !FreeQ[First[g], _FilledCurve] && FreeQ[First[g], _Text], First[g], $Failed]];
-  make[] := Module[{proc, t0, okQ = False},
+  make[] := Module[{okQ, out},
     job = FileNameJoin[{dir, "job_" <> IntegerString[$ProcessID] <> "_" <>
                              IntegerString[Round[1000 AbsoluteTime[]]] <> "_" <> IntegerString[++$dcTeXJob]}];
     src = StringJoin[
@@ -7422,18 +7445,20 @@ dcTeX[s_String, size_] := Module[{key = {s, size}, exe = dcPdflatex[], dir, fina
       "\\pdfpageheight=\\dimexpr\\ht0+\\dp0+2pt\\relax\n",
       "\\pdfhorigin=1pt \\pdfvorigin=1pt\n\\shipout\\box0\n\\end{document}\n"];
     Export[job <> ".tex", src, "Text"];
-    proc = StartProcess[{exe, "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error",
-                         "-output-directory", dir, job <> ".tex"}];
-    t0 = AbsoluteTime[];
-    While[ProcessStatus[proc] === "Running" && AbsoluteTime[] - t0 < 20, Pause[0.02]];
-    If[ProcessStatus[proc] === "Running", KillProcess[proc], okQ = ProcessInformation[proc, "ExitCode"] === 0];
+    out = job <> ".pdf";
+    okQ = dcRunProgram[{exe, "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error",
+                        "-output-directory", dir, job <> ".tex"}];
+    If[okQ && gs =!= None,
+      out = job <> "_outlines.pdf";
+      okQ = dcRunProgram[{gs, "-q", "-dNoOutputFonts", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.4", "-o", out,
+                          job <> ".pdf"}]];
     (* publish the finished file under its final name *)
-    If[okQ && FileExistsQ[job <> ".pdf"] && !FileExistsQ[final], RenameFile[job <> ".pdf", final]];
-    Quiet[DeleteFile /@ Select[(job <> #) & /@ {".tex", ".aux", ".log", ".pdf"}, FileExistsQ]]];
+    If[okQ && FileExistsQ[out] && !FileExistsQ[final], RenameFile[out, final]];
+    Quiet[DeleteFile /@ Select[(job <> #) & /@ {".tex", ".aux", ".log", ".pdf", "_outlines.pdf"}, FileExistsQ]]];
   gr = Quiet[Check[TimeConstrained[
       dir = FileNameJoin[{$TemporaryDirectory, "maeli_labels"}];
       If[!DirectoryQ[dir], CreateDirectory[dir]];
-      final = FileNameJoin[{dir, "label_" <> IntegerString[Hash[key, "SHA256"], 36] <> ".pdf"}];
+      final = FileNameJoin[{dir, If[gs === None, "label_", "outlines_"] <> IntegerString[Hash[key, "SHA256"], 36] <> ".pdf"}];
       gr = If[FileExistsQ[final], read[final], $Failed];
       If[gr === $Failed,
         If[FileExistsQ[final], DeleteFile[final]];
@@ -7473,7 +7498,8 @@ dcTeXString[c_] := Module[{p = dcNameParts[c], sub},
     MatchQ[c, SMP[_String]], "\\mathrm{" <> First[c] <> "}",
     p === None, ToString[TeXForm[c]],
     True,
-      sub = StringJoin[Replace[p[[2]], {"box" -> "\\Box ", {"tilde", x_} :> "\\widetilde{" <> x <> "}"}, {1}]];
+      sub = StringJoin[Replace[p[[2]], {"box" -> "\\Box ", {"tilde", x_} :>
+              If[dcGhostscript[] === None, "\\tilde{", "\\widetilde{"] <> x <> "}"}, {1}]];
       p[[1]] <> "_{" <> sub <> "}" <> If[p[[3]] === {}, "", "^{" <> StringReplace[StringRiffle[p[[3]], "\\,"], " " -> "\\,"] <> "}"]]];
 
 (* the same with Mathematica's own typesetting *)
@@ -9980,9 +10006,9 @@ DeltaChi2Plot[liks : {__?boundsLikQ}, spec__?dcSpecQ, opts : OptionsPattern[{Del
   If[!optionIsQ[texQ, {Automatic, True, False}],
     Print["ERROR: ", fn, " -- \"TeX\" must be Automatic, True or False; got ", ToString[texQ, InputForm], "."];
     Abort[]];
-  If[texQ === True && dcPdflatex[] === None,
-    Print["NOTE: ", fn, " -- pdflatex was not found; the labels are set by Mathematica."]];
-  texQ = texQ =!= False && dcPdflatex[] =!= None;
+  If[texQ === True && dcTeXMissing[] =!= None,
+    Print["NOTE: ", fn, " -- ", dcTeXMissing[], "; the labels are set by Mathematica."]];
+  texQ = texQ =!= False && dcTeXMissing[] === None;
   {pp, mr} = {OptionValue[PlotPoints], OptionValue[MaxRecursion]};
   If[!(IntegerQ[pp] && pp >= 5 && IntegerQ[mr] && mr >= 0),
     Print["ERROR: ", fn, " -- PlotPoints must be an integer of at least 5 and MaxRecursion a non-negative ",

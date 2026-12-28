@@ -298,7 +298,7 @@ Make one row per observable (\"blocks\") or one row per bin (\"bins\").\
  CellID->710063,ExpressionUUID->"af91b59e-5ec4-4e47-ba37-d367da4e0838"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710064,ExpressionUUID->"c492456d-6a09-4ff7-8380-f5182c5b8b7e"]

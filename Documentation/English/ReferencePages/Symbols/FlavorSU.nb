@@ -243,7 +243,7 @@ ImposeFlavorSymmetry or the \"FlavorSymmetry\" option of BuildLikelihood.\
  CellID->710224,ExpressionUUID->"c295b74a-b8d2-4f91-b54a-a3dd8176b08f"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710225,ExpressionUUID->"de3618ab-e32d-4881-98fa-dafa0ee4bdc3"]

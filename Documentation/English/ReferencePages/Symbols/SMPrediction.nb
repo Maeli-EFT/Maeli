@@ -293,7 +293,7 @@ Return the most precise prediction (\"Best\") or the one at the order of \
  CellID->710095,ExpressionUUID->"25c163f8-69ed-4d64-bef9-46b35b550533"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710096,ExpressionUUID->"ad2e1bb1-cacf-43a0-b02f-e5b737cdb409"]

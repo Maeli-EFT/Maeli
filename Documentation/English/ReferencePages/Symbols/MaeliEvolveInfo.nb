@@ -259,7 +259,7 @@ MaeliEvolveMatrix. The data identifiers distinguish installations.\
  CellID->710220,ExpressionUUID->"5182fd20-819a-4393-be14-8ad4681ae029"],
 
 Cell["\<\
-The examples need the complete Maeli 0.5.3 release, loaded with \
+The examples need the complete Maeli 0.5.4 release, loaded with \
 Get[\"Maeli/Maeli.m\"] or with Get on the full path of your Maeli.m.\
 \>", "Notes",
  CellID->710221,ExpressionUUID->"1c2d902c-6d1e-455e-aeeb-27df8b7f372c"]

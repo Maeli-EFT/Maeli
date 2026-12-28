@@ -41,6 +41,8 @@ the Z pole, the top and the Higgs blocks are obtained, their uncertainties and t
   to a high scale, at one and two loops, is included (`MaeliEvolve`; see the
   user guide). It was built using the two-loop beta functions of
   [arXiv:2601.19974](https://arxiv.org/abs/2601.19974).
+- Optional: with LaTeX (`pdflatex`) and Ghostscript (`gs`) installed, the axis
+  labels of plots are set by LaTeX, otherwise by Mathematica.
 
 ## Installation
 
@@ -169,6 +171,12 @@ documentation as an issue at
 [github.com/Maeli-EFT/Maeli/issues](https://github.com/Maeli-EFT/Maeli/issues),
 with the Maeli version (`$MaeliVersion`), the Mathematica version, the
 operating system and the lines that show the problem.
+
+## New in 0.5.4
+
+With Ghostscript installed, LaTeX sets the labels of plots in Mathematica 12.1
+too, and wide accents, as in the label of `CHWtilde`, are no longer left out in
+any version. The data and the results are those of version 0.5.3.
 
 ## New in 0.5.3
 
