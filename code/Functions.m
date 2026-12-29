@@ -7372,6 +7372,18 @@ $DeltaChi2PlotStyle = {Frame -> True, PlotRangePadding -> None, PlotRangeClippin
   LabelStyle -> {Black, FontFamily -> "CMU Serif", FontSize -> 16},
   AspectRatio -> 0.8, ImageSize -> 420};
 
+(* the font of the default style: CMU Serif, the letters of LaTeX's labels, when it is installed (Maeli has the files, in
+   fonts/, but Mathematica uses installed fonts only), otherwise Times: for a font it does not find, Mathematica takes one
+   without serifs. Only a front end knows the fonts: without one (a script) the name CMU Serif is kept. *)
+dcFontNames[] := If[Head[$FrontEnd] =!= FrontEndObject, {},
+  Cases[Quiet[Check[TimeConstrained[
+      MathLink`CallFrontEnd[FrontEnd`Value[FEPrivate`GetPopupList["MenuListFonts"]]], 5], {}]],
+    (Rule | RuleDelayed)[n_String, _] :> n]];
+dcFont[] := Module[{names = dcFontNames[], font},
+  font = If[names === {}, "CMU Serif",
+    First[Select[{"CMU Serif", "Times", "Times New Roman"}, MemberQ[names, #] &], "Times"]];
+  If[Head[$FrontEnd] === FrontEndObject, dcFont[] = font, font]];
+
 (* "Region" and "DeltaChi2" of DeltaChi2: where the level of a plane of coefficients is
    counted from ("SM": the lowest chi2 in the part around the SM point of the region below chi2(SM) + the
    largest "DeltaChi2"; "Global": the global minimum). DeltaChi2 has "DeltaChi2" for that
@@ -7396,7 +7408,7 @@ dcProgram[name_String] := Module[{dirs},
 dcPdflatex[] := dcPdflatex[] = dcProgram["pdflatex"];
 (* Ghostscript, or None; the option -dNoOutputFonts exists from version 9.15 on *)
 dcGhostscript[] := dcGhostscript[] = Module[{gs = dcProgram[If[$OperatingSystem === "Windows", "gswin64c", "gs"]], v},
-  v = If[gs === None, "", Quiet[RunProcess[{gs, "--version"}, "StandardOutput"]]];
+  v = If[gs === None, "", Quiet[TimeConstrained[RunProcess[{gs, "--version"}, "StandardOutput"], 10, ""]]];
   v = If[StringQ[v], StringCases[v, StartOfString ~~ a : DigitCharacter .. ~~ "." ~~ b : DigitCharacter .. :>
                                       FromDigits /@ {a, b}], {}];
   If[v === {} || !OrderedQ[{{9, 15}, First[v]}], None, gs]];
@@ -7410,32 +7422,39 @@ dcTeXMissing[] := Which[
     "Ghostscript (gs) was not found, and LaTeX labels need it in Mathematica before 12.2",
   True, None];
 
-(* run a program, at most 20 seconds: True when it ends without an error *)
-dcRunProgram[cmd_List] := Module[{proc = StartProcess[cmd], t0 = AbsoluteTime[]},
-  While[ProcessStatus[proc] === "Running" && AbsoluteTime[] - t0 < 20, Pause[0.02]];
-  If[ProcessStatus[proc] === "Running", KillProcess[proc]; False, ProcessInformation[proc, "ExitCode"] === 0]];
+(* run a program in a folder, at most 20 seconds: True when it ends without an error. It never outlives the call *)
+dcRunProgram[cmd_List, dir_String] := Module[{proc = StartProcess[cmd, ProcessDirectory -> dir], t0 = AbsoluteTime[]},
+  Internal`WithLocalSettings[Null,
+    While[ProcessStatus[proc] === "Running" && AbsoluteTime[] - t0 < 20, Pause[0.02]];
+    ProcessStatus[proc] =!= "Running" && ProcessInformation[proc, "ExitCode"] === 0,
+    If[ProcessStatus[proc] === "Running", KillProcess[proc]]]];
 
 (* a formula set by pdflatex and read back as outlines: a Graphics, or
    $Failed. Ghostscript, when it is there, first turns the letters into
    outlines: Import misplaces some letters of LaTeX's fonts slightly and
-   leaves out wide accents. Each label is made once and kept in the
+   leaves out others without a message (sums, roots, integrals, large
+   brackets, "fi", wide accents). So without Ghostscript outlines are only
+   for the formulas Maeli makes itself, which are complete (checked for
+   every coefficient); any other (anyQ) is shown as an image of the page,
+   600 dots per inch. Each label is made once and kept in the
    temporary folder; a file there that cannot be read is made again.
    pdflatex runs on a file of its own (so that two kernels do not write
    the same one), with -no-shell-escape. The string is LaTeX source and
    is run as such: give only your own. *)
 $dcTeXCache = <||>;
 $dcTeXJob = 0;
-dcTeX[s_String, size_] := Module[{key = {s, size}, exe = dcPdflatex[], gs, dir, final, job, src, read, make, gr},
-  If[KeyExistsQ[$dcTeXCache, key], Return[$dcTeXCache[key]]];
+dcTeX[s_String, size_, anyQ_: False] := Module[{key = {s, size}, exe = dcPdflatex[], gs, dir, final, job, src, read, make, gr, imageQ},
   If[dcTeXMissing[] =!= None, Return[$Failed]];
   gs = dcGhostscript[];
+  imageQ = anyQ && gs === None;
+  If[KeyExistsQ[$dcTeXCache, {key, imageQ}], Return[$dcTeXCache[{key, imageQ}]]];
   (* the pages as graphics: the element is "PageGraphics" from Mathematica 12.2 on, "Pages" before *)
-  read[file_] := Module[{g = Quiet[Check[Import[file, "PageGraphics"], $Failed]]},
+  read[file_] := If[imageQ, dcPageImage[file], Module[{g = Quiet[Check[Import[file, "PageGraphics"], $Failed]]},
     If[!MatchQ[g, {_Graphics, ___}] && gs =!= None, g = Quiet[Check[Import[file, "Pages"], $Failed]]];
-    If[MatchQ[g, {_Graphics, ___}] && !FreeQ[First[g], _FilledCurve] && FreeQ[First[g], _Text], First[g], $Failed]];
+    If[MatchQ[g, {_Graphics, ___}] && !FreeQ[First[g], _FilledCurve] && FreeQ[First[g], _Text], First[g], $Failed]]];
   make[] := Module[{okQ, out},
-    job = FileNameJoin[{dir, "job_" <> IntegerString[$ProcessID] <> "_" <>
-                             IntegerString[Round[1000 AbsoluteTime[]]] <> "_" <> IntegerString[++$dcTeXJob]}];
+    (* the programs run in the folder and get the names only: "%" in a path means something to both *)
+    job = "job_" <> IntegerString[$ProcessID] <> "_" <> IntegerString[Round[1000 AbsoluteTime[]]] <> "_" <> IntegerString[++$dcTeXJob];
     src = StringJoin[
       "\\RequirePackage{fix-cm}\n\\documentclass{article}\n\\usepackage{amsmath,amssymb}\n",
       "\\pagestyle{empty}\n\\begin{document}\n",
@@ -7444,20 +7463,23 @@ dcTeX[s_String, size_] := Module[{key = {s, size}, exe = dcPdflatex[], gs, dir, 
       "\\pdfpagewidth=\\dimexpr\\wd0+2pt\\relax\n",
       "\\pdfpageheight=\\dimexpr\\ht0+\\dp0+2pt\\relax\n",
       "\\pdfhorigin=1pt \\pdfvorigin=1pt\n\\shipout\\box0\n\\end{document}\n"];
-    Export[job <> ".tex", src, "Text"];
+    Export[FileNameJoin[{dir, job <> ".tex"}], src, "Text"];
     out = job <> ".pdf";
-    okQ = dcRunProgram[{exe, "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error",
-                        "-output-directory", dir, job <> ".tex"}];
+    okQ = dcRunProgram[{exe, "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error", job <> ".tex"}, dir];
+    (* a character that LaTeX's fonts do not have (a typed "\[Micro]" or "\[Times]") is left out with a line in the log only *)
+    okQ = okQ && With[{log = Quiet[Import[FileNameJoin[{dir, job <> ".log"}], "Text", CharacterEncoding -> "ISO8859-1"]]},
+      StringQ[log] && StringFreeQ[log, "Missing character"]];
     If[okQ && gs =!= None,
       out = job <> "_outlines.pdf";
       okQ = dcRunProgram[{gs, "-q", "-dNoOutputFonts", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.4", "-o", out,
-                          job <> ".pdf"}]];
-    (* publish the finished file under its final name *)
-    If[okQ && FileExistsQ[out] && !FileExistsQ[final], RenameFile[out, final]];
-    Quiet[DeleteFile /@ Select[(job <> #) & /@ {".tex", ".aux", ".log", ".pdf", "_outlines.pdf"}, FileExistsQ]]];
+                          job <> ".pdf"}, dir]];
+    (* publish the finished file under its final name (another kernel may have just done so) *)
+    out = FileNameJoin[{dir, out}];
+    If[okQ && FileExistsQ[out] && !FileExistsQ[final], Quiet[RenameFile[out, final]]];
+    Quiet[DeleteFile /@ Select[FileNameJoin[{dir, job <> #}] & /@ {".tex", ".aux", ".log", ".pdf", "_outlines.pdf"}, FileExistsQ]]];
   gr = Quiet[Check[TimeConstrained[
       dir = FileNameJoin[{$TemporaryDirectory, "maeli_labels"}];
-      If[!DirectoryQ[dir], CreateDirectory[dir]];
+      If[!DirectoryQ[dir], Quiet[CreateDirectory[dir]]];
       final = FileNameJoin[{dir, If[gs === None, "label_", "outlines_"] <> IntegerString[Hash[key, "SHA256"], 36] <> ".pdf"}];
       gr = If[FileExistsQ[final], read[final], $Failed];
       If[gr === $Failed,
@@ -7465,8 +7487,13 @@ dcTeX[s_String, size_] := Module[{key = {s, size}, exe = dcPdflatex[], gs, dir, 
         make[];
         gr = If[FileExistsQ[final], read[final], $Failed]];
       gr, 40, $Failed], $Failed]];
-  If[!MatchQ[gr, _Graphics], gr = $Failed];
-  $dcTeXCache[key] = gr];
+  (* only a label is kept: after a failure the next call tries again *)
+  If[MatchQ[gr, _Graphics], $dcTeXCache[{key, imageQ}] = gr, $Failed]];
+(* the first page of a PDF file as a Graphics that holds an image, in the size of the page; $Failed when it cannot be read *)
+dcPageImage[file_] := Module[{im = Quiet[Check[Import[file, {"PageImages", 1}, ImageResolution -> 600], $Failed]], size},
+  If[!ImageQ[im], Return[$Failed]];
+  size = ImageDimensions[im] 72./600;
+  Graphics[Inset[im, {0, 0}, {0, 0}, size], PlotRange -> Transpose[{{0, 0}, size}], PlotRangePadding -> None, ImageSize -> size]];
 
 (* the parts of a coefficient's name: {letter, subscript, superscript}
    as lists of pieces, a piece = a string or {"tilde", letter} or "box";
@@ -7516,10 +7543,18 @@ dcNativeLabel[c_] := Module[{p = dcNameParts[c], sub, it},
       sub = Row[Replace[p[[2]], {"box" -> "\[EmptySquare]", {"tilde", x_} :> OverTilde[it[x]], x_String :> it[x]}, {1}]];
       If[p[[3]] === {}, Subscript[it[p[[1]]], sub], Subsuperscript[it[p[[1]]], sub, Row[p[[3]]]]]]];
 
+(* the formulas whose outlines are complete without Ghostscript (dcTeX), checked one by one: the names of coefficients and of the
+   SM inputs, and one letter. The TeX form of any other symbol can hold anything: the user may have given it a format *)
+$dcGreek = {"alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta", "theta", "vartheta", "iota", "kappa",
+  "lambda", "mu", "nu", "xi", "pi", "varpi", "rho", "varrho", "sigma", "varsigma", "tau", "upsilon", "phi", "varphi", "chi",
+  "psi", "omega", "Gamma", "Delta", "Theta", "Lambda", "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega"};
+dcPlainQ[c_, str_] := dcNameParts[c] =!= None || (MatchQ[c, SMP[_String]] && KeyExistsQ[$dcInputLabels, First[c]]) ||
+  StringMatchQ[str, LetterCharacter | ("\\" ~~ Alternatives @@ $dcGreek)];
+
 (* a frame label: a parameter, a TeX string, or anything else as given *)
 dcLabel[x_, texQ_, size_] := Module[{str, gr},
   str = Which[StringQ[x], x, accessorAtomQ[x] || Head[x] === Symbol, dcTeXString[x], True, None];
-  gr = If[texQ && str =!= None, dcTeX[str, size], $Failed];
+  gr = If[texQ && str =!= None, dcTeX[str, size, StringQ[x] || !dcPlainQ[x, str]], $Failed];
   Which[
     gr =!= $Failed, gr,
     StringQ[x], Style[x, FontSize -> size],
@@ -9978,7 +10013,7 @@ DeltaChi2Plot[lik_?boundsLikQ, rest___] := DeltaChi2Plot[{lik}, rest];
 DeltaChi2Plot[liks : {__?boundsLikQ}, spec__?dcSpecQ, opts : OptionsPattern[{DeltaChi2Plot, Graphics}]] /;
   dcPlotOptionsQ[Hold[{opts}]] := Module[
   {fn = "DeltaChi2Plot", vars, ranges, s, regs, levels, scal, logQ, toPlot, fromPlot, panel, texQ, styles,
-   fillOpt, excludedQ, frame, gopts, userEpilog, userLabel, labels, prims, legend, legSpec, legPos, legLabels, shown,
+   fillOpt, excludedQ, frame, gopts, userEpilog, userLabel, labels, prims, legend, legSpec, legPos, legLabels, legStyle, style, shown,
    auto, ticks, epilog, pp, mr, base, n, labSize = 19, legSwatch, b, j, k},
   {vars, ranges} = dcParse[fn, {spec}];
   s = dcSetup[fn, liks, vars, ranges, Association[(# -> OptionValue[#]) & /@ Keys[Options[DeltaChi2]]]];
@@ -10159,13 +10194,20 @@ DeltaChi2Plot[liks : {__?boundsLikQ}, spec__?dcSpecQ, opts : OptionsPattern[{Del
   (* the swatch of a region: its filling (opaque: the share of colour of its outermost level), its edge *)
   legSwatch = Function[{st, f}, If[st["Fill"] === "Opaque", dcPastel[st["FillColor"], f $dcFillShare],
                                    Directive[Opacity[Max[f st["Opacity"], 0.]], st["FillColor"]]]];
+  (* the style of the figure; the legend takes LabelStyle (the option, else that of the default style) but for the size, in the font
+     of the figure when LabelStyle gives neither a font nor a named style such as "Text" *)
+  style = $DeltaChi2PlotStyle /. "CMU Serif" -> dcFont[];
+  legStyle = DeleteCases[Flatten[{Lookup[gopts, LabelStyle, Lookup[style, LabelStyle, {}]]} /. Directive -> List],
+    _[FontSize, _] | _?NumericQ | Tiny | Small | Medium | Large | Automatic | None];
+  If[FreeQ[legStyle, FontFamily] && !MemberQ[legStyle, _String], AppendTo[legStyle, FontFamily -> dcFont[]]];
+  legStyle = DeleteDuplicates[Prepend[legStyle, Black]];
   legend = If[legLabels === None || shown === {}, {},
     {Inset[
        Framed[
          Grid[Table[{Graphics[{EdgeForm[Directive[styles[[k]]["Color"], AbsoluteThickness[1]]],
                                FaceForm[legSwatch[styles[[k]], 1]],
                                Rectangle[]}, ImageSize -> 13],
-                     Style[legLabels[[k]], Black, FontFamily -> "CMU Serif", FontSize -> 13]}, {k, shown}],
+                     Style[legLabels[[k]], Sequence @@ legStyle, FontSize -> 13]}, {k, shown}],
               Alignment -> {{Center, Left}, Center}, Spacings -> {0.6, 0.5}],
          Background -> Directive[Opacity[0.8], White], FrameStyle -> None, FrameMargins -> 3],
        If[Head[legPos] === Scaled, legPos,
@@ -10190,9 +10232,10 @@ DeltaChi2Plot[liks : {__?boundsLikQ}, spec__?dcSpecQ, opts : OptionsPattern[{Del
         If[logQ[[j]], {dcLogTicks[panel[[j]], True], dcLogTicks[panel[[j]], False]},
            {dcLinTicks[panel[[j]], True], dcLinTicks[panel[[j]], False]}], {j, {2, 1}}]}, {}];
   Graphics[prims,
-    Sequence @@ DeleteCases[gopts, (Epilog | FrameLabel) -> _],
+    Sequence @@ DeleteCases[gopts, _[Epilog | FrameLabel, _]],
     FrameLabel -> labels, Epilog -> Join[epilog, Flatten[{userEpilog}, 1]],
-    PlotRange -> panel, Sequence @@ ticks, Sequence @@ $DeltaChi2PlotStyle]];
+    PlotRange -> panel, Sequence @@ ticks,
+    Sequence @@ style]];
 DeltaChi2Plot[args___] := (
   Print["ERROR: DeltaChi2Plot -- expected DeltaChi2Plot[lik or {liks}, {v1, min, max}, {v2, min, max}, opts] or ",
         "DeltaChi2Plot[lik or {liks}, {v1, v2}, opts]; got arguments with heads ",

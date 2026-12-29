@@ -27,11 +27,11 @@ Cell[BoxData[GridBox[{
           TemplateBox[{12},
            "Spacer1"], Cell["MAELI HELP TECH NOTE", "PacletNameCell",
            TextAlignment->Center,ExpressionUUID->
-           "44f1f652-9ca7-4d53-8b56-b396217fb1ab"], 
+           "03c772ff-7744-4983-8322-f05ac8c369ed"], 
           TemplateBox[{8},
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
-         "1d717574-762e-4e18-afc8-3bf6acf7068c"],
+         "304abc2c-79c4-4d80-b9f7-797599c6da23"],
         Background->                  
           RGBColor[
           0.3843137254901961, 0.4627450980392157, 0.7019607843137254] ,
@@ -53,8 +53,8 @@ Cell[BoxData[GridBox[{
             AspectRatio->1,
             ImageSize->20,
             PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
-           "4853bc8c-9841-423a-973e-7747a8d01d12"]
-         }],ExpressionUUID->"583d947f-ea70-40c3-a9f7-cb6f86db42bc"],
+           "987c0b7c-c5c9-4d28-87bf-18a69ea41f29"]
+         }],ExpressionUUID->"267d8a31-3150-4fc8-85b9-7730d4ab9e2e"],
          StripOnInput->False],{
         "\"Maeli\"" :> 
          Documentation`HelpLookup["paclet:MaeliHelp/guide/Maeli"]},
@@ -63,7 +63,7 @@ Cell[BoxData[GridBox[{
         MenuStyle->"TutorialMoreAboutSection"],
        MouseAppearanceTag["LinkHand"]]],
       LineSpacing->{1.4, 0},ExpressionUUID->
-      "4d3467d9-20b6-4e06-9501-f8cb1d32030d"],
+      "dfc85d83-f79b-46ac-8a57-a035f31059fc"],
      "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
 \[ThickSpace]",
      Cell[BoxData[
@@ -79,8 +79,8 @@ Cell[BoxData[GridBox[{
             AspectRatio->1,
             ImageSize->20,
             PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
-           "0926e184-6190-4916-a9cd-e3413c25b2ce"]
-         }],ExpressionUUID->"3001d7cc-e4ea-4898-953c-20f00820ab75"],
+           "c2af47a8-e633-4941-8a19-254afc10a008"]
+         }],ExpressionUUID->"81f88ff6-5c11-4929-9818-8e523f877375"],
          StripOnInput->False],{
         "\"Your first SMEFT fit\"" :> 
          Documentation`HelpLookup["paclet:MaeliHelp/tutorial/FirstFit"], 
@@ -94,7 +94,7 @@ Cell[BoxData[GridBox[{
         MenuStyle->"RelatedTutorialsSection"],
        MouseAppearanceTag["LinkHand"]]],
       LineSpacing->{1.4, 0},ExpressionUUID->
-      "7c3efb9e-020d-4005-83bb-ff5c976a4663"],
+      "c61d9d77-6ad8-4c08-a9f0-a12f26a81f8b"],
      "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
 \[ThickSpace]",
      Cell[BoxData[
@@ -110,8 +110,8 @@ Cell[BoxData[GridBox[{
             AspectRatio->1,
             ImageSize->20,
             PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
-           "5b9cd165-a34f-4ba8-8bda-46ebf3a905aa"]
-         }],ExpressionUUID->"ae00841b-8f9d-4c03-a683-3449509f596f"],
+           "65785392-7ce3-41da-bfcf-808620d07e65"]
+         }],ExpressionUUID->"3cd06386-ef95-477d-a47a-9d0d0add57eb"],
          StripOnInput->False],{
         "\"MaeliHelp/tutorial/PoleProjections\"" :> None, 
          "\"Copy Wolfram Documentation Center URL\"" :> 
@@ -142,17 +142,17 @@ PoleProjections.html"], StandardForm]], "Input", TextClipboardType ->
         MenuStyle->"URLMenu"],
        MouseAppearanceTag["LinkHand"]]],
       LineSpacing->{1.4, 0},ExpressionUUID->
-      "fe4cd91f-942a-4875-a81d-96f1c036a4a2"]
+      "916d511f-ffc8-407e-a0bc-378fc8a33057"]
     }], "AnchorBar",
      CacheGraphics->False,ExpressionUUID->
-     "fc6af84f-b309-4f57-be13-be8417a2f0b6"]}
+     "a5d6f434-bcc1-48eb-b6cb-2b487b4dcf7f"]}
   }]], "AnchorBarGrid",
- CellID->1,ExpressionUUID->"326512b3-096c-4cd7-99a6-1186989ca657"],
+ CellID->1,ExpressionUUID->"65393629-919a-44a0-946e-ed21aca01806"],
 
 Cell[CellGroupData[{
 
 Cell["Comparing LEP and FCC-ee sensitivity", "TechNoteTitle",
- CellID->890181,ExpressionUUID->"678fe55c-b062-4c61-8857-deb1a17d9748"],
+ CellID->890181,ExpressionUUID->"7dcfa867-61d7-4eb4-96f6-885073cd1d4f"],
 
 Cell[BoxData[GridBox[{
    {
@@ -233,44 +233,44 @@ Cell[BoxData[GridBox[{
        0.68 Inherited, StripOnInput -> False]},
      "GrayLinkWithIcon",
      BaseStyle->{"TutorialJumpBoxLink"}]}
-  }]], "TechNoteJumpBox",ExpressionUUID->"5eb6689d-3ddc-4eb1-ad71-\
-dbce400672e0"],
+  }]], "TechNoteJumpBox",ExpressionUUID->"c2f54262-8b55-4477-9afc-\
+fee05e4f5488"],
 
 Cell["\<\
 Compare the expected limits on CHD from current and FCC-ee pole data, with \
 every other coefficient at zero. Build one likelihood for each data set, so \
 that each sensitivity is seen on its own.\
 \>", "TechNoteText",
- CellID->890182,ExpressionUUID->"03d358b7-ee32-4a8c-ac1d-796c6407f932"],
+ CellID->890182,ExpressionUUID->"caf0412a-127d-45be-93cc-e9816e06ac6b"],
 
 Cell["\<\
 Run the cells in order in a fresh kernel. The first cell loads Maeli; if \
 Maeli is not in your Applications folder, give Get the full path of your \
 Maeli.m instead.\
 \>", "TechNoteText",
- CellID->890183,ExpressionUUID->"988ac948-0454-48b4-ab16-b39bd6bd8e2e"],
+ CellID->890183,ExpressionUUID->"6e28a9d3-c35c-42f7-b47a-d1db02ea6eec"],
 
 Cell[BoxData[
  RowBox[{
   RowBox[{"<<", "\"\<Maeli/Maeli.m\>\""}], ";"}]], "Input",
- CellID->890184,ExpressionUUID->"f61d749d-2ab4-46d5-9471-f1d96868eae1"],
+ CellID->890184,ExpressionUUID->"49668c86-7677-4c36-bca4-977ce82162fc"],
 
 Cell[CellGroupData[{
 
 Cell["Set the reference point", "TechNoteSection",
- CellID->890150,ExpressionUUID->"a99e90b2-23e0-40b4-b398-7e060f72a4e1"],
+ CellID->890150,ExpressionUUID->"8578c182-004f-4c3b-baa1-c3b703139395"],
 
 Cell["\<\
 The measured central values contain statistical fluctuations. Replacing them \
 by SM predictions, as in the projections, compares like with like.\
 \>", "TechNoteText",
- CellID->890151,ExpressionUUID->"7ef98636-07c5-477a-aede-0902ebd202a2"],
+ CellID->890151,ExpressionUUID->"389cbd30-12d6-47cd-8e72-98437b6344ee"],
 
 Cell["\<\
 Keep the current errors and replace the central values by SM predictions. \
 \[Chi]\.b2 at the SM point is then zero.\
 \>", "TechNoteMathCaption",
- CellID->890152,ExpressionUUID->"c5221929-3a9f-42a0-9a99-94af105932f7"],
+ CellID->890152,ExpressionUUID->"a172b42d-fca6-45a4-a6ac-d0e4d8c80a55"],
 
 Cell[BoxData[
  RowBox[{
@@ -279,7 +279,7 @@ Cell[BoxData[
     RowBox[{"\"\<Current\>\"", ",", "\"\<ZandWpole_ee\>\""}], "]"}]}], 
   ";"}]], "Input",
  CellLabel->"In[1]:=",
- CellID->890153,ExpressionUUID->"4dcc0b05-be9d-408b-acbf-ea5caabc715d"],
+ CellID->890153,ExpressionUUID->"c80abc2e-d78f-4eeb-bc21-c6755b8fdb28"],
 
 Cell[BoxData[
  RowBox[{
@@ -292,7 +292,7 @@ Cell[BoxData[
      RowBox[{"\"\<AsimovCentrals\>\"", "\[Rule]", "True"}]}], "]"}]}], 
   ";"}]], "Input",
  CellLabel->"In[2]:=",
- CellID->890154,ExpressionUUID->"d0d3efbe-0d95-46af-bedf-e8e2e8f8f7c8"],
+ CellID->890154,ExpressionUUID->"1fa83b49-081f-4973-b856-ee70f68c4843"],
 
 Cell[CellGroupData[{
 
@@ -302,28 +302,28 @@ Cell[BoxData[
    RowBox[{"lik", ",", 
     RowBox[{"{", "}"}]}], "]"}], "[", "]"}]], "Input",
  CellLabel->"In[3]:=",
- CellID->890155,ExpressionUUID->"18d580c0-c760-454d-a276-022ed48d4cfe"],
+ CellID->890155,ExpressionUUID->"8801d5f9-7fae-475a-abbb-e9c58fca6478"],
 
 Cell[BoxData["0.`"], "Output",
  CellLabel->"Out[3]=",
- CellID->890156,ExpressionUUID->"5e117d86-930c-44db-9e0a-b0f9c7233013"]
+ CellID->890156,ExpressionUUID->"1c922ed0-8bbe-4a04-ba6d-28bd19535b4f"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Choose a projection", "TechNoteSection",
- CellID->890157,ExpressionUUID->"f6d312af-2f80-46cc-af94-9114fad5ef5d"],
+ CellID->890157,ExpressionUUID->"2b8999c9-031f-42bf-ad78-a28ac5669f94"],
 
 Cell["\<\
 Give the theory scenario. At the pole, S1 includes theory errors; S3 has none \
 and adds angular ratios, so it also has more observables.\
 \>", "TechNoteText",
- CellID->890158,ExpressionUUID->"2df8b9fa-5719-4062-b118-18dbeb5f4c86"],
+ CellID->890158,ExpressionUUID->"fd557ce1-5039-479c-8482-88b586cb19a1"],
 
 Cell["List the S1 blocks and check \[Chi]\.b2 at the SM point.", \
 "TechNoteMathCaption",
- CellID->890159,ExpressionUUID->"12d90d69-ba49-46ab-b049-ac50d0c87807"],
+ CellID->890159,ExpressionUUID->"f1816e61-a482-4544-acce-a204395e0216"],
 
 Cell[BoxData[
  RowBox[{
@@ -333,7 +333,7 @@ Cell[BoxData[
      RowBox[{"EWPOTheory", "\[Rule]", "\"\<S1\>\""}]}], "]"}]}], 
   ";"}]], "Input",
  CellLabel->"In[4]:=",
- CellID->890160,ExpressionUUID->"7b5ed5d0-e436-44b1-9789-ea6b7365b369"],
+ CellID->890160,ExpressionUUID->"890cd8ae-13ad-4c45-9028-f12b80b424ae"],
 
 Cell[BoxData[
  RowBox[{
@@ -344,7 +344,7 @@ Cell[BoxData[
       RowBox[{"{", 
        RowBox[{"CHD", ",", "CHWB"}], "}"}]}]}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[5]:=",
- CellID->890161,ExpressionUUID->"0a8deaa5-b231-4d94-960c-cf55f83a5ef2"],
+ CellID->890161,ExpressionUUID->"eb57ccfe-c163-4261-99df-f0d0cb49a2b4"],
 
 Cell[CellGroupData[{
 
@@ -352,7 +352,7 @@ Cell[BoxData[
  RowBox[{"Lookup", "[", 
   RowBox[{"forecast", ",", "\"\<Name\>\""}], "]"}]], "Input",
  CellLabel->"In[6]:=",
- CellID->890162,ExpressionUUID->"92105718-5b21-4798-8bfe-a0657a5daaa3"],
+ CellID->890162,ExpressionUUID->"7bcca7a8-e1c3-4592-921c-e39a563cf6c0"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -360,7 +360,7 @@ Cell[BoxData[
    ",", "\<\"Z3-FCCee1\"\>", ",", "\<\"Z5-FCCee1\"\>", 
    ",", "\<\"Z7-FCCee1\"\>", ",", "\<\"WUC-FCCee1\"\>"}], "}"}]], "Output",
  CellLabel->"Out[6]=",
- CellID->890163,ExpressionUUID->"7a58312f-e78d-4c5a-afa8-676c97a1361b"]
+ CellID->890163,ExpressionUUID->"b586814e-38d1-418d-b4cd-3921fa5c2824"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -371,28 +371,28 @@ Cell[BoxData[
    RowBox[{"fcc", ",", 
     RowBox[{"{", "}"}]}], "]"}], "[", "]"}]], "Input",
  CellLabel->"In[7]:=",
- CellID->890164,ExpressionUUID->"c91e2d6e-734b-4dc2-9af5-8fd17a95782f"],
+ CellID->890164,ExpressionUUID->"d81b1ce4-f462-4228-9c24-33f77dcbfbc9"],
 
 Cell[BoxData["0.`"], "Output",
  CellLabel->"Out[7]=",
- CellID->890165,ExpressionUUID->"cb7c825c-b96d-40aa-beef-6d1690c88649"]
+ CellID->890165,ExpressionUUID->"fdd4c020-ed2f-472a-b853-35fdd4ecbf3e"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Compare sensitivities", "TechNoteSection",
- CellID->890166,ExpressionUUID->"26f8eeb4-b4c5-466d-b15d-8e6eace207ba"],
+ CellID->890166,ExpressionUUID->"79884a64-c8bb-4bc9-b59e-5690c1522935"],
 
 Cell["\<\
 For intervals centered on zero, the improvement of the limit on the \
 coefficient is the ratio of the upper edges. The mass reach at unit coupling \
 improves by its square root.\
 \>", "TechNoteText",
- CellID->890167,ExpressionUUID->"a4340d90-3b5c-42e6-8645-bf9dce599478"],
+ CellID->890167,ExpressionUUID->"b335a5e8-5e0c-47ad-996d-dceba8518a09"],
 
 Cell["Use the same level for both likelihoods.", "TechNoteMathCaption",
- CellID->890168,ExpressionUUID->"f23c2496-f8ea-451b-a090-c36261259045"],
+ CellID->890168,ExpressionUUID->"dd805fc9-7e47-4df9-8d3e-d2af6e7b2863"],
 
 Cell[CellGroupData[{
 
@@ -405,7 +405,7 @@ Cell[BoxData[
     RowBox[{"{", "CHD", "}"}], ",", 
     RowBox[{"\"\<DeltaChi2\>\"", "\[Rule]", "4"}]}], "]"}]}]], "Input",
  CellLabel->"In[8]:=",
- CellID->890169,ExpressionUUID->"62db5c84-1aa3-43e6-aaeb-f07fa2acdae4"],
+ CellID->890169,ExpressionUUID->"96d68144-3139-4f9e-8120-c40f864f56ca"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -445,7 +445,7 @@ Cell[BoxData[
 \\\"W\\\\\\\"\\\"]\\)\"\>"}], "}"}]}]}], "\[RightAssociation]"}]}], 
     "\[RightAssociation]"}]}], "}"}]], "Output",
  CellLabel->"Out[8]=",
- CellID->890170,ExpressionUUID->"3afeb17f-7d99-4331-bda1-1a7042c08d56"]
+ CellID->890170,ExpressionUUID->"187c09e2-3d49-47d2-9639-996815dec9be"]
 }, Open  ]],
 
 Cell[BoxData[
@@ -459,7 +459,7 @@ Cell[BoxData[
         RowBox[{"#1", "[", "CHD", "]"}], "[", "\"\<Interval\>\"", "]"}], 
        "]"}], "&"}], ")"}], "/@", "limits"}]}], ";"}]], "Input",
  CellLabel->"In[9]:=",
- CellID->890171,ExpressionUUID->"594ed68b-2ccc-4be0-a7ed-29fa8b11a165"],
+ CellID->890171,ExpressionUUID->"9a2af727-2efc-4dde-bfb9-91be528d6c8e"],
 
 Cell[BoxData[
  RowBox[{
@@ -468,7 +468,7 @@ Cell[BoxData[
     RowBox[{"First", "[", "edges", "]"}], 
     RowBox[{"Last", "[", "edges", "]"}]]}], ";"}]], "Input",
  CellLabel->"In[10]:=",
- CellID->890172,ExpressionUUID->"e9fc981f-17e1-4478-abec-7c5b549ff53a"],
+ CellID->890172,ExpressionUUID->"ac4b9836-e5f1-4dbd-8335-4dae803bae8b"],
 
 Cell[CellGroupData[{
 
@@ -477,30 +477,30 @@ Cell[BoxData[
   RowBox[{"gain", ",", 
    SqrtBox["gain"]}], "}"}]], "Input",
  CellLabel->"In[11]:=",
- CellID->890173,ExpressionUUID->"420d85f1-9e84-4126-aa8c-feae109fa3f4"],
+ CellID->890173,ExpressionUUID->"c1c6fdc4-bfbc-49e4-afca-48c8261c8ee0"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{"29.301434606443774`", ",", "5.413079955666993`"}], "}"}]], "Output",\
 
  CellLabel->"Out[11]=",
- CellID->890174,ExpressionUUID->"c2a435d4-f608-4d01-953e-887984197547"]
+ CellID->890174,ExpressionUUID->"b56733af-0a10-43f5-8fb0-e437db007540"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Check theory assumptions", "TechNoteSection",
- CellID->890175,ExpressionUUID->"dd6a5d3b-0425-4dbb-9058-3d0d741eb6ec"],
+ CellID->890175,ExpressionUUID->"14eaa998-1bde-4386-a61a-a5a4b318cc5e"],
 
 Cell["\<\
 Build one likelihood for each theory scenario and compare their limits on \
 CHD. BoundTable shows the scale in TeV that each limit corresponds to.\
 \>", "TechNoteText",
- CellID->890176,ExpressionUUID->"314a1a58-3840-4ffc-8fff-bad0da5bc872"],
+ CellID->890176,ExpressionUUID->"fb0f3e0b-efcf-44f8-be4b-47a6b40eaea1"],
 
 Cell["Compare the scenarios S0 to S3.", "TechNoteMathCaption",
- CellID->890177,ExpressionUUID->"9483206f-7a0a-462b-80c7-e073cb6a1ec4"],
+ CellID->890177,ExpressionUUID->"cf65309e-bf5c-4b83-b6b1-cc008cb8e880"],
 
 Cell[BoxData[
  RowBox[{
@@ -521,7 +521,7 @@ Cell[BoxData[
         RowBox[{"\"\<S0\>\"", ",", "\"\<S1\>\"", ",", "\"\<S2\>\"", 
          ",", "\"\<S3\>\""}], "}"}]}], "}"}]}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[12]:=",
- CellID->890178,ExpressionUUID->"c0425862-8560-4a58-97bf-25b79f761079"],
+ CellID->890178,ExpressionUUID->"d2652d72-d2a1-4869-acb2-234555d6b843"],
 
 Cell[CellGroupData[{
 
@@ -532,7 +532,7 @@ Cell[BoxData[
    RowBox[{"\"\<ConstrainingObs\>\"", "\[Rule]", "False"}]}], "]"}]], "Input",\
 
  CellLabel->"In[13]:=",
- CellID->890179,ExpressionUUID->"ffd14837-4dbd-4198-8f98-af3af5051dd9"],
+ CellID->890179,ExpressionUUID->"555b49b1-35e2-49fb-a44f-d5be4c84cc98"],
 
 Cell[BoxData[
  TagBox[GridBox[{
@@ -569,7 +569,7 @@ Cell[BoxData[
    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
   "Grid"]], "Output",
  CellLabel->"Out[13]=",
- CellID->890180,ExpressionUUID->"153e4927-5610-44c2-a9ed-83f5e0020c11"]
+ CellID->890180,ExpressionUUID->"75350f01-5d51-4860-ab9b-73b57ee6daff"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -582,7 +582,7 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontFamily->"Source Sans Pro",ExpressionUUID->
-  "7f3c8f18-3186-432b-8c80-81ec983097ad"],
+  "d74890e0-7bd3-4809-b119-e7cd25bd3b98"],
  "   \[FilledVerySmallSquare]   ",
  Cell[BoxData[
   TemplateBox[{
@@ -592,7 +592,7 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontFamily->"Source Sans Pro",ExpressionUUID->
-  "d5acac44-60c8-4fa5-a59d-00c3f02e37b2"],
+  "fd60fd1c-830f-4c57-80f5-6df3daad1ebc"],
  "   \[FilledVerySmallSquare]   ",
  Cell[BoxData[
   TemplateBox[{
@@ -602,7 +602,7 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontFamily->"Source Sans Pro",ExpressionUUID->
-  "abda8569-ee52-4e0e-8310-ed73b40d5b5d"],
+  "d8fc2d12-80c5-4575-aff2-2a4ad2cda699"],
  "   \[FilledVerySmallSquare]   ",
  Cell[BoxData[
   TemplateBox[{
@@ -612,9 +612,9 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontFamily->"Source Sans Pro",ExpressionUUID->
-  "adf25cd9-6356-4680-8476-2edfb9465bc9"]
+  "1ae61277-b696-4dd4-b7dc-d7b71492764a"]
 }], "TechNoteText",
- CellID->890185,ExpressionUUID->"b88f6287-32c0-4097-9b5f-07b7fadd2ccc"]
+ CellID->890185,ExpressionUUID->"cc50d8d7-0f34-4b94-9be6-8541acb2b3df"]
 }, Open  ]],
 
 Cell[BoxData[GridBox[{
@@ -629,10 +629,10 @@ Cell[BoxData[GridBox[{
        RowBox[{"\[FilledVerySmallSquare]", Cell[TextData[ButtonBox["Maeli",
          BaseStyle->"Link",
          ButtonData->"paclet:MaeliHelp/guide/Maeli"]], "TutorialMoreAbout",
-         ExpressionUUID->"1db4e21c-aaaa-48da-947d-bc2cdb1aecad"]}]}
+         ExpressionUUID->"8410fe0e-2d11-49c7-a5c9-6f780e981ed3"]}]}
      }]}
-  }]], "TutorialMoreAboutSection",ExpressionUUID->"10c6b982-e247-4651-83b7-\
-fb4cb606b6cc"],
+  }]], "TutorialMoreAboutSection",ExpressionUUID->"39d7fb73-50e0-4af2-b149-\
+0818e5cecf7a"],
 
 Cell[BoxData[GridBox[{
    {
@@ -651,7 +651,7 @@ Cell[BoxData[GridBox[{
          BaseStyle->"Link",
          ButtonData->"paclet:MaeliHelp/tutorial/FirstFit"]], 
          "RelatedTutorials",ExpressionUUID->
-         "d5bba3c1-5de6-437e-93d1-65c51f0d3775"]}]},
+         "411a2350-0eff-4c2c-b25f-d3851d31ce9e"]}]},
       {
        RowBox[{
        "\[FilledVerySmallSquare]", Cell[TextData[ButtonBox[
@@ -659,7 +659,7 @@ Cell[BoxData[GridBox[{
          BaseStyle->"Link",
          ButtonData->"paclet:MaeliHelp/tutorial/ModelLimit"]], 
          "RelatedTutorials",ExpressionUUID->
-         "81bba535-08dd-4300-8cb9-2db1ebdffab6"]}]},
+         "4c37e11a-035f-47ee-8f25-c0e8cd79bc4a"]}]},
       {
        RowBox[{
        "\[FilledVerySmallSquare]", Cell[TextData[ButtonBox[
@@ -667,13 +667,13 @@ Cell[BoxData[GridBox[{
          BaseStyle->"Link",
          ButtonData->"paclet:MaeliHelp/tutorial/ProfileInputs"]], 
          "RelatedTutorials",ExpressionUUID->
-         "e655be47-c9db-4c5c-bd23-23f8311c2d92"]}]}
+         "7077f155-0f07-47be-b729-8e35bb7bc05e"]}]}
      }]}
-  }]], "RelatedTutorialsSection",ExpressionUUID->"75042d4d-8f49-4b14-83df-\
-eb5fcdb70fb6"]
+  }]], "RelatedTutorialsSection",ExpressionUUID->"27e60a40-152b-4948-b6f0-\
+5eb4e7a03dae"]
 }, Open  ]],
 
-Cell[" ", "FooterCell",ExpressionUUID->"0851bd64-628b-46cc-8921-707dcaf2b30a"]
+Cell[" ", "FooterCell",ExpressionUUID->"e0bc3f00-a220-4293-b390-0b38450eda99"]
 },
 Saveable->False,
 ScreenStyleEnvironment->"Working",
@@ -689,7 +689,7 @@ TaggingRules->{
   "NewStyles" -> True, "CitationPopupData" -> {$Failed, ""}, "ShowCitation" -> 
   False, "RootCaptions" -> "", "HeaderCoreAreaLink" -> {}, 
   "Metadata" -> {
-   "built" -> "{2026, 12, 23, 13, 39, 6.653150}", 
+   "built" -> "{2026, 12, 28, 20, 4, 59.012480}", 
     "history" -> {"", "", "", ""}, "context" -> "Global`", 
     "keywords" -> {
      "PoleProjections", "Maeli", "SMEFT", "Maeli", "likelihood"}, 
@@ -728,7 +728,7 @@ StyleDefinitions->Notebook[{
     CellGroupingRules -> {"SectionGrouping", 30}]}, Visible -> False, 
   FrontEndVersion -> "15.0 for Mac OS X ARM (64-bit) (July 2, 2026)", 
   StyleDefinitions -> "PrivateStylesheetFormatting.nb"],
-ExpressionUUID->"965b19c1-4e26-4ef1-b481-6c37538c8d5a"
+ExpressionUUID->"963edd41-548c-4a87-b4e5-5d205495faf3"
 ]
 (* End of Notebook Content *)
 
@@ -741,106 +741,106 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[604, 21, 5178, 128, 70, "AnchorBarGrid",ExpressionUUID->"326512b3-096c-4cd7-99a6-1186989ca657",
+Cell[604, 21, 5178, 128, 70, "AnchorBarGrid",ExpressionUUID->"65393629-919a-44a0-946e-ed21aca01806",
  CellID->1],
 Cell[CellGroupData[{
-Cell[5807, 153, 133, 1, 70, "TechNoteTitle",ExpressionUUID->"678fe55c-b062-4c61-8857-deb1a17d9748",
+Cell[5807, 153, 133, 1, 70, "TechNoteTitle",ExpressionUUID->"7dcfa867-61d7-4eb4-96f6-885073cd1d4f",
  CellID->890181],
-Cell[5943, 156, 3521, 80, 70, "TechNoteJumpBox",ExpressionUUID->"5eb6689d-3ddc-4eb1-ad71-dbce400672e0"],
-Cell[9467, 238, 300, 5, 70, "TechNoteText",ExpressionUUID->"03d358b7-ee32-4a8c-ac1d-796c6407f932",
+Cell[5943, 156, 3521, 80, 70, "TechNoteJumpBox",ExpressionUUID->"c2f54262-8b55-4477-9afc-fee05e4f5488"],
+Cell[9467, 238, 300, 5, 70, "TechNoteText",ExpressionUUID->"caf0412a-127d-45be-93cc-e9816e06ac6b",
  CellID->890182],
-Cell[9770, 245, 270, 5, 70, "TechNoteText",ExpressionUUID->"988ac948-0454-48b4-ab16-b39bd6bd8e2e",
+Cell[9770, 245, 270, 5, 70, "TechNoteText",ExpressionUUID->"6e28a9d3-c35c-42f7-b47a-d1db02ea6eec",
  CellID->890183],
-Cell[10043, 252, 155, 3, 70, "Input",ExpressionUUID->"f61d749d-2ab4-46d5-9471-f1d96868eae1",
+Cell[10043, 252, 155, 3, 70, "Input",ExpressionUUID->"49668c86-7677-4c36-bca4-977ce82162fc",
  CellID->890184],
 Cell[CellGroupData[{
-Cell[10223, 259, 122, 1, 70, "TechNoteSection",ExpressionUUID->"a99e90b2-23e0-40b4-b398-7e060f72a4e1",
+Cell[10223, 259, 122, 1, 70, "TechNoteSection",ExpressionUUID->"8578c182-004f-4c3b-baa1-c3b703139395",
  CellID->890150],
-Cell[10348, 262, 249, 4, 70, "TechNoteText",ExpressionUUID->"7ef98636-07c5-477a-aede-0902ebd202a2",
+Cell[10348, 262, 249, 4, 70, "TechNoteText",ExpressionUUID->"389cbd30-12d6-47cd-8e72-98437b6344ee",
  CellID->890151],
-Cell[10600, 268, 227, 4, 70, "TechNoteMathCaption",ExpressionUUID->"c5221929-3a9f-42a0-9a99-94af105932f7",
+Cell[10600, 268, 227, 4, 70, "TechNoteMathCaption",ExpressionUUID->"a172b42d-fca6-45a4-a6ac-d0e4d8c80a55",
  CellID->890152],
-Cell[10830, 274, 268, 7, 70, "Input",ExpressionUUID->"4dcc0b05-be9d-408b-acbf-ea5caabc715d",
+Cell[10830, 274, 268, 7, 70, "Input",ExpressionUUID->"c80abc2e-d78f-4eeb-bc21-c6755b8fdb28",
  CellID->890153],
-Cell[11101, 283, 436, 11, 70, "Input",ExpressionUUID->"d0d3efbe-0d95-46af-bedf-e8e2e8f8f7c8",
+Cell[11101, 283, 436, 11, 70, "Input",ExpressionUUID->"1fa83b49-081f-4973-b856-ee70f68c4843",
  CellID->890154],
 Cell[CellGroupData[{
-Cell[11562, 298, 229, 6, 70, "Input",ExpressionUUID->"18d580c0-c760-454d-a276-022ed48d4cfe",
+Cell[11562, 298, 229, 6, 70, "Input",ExpressionUUID->"8801d5f9-7fae-475a-abbb-e9c58fca6478",
  CellID->890155],
-Cell[11794, 306, 125, 2, 70, "Output",ExpressionUUID->"5e117d86-930c-44db-9e0a-b0f9c7233013",
+Cell[11794, 306, 125, 2, 70, "Output",ExpressionUUID->"1c922ed0-8bbe-4a04-ba6d-28bd19535b4f",
  CellID->890156]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[11968, 314, 118, 1, 70, "TechNoteSection",ExpressionUUID->"f6d312af-2f80-46cc-af94-9114fad5ef5d",
+Cell[11968, 314, 118, 1, 70, "TechNoteSection",ExpressionUUID->"2b8999c9-031f-42bf-ad78-a28ac5669f94",
  CellID->890157],
-Cell[12089, 317, 241, 4, 70, "TechNoteText",ExpressionUUID->"2df8b9fa-5719-4062-b118-18dbeb5f4c86",
+Cell[12089, 317, 241, 4, 70, "TechNoteText",ExpressionUUID->"fd557ce1-5039-479c-8482-88b586cb19a1",
  CellID->890158],
-Cell[12333, 323, 161, 2, 70, "TechNoteMathCaption",ExpressionUUID->"12d90d69-ba49-46ab-b049-ac50d0c87807",
+Cell[12333, 323, 161, 2, 70, "TechNoteMathCaption",ExpressionUUID->"f1816e61-a482-4544-acce-a204395e0216",
  CellID->890159],
-Cell[12497, 327, 331, 8, 70, "Input",ExpressionUUID->"7b5ed5d0-e436-44b1-9789-ea6b7365b369",
+Cell[12497, 327, 331, 8, 70, "Input",ExpressionUUID->"890cd8ae-13ad-4c45-9028-f12b80b424ae",
  CellID->890160],
-Cell[12831, 337, 373, 9, 70, "Input",ExpressionUUID->"0a8deaa5-b231-4d94-960c-cf55f83a5ef2",
+Cell[12831, 337, 373, 9, 70, "Input",ExpressionUUID->"eb57ccfe-c163-4261-99df-f0d0cb49a2b4",
  CellID->890161],
 Cell[CellGroupData[{
-Cell[13229, 350, 195, 4, 70, "Input",ExpressionUUID->"92105718-5b21-4798-8bfe-a0657a5daaa3",
+Cell[13229, 350, 195, 4, 70, "Input",ExpressionUUID->"7bcca7a8-e1c3-4592-921c-e39a563cf6c0",
  CellID->890162],
-Cell[13427, 356, 313, 6, 70, "Output",ExpressionUUID->"7a58312f-e78d-4c5a-afa8-676c97a1361b",
+Cell[13427, 356, 313, 6, 70, "Output",ExpressionUUID->"b586814e-38d1-418d-b4cd-3921fa5c2824",
  CellID->890163]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[13777, 367, 229, 6, 70, "Input",ExpressionUUID->"c91e2d6e-734b-4dc2-9af5-8fd17a95782f",
+Cell[13777, 367, 229, 6, 70, "Input",ExpressionUUID->"d81b1ce4-f462-4228-9c24-33f77dcbfbc9",
  CellID->890164],
-Cell[14009, 375, 125, 2, 70, "Output",ExpressionUUID->"cb7c825c-b96d-40aa-beef-6d1690c88649",
+Cell[14009, 375, 125, 2, 70, "Output",ExpressionUUID->"fdd4c020-ed2f-472a-b853-35fdd4ecbf3e",
  CellID->890165]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[14183, 383, 120, 1, 70, "TechNoteSection",ExpressionUUID->"26f8eeb4-b4c5-466d-b15d-8e6eace207ba",
+Cell[14183, 383, 120, 1, 70, "TechNoteSection",ExpressionUUID->"79884a64-c8bb-4bc9-b59e-5690c1522935",
  CellID->890166],
-Cell[14306, 386, 281, 5, 70, "TechNoteText",ExpressionUUID->"a4340d90-3b5c-42e6-8645-bf9dce599478",
+Cell[14306, 386, 281, 5, 70, "TechNoteText",ExpressionUUID->"b335a5e8-5e0c-47ad-996d-dceba8518a09",
  CellID->890167],
-Cell[14590, 393, 143, 1, 70, "TechNoteMathCaption",ExpressionUUID->"f23c2496-f8ea-451b-a090-c36261259045",
+Cell[14590, 393, 143, 1, 70, "TechNoteMathCaption",ExpressionUUID->"dd805fc9-7e47-4df9-8d3e-d2af6e7b2863",
  CellID->890168],
 Cell[CellGroupData[{
-Cell[14758, 398, 359, 9, 70, "Input",ExpressionUUID->"62db5c84-1aa3-43e6-aaeb-f07fa2acdae4",
+Cell[14758, 398, 359, 9, 70, "Input",ExpressionUUID->"96d68144-3139-4f9e-8120-c40f864f56ca",
  CellID->890169],
-Cell[15120, 409, 1655, 38, 70, "Output",ExpressionUUID->"3afeb17f-7d99-4331-bda1-1a7042c08d56",
+Cell[15120, 409, 1655, 38, 70, "Output",ExpressionUUID->"187c09e2-3d49-47d2-9639-996815dec9be",
  CellID->890170]
 }, Open  ]],
-Cell[16790, 450, 370, 11, 70, "Input",ExpressionUUID->"594ed68b-2ccc-4be0-a7ed-29fa8b11a165",
+Cell[16790, 450, 370, 11, 70, "Input",ExpressionUUID->"9a2af727-2efc-4dde-bfb9-91be528d6c8e",
  CellID->890171],
-Cell[17163, 463, 263, 7, 70, "Input",ExpressionUUID->"e9fc981f-17e1-4478-abec-7c5b549ff53a",
+Cell[17163, 463, 263, 7, 70, "Input",ExpressionUUID->"ac4b9836-e5f1-4dbd-8335-4dae803bae8b",
  CellID->890172],
 Cell[CellGroupData[{
-Cell[17451, 474, 187, 5, 70, "Input",ExpressionUUID->"420d85f1-9e84-4126-aa8c-feae109fa3f4",
+Cell[17451, 474, 187, 5, 70, "Input",ExpressionUUID->"c1c6fdc4-bfbc-49e4-afca-48c8261c8ee0",
  CellID->890173],
-Cell[17641, 481, 206, 5, 70, "Output",ExpressionUUID->"c2a435d4-f608-4d01-953e-887984197547",
+Cell[17641, 481, 206, 5, 70, "Output",ExpressionUUID->"b56733af-0a10-43f5-8fb0-e437db007540",
  CellID->890174]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[17896, 492, 123, 1, 70, "TechNoteSection",ExpressionUUID->"dd6a5d3b-0425-4dbb-9058-3d0d741eb6ec",
+Cell[17896, 492, 123, 1, 70, "TechNoteSection",ExpressionUUID->"14eaa998-1bde-4386-a61a-a5a4b318cc5e",
  CellID->890175],
-Cell[18022, 495, 250, 4, 70, "TechNoteText",ExpressionUUID->"314a1a58-3840-4ffc-8fff-bad0da5bc872",
+Cell[18022, 495, 250, 4, 70, "TechNoteText",ExpressionUUID->"fb0f3e0b-efcf-44f8-be4b-47a6b40eaea1",
  CellID->890176],
-Cell[18275, 501, 134, 1, 70, "TechNoteMathCaption",ExpressionUUID->"9483206f-7a0a-462b-80c7-e073cb6a1ec4",
+Cell[18275, 501, 134, 1, 70, "TechNoteMathCaption",ExpressionUUID->"cf65309e-bf5c-4b83-b6b1-cc008cb8e880",
  CellID->890177],
-Cell[18412, 504, 801, 19, 70, "Input",ExpressionUUID->"c0425862-8560-4a58-97bf-25b79f761079",
+Cell[18412, 504, 801, 19, 70, "Input",ExpressionUUID->"d2652d72-d2a1-4869-acb2-234555d6b843",
  CellID->890178],
 Cell[CellGroupData[{
-Cell[19238, 527, 284, 7, 70, "Input",ExpressionUUID->"ffd14837-4dbd-4198-8f98-af3af5051dd9",
+Cell[19238, 527, 284, 7, 70, "Input",ExpressionUUID->"555b49b1-35e2-49fb-a44f-d5be4c84cc98",
  CellID->890179],
-Cell[19525, 536, 1336, 35, 70, "Output",ExpressionUUID->"153e4927-5610-44c2-a9ed-83f5e0020c11",
+Cell[19525, 536, 1336, 35, 70, "Output",ExpressionUUID->"75350f01-5d51-4860-ab9b-73b57ee6daff",
  CellID->890180]
 }, Open  ]],
-Cell[20876, 574, 1476, 42, 70, "TechNoteText",ExpressionUUID->"b88f6287-32c0-4097-9b5f-07b7fadd2ccc",
+Cell[20876, 574, 1476, 42, 70, "TechNoteText",ExpressionUUID->"cc50d8d7-0f34-4b94-9be6-8541acb2b3df",
  CellID->890185]
 }, Open  ]],
-Cell[22367, 619, 668, 15, 70, "TutorialMoreAboutSection",ExpressionUUID->"10c6b982-e247-4651-83b7-fb4cb606b6cc"],
-Cell[23038, 636, 1374, 36, 70, "RelatedTutorialsSection",ExpressionUUID->"75042d4d-8f49-4b14-83df-eb5fcdb70fb6"]
+Cell[22367, 619, 668, 15, 70, "TutorialMoreAboutSection",ExpressionUUID->"39d7fb73-50e0-4af2-b149-0818e5cecf7a"],
+Cell[23038, 636, 1374, 36, 70, "RelatedTutorialsSection",ExpressionUUID->"27e60a40-152b-4948-b6f0-5eb4e7a03dae"]
 }, Open  ]],
-Cell[24427, 675, 78, 0, 70, "FooterCell",ExpressionUUID->"0851bd64-628b-46cc-8921-707dcaf2b30a"]
+Cell[24427, 675, 78, 0, 70, "FooterCell",ExpressionUUID->"e0bc3f00-a220-4293-b390-0b38450eda99"]
 }
 ]
 *)

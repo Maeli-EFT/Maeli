@@ -18,7 +18,9 @@
    - another copy's help that cannot be unloaded (a copy installed in the Applications folder; here
      simulated): both stay registered and the load prints one NOTE naming the other folder;
    - this copy itself, when it has the help (a release): its own pages; SKIP in a copy without help.
-   Without symbolic links (the ln command) the file prints SKIP and exits 0.
+   Without symbolic links (the ln command) the file prints SKIP and exits 0. With a Maeli installed in the Applications
+   folder, whose help Mathematica always registers, that copy is left out of the lists, its NOTE is expected at every
+   load, and the checks of the page that F1 opens are skipped (it may be the page of either copy).
    ============================================================ *)
 root = ParentDirectory[DirectoryName[$InputFileName]];
 tmp = CreateDirectory[];
@@ -42,29 +44,35 @@ load[dir_, unload_ : Automatic] := (printed = {}; loadEras = {"Current"}; loadCl
     Block[{Print = (AppendTo[printed, StringJoin[ToString /@ {##}]]; Null) &}, Get[FileNameJoin[{dir, "Maeli.m"}]]],
     Block[{Print = (AppendTo[printed, StringJoin[ToString /@ {##}]]; Null) &, PacletDirectoryUnload = unload},
       Get[FileNameJoin[{dir, "Maeli.m"}]]]]);
-help[] := ExpandFileName[#["Location"]] & /@ PacletFind["MaeliHelp"];
+allHelp[] := ExpandFileName[#["Location"]] & /@ PacletFind["MaeliHelp"];
+installed = {};   (* the copies that stay registered after clean[]: set below *)
+help[] := DeleteCases[allHelp[], Alternatives @@ installed];
 page[] := Quiet[Documentation`ResolveLink["paclet:MaeliHelp/ref/BuildLikelihood", "English", False]];
 pageIn[dir_] := StringQ[page[]] && StringStartsQ[ExpandFileName[page[]], ExpandFileName[dir]];
-clean[] := (Quiet[PacletDirectoryUnload[#]] & /@ help[]);
+clean[] := (Quiet[PacletDirectoryUnload[#]] & /@ allHelp[]);
+notes[] := Select[printed, StringStartsQ[#, "NOTE: Maeli"] &];
 
 CheckAbort[
 fails = 0; count = 0;
 report[name_, ok_, info___] := (count++; If[!TrueQ[ok], fails++];
   Print[If[TrueQ[ok], "PASS  ", "FAIL  "], name, If[TrueQ[ok] || {info} === {}, "", {"  ", info}]]);
-clean[];
+clean[]; installed = allHelp[];
+pageReport[name_, dir_] := If[DeleteCases[installed, ExpandFileName[dir]] === {}, report[name, pageIn[dir], page[]],
+  Print["SKIP  ", name, " (another Maeli is installed: ", First[DeleteCases[installed, ExpandFileName[dir]]], ")"]];
 {a, b, c} = {makeCopy["A", True], makeCopy["B", True], makeCopy["C", False]};
 If[MemberQ[{a, b, c}, $Failed],
   Print["SKIP  test_help: no symbolic links (ln) on this system"]; DeleteDirectory[tmp, DeleteContents -> True]; Exit[0]];
 
 load[a];
 report["a copy with help: one MaeliHelp, at its folder", help[] === {ExpandFileName[a]}, help[]];
-report["... and the BuildLikelihood page is its own", pageIn[a], page[]];
-report["... the load printed no NOTE of the help", !AnyTrue[printed, StringStartsQ[#, "NOTE: Maeli"] &], printed];
+pageReport["... and the BuildLikelihood page is its own", a];
+report["... the load printed no NOTE of the help" <> If[installed === {}, "", ", except the one on the installed copy"],
+  If[installed === {}, notes[] === {}, Length[notes[]] === 1 && AllTrue[installed, StringContainsQ[First[notes[]], #] &]], printed];
 load[a];
 report["a second load of the same copy leaves one MaeliHelp", help[] === {ExpandFileName[a]}, help[]];
 load[b];
 report["a second copy: its help replaces the first's", help[] === {ExpandFileName[b]}, help[]];
-report["... and the BuildLikelihood page is the second copy's", pageIn[b], page[]];
+pageReport["... and the BuildLikelihood page is the second copy's", b];
 load[c];
 report["a copy without help registers nothing, and the help before stays", help[] === {ExpandFileName[b]}, help[]];
 PacletDirectoryLoad[a];
@@ -76,8 +84,8 @@ report["... with one NOTE naming the other folder",
 clean[];
 If[FileExistsQ[FileNameJoin[{root, "PacletInfo.wl"}]],
   load[root];
-  report["this copy: its own help is registered", help[] === {ExpandFileName[root]}, help[]];
-  report["... and F1 on BuildLikelihood opens its page", pageIn[root], page[]];
+  report["this copy: its own help is registered", Union[help[], Intersection[installed, {ExpandFileName[root]}]] === {ExpandFileName[root]}, allHelp[]];
+  pageReport["... and F1 on BuildLikelihood opens its page", root];
   clean[],
   Print["SKIP  this copy has no help: its own pages are not checked"]];
 DeleteDirectory[tmp, DeleteContents -> True];

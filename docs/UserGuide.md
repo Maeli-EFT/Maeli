@@ -62,8 +62,8 @@ SystemOpen[FileNameJoin[{$UserBaseDirectory, "Applications"}]]
 ```
 
 **Finding help.** Start a new session after installation. Select `BuildLikelihood` in a notebook and choose Find Selected Function
-in the Help menu (or right-click it and choose Get Help; the F1 key on Windows and Linux). Open *Details and Options* and use the arrow beside
-an option to see it in a calculation. *Related Guides* opens the Maeli guide
+in the Help menu (or right-click it and choose Get Help; the F1 key on Windows and Linux). The options are listed under *Details and Options*, and
+*Examples*, *Options* shows each of them in a calculation. *Related Guides* opens the Maeli guide
 and its four tutorials. If a name is shared with another package, choose
 MaeliHelp. The saved results of the examples need the complete data release
 and the default settings. A copy kept in another folder and loaded with its
@@ -1155,9 +1155,17 @@ DeltaChi2[higgs, {CuH[3, 3], CHbox}]  (* "Minimum", "Chi2Min", "DeltaChi2", ... 
   `PlotLegends`, `PlotPoints`, `ScalingFunctions` and every option of
   `Graphics`. Labels such as `CuH[3,3]` become $C_{uH}^{33}$, set by
   `pdflatex` when it is installed. Install Ghostscript (`gs`, version 9.15 or later)
-  too: Maeli uses it to turn the letters into outlines. Mathematica 12.1 cannot show
-  LaTeX labels without it, and later versions leave out wide accents such as
-  `\widehat`. Without these programs Mathematica sets the labels.
+  too: Maeli uses it to turn the letters into outlines. Without it Mathematica 12.1
+  sets the labels itself, and later versions show a formula of your own as an image.
+  Without `pdflatex` Mathematica sets the labels in every version. In a formula of
+  your own use LaTeX's commands, such as `\times` or `\mu`: a formula with a typed
+  special character is set by Mathematica.
+- The numbers and the legend are in the font CMU Serif, which matches the labels
+  of LaTeX, when it is installed, otherwise in Times. To install it, open the two
+  `.otf` files in Maeli's folder `fonts` and restart Mathematica. For another font
+  give `LabelStyle` (the legend, and labels not set by LaTeX) and `FrameTicksStyle`
+  (the numbers). In a script Maeli cannot see which fonts
+  are installed and always asks for CMU Serif.
 - The look: each region is filled opaque in a light shade of its color
   (the colors of Mathematica 15's plots), the largest area painted first,
   so where regions overlap the smaller one lies on top, and every edge is
@@ -1891,7 +1899,8 @@ Maeli's code and data are free software under the GNU General Public
 License, version 3 or (at your option) any later version. The full text is
 in the file `LICENSE`; the `README` states the one additional term (the
 author attributions and citation notices must be preserved in copies and
-modified versions) and that the Maeli name and logo are not covered. This
+modified versions) and that the Maeli name and logo are not covered. The
+font files in `fonts/` are under the SIL Open Font License 1.1. This
 guide, the other files in `docs/` and the reference pages in
 `Documentation/` are licensed under Creative Commons
 Attribution 4.0 International (CC BY 4.0). Notebooks, scripts and programs of

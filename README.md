@@ -42,7 +42,13 @@ the Z pole, the top and the Higgs blocks are obtained, their uncertainties and t
   user guide). It was built using the two-loop beta functions of
   [arXiv:2601.19974](https://arxiv.org/abs/2601.19974).
 - Optional: with LaTeX (`pdflatex`) and Ghostscript (`gs`) installed, the axis
-  labels of plots are set by LaTeX, otherwise by Mathematica.
+  labels of plots are set by LaTeX. Without LaTeX Mathematica sets them. Without
+  Ghostscript Mathematica 12.1 also sets them itself, and later versions show a
+  formula of your own as an image. On Windows the
+  folder `bin` of Ghostscript has to be on the `PATH`. The numbers in plots are
+  in the font CMU Serif when it is installed, otherwise in Times. To install
+  it, open the two `.otf` files in Maeli's folder `fonts` and restart
+  Mathematica.
 
 ## Installation
 
@@ -53,7 +59,8 @@ Import["https://raw.githubusercontent.com/Maeli-EFT/Maeli/main/install.wl"]
 ```
 
 It downloads the current release (about 90 MB), checks every file, puts Maeli
-into your Wolfram Applications folder and tests it in a separate kernel. If a
+into your Wolfram Applications folder, tests it in a separate kernel and says
+which of the optional programs are missing. If a
 copy is installed there already, it asks before replacing it, and keeps the
 old one beside it as `Maeli.previous`. If there is a
 `Maeli.previous` from an earlier update, Maeli's own files in it are deleted;
@@ -172,6 +179,24 @@ documentation as an issue at
 with the Maeli version (`$MaeliVersion`), the Mathematica version, the
 operating system and the lines that show the problem.
 
+## New in 0.5.5
+
+- Plots without Ghostscript: a formula of your own is now shown complete.
+  Until now signs such as `\sum`, `\sqrt` and large brackets were missing
+  without a message.
+- A typed special character in a formula, such as "×", is no longer left out.
+- The numbers and the legend of plots are in Times, no longer in a font without
+  serifs, when the font CMU Serif is not installed. The font comes with Maeli, in
+  the folder `fonts`. The legend follows the option `LabelStyle`.
+- The installer says which of the optional programs, LaTeX and Ghostscript, and
+  whether the font CMU Serif are missing.
+- The help pages show where the examples of the options are, and no longer
+  contain elements that Mathematica 12.1 does not know.
+- The test `test_help` no longer fails when Maeli is installed in the
+  Applications folder.
+
+The data and the results are those of version 0.5.4.
+
 ## New in 0.5.4
 
 With Ghostscript installed, LaTeX sets the labels of plots in Mathematica 12.1
@@ -222,8 +247,8 @@ useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See [LICENSE](LICENSE)
 for the full text. This covers every file outside `docs/` and
 `Documentation/` (this README and `CITATION.cff` included), except `LICENSE`
-itself, the text of the license, and the logo, `code/MaeliLogo.m` (see
-*Logo* below).
+itself, the text of the license, the fonts in `fonts/` and the logo,
+`code/MaeliLogo.m` (see below).
 
 **Additional term (section 7(b) of the GNU General Public License,
 version 3).** The author attributions and the citation notices of Maeli (in
@@ -247,6 +272,10 @@ and the list of data sources) and the native documentation in
 `Documentation/` are licensed under the Creative Commons
 Attribution 4.0 International license
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+**Fonts.** The font files in `fonts/` are CMU Serif from the Computer Modern
+Unicode fonts of Andrey V. Panov, unchanged. They are under the SIL Open Font
+License 1.1, whose text is in `fonts/OFL.txt`.
 
 **Logo.** The Maeli name and logo (including `code/MaeliLogo.m`) are not
 covered by these licenses. They may be shown unchanged with unmodified copies

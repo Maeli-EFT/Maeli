@@ -26,7 +26,8 @@
         there before is removed file by file: only the files its own FILES.sha256 lists, with the same fingerprint,
         are deleted; anything else in it (a notebook saved in it, an edited file) is kept in Maeli.previous-<date>.
         A folder that is a git clone, a symbolic link, or a folder that does not hold Maeli is never changed;
-     4. loads the new copy in a separate kernel, as a test.
+     4. loads the new copy in a separate kernel, as a test, and says which of the optional helpers of the plots (LaTeX,
+        Ghostscript, the font CMU Serif) are missing. It never installs any of them.
    Nothing is changed unless steps 1 and 2 succeed. The result is the folder of Maeli, or $Failed.
    Keep your own notebooks outside the folder of Maeli.
 
@@ -136,28 +137,51 @@ firstMissing[p_] := Module[{q = p}, While[!DirectoryQ[FileNameDrop[q, -1]], q = 
 
 (* download the archive; gives the HTTP status, or None without an answer. Options that a version of Mathematica does not
    know make URLDownload fail (ProgressReporting is not in 12.1), so only known ones are given, and the plain call follows
-   when there is no status. The progress is shown in a notebook only (in a script it would be hundreds of lines).
+   when there is no status within a few seconds (not after a time limit was reached: the plain call has none). The progress is shown in a notebook only (in a script it would be hundreds of lines).
    For the same reason the cleanup below uses Internal`WithLocalSettings: WithCleanup exists from 12.2 on. *)
-download[url_, file_] := Module[{ask, r},
+download[url_, file_] := Module[{ask, r, t = AbsoluteTime[]},
   ask[o___] := Replace[Quiet[URLDownload[url, file, {"StatusCode"}, o]], {a_Association :> Lookup[a, "StatusCode", None]}];
   r = ask @@ FilterRules[{TimeConstraint -> <|"Connecting" -> 30, "Reading" -> 3600|>, ProgressReporting -> TrueQ[$Notebooks]}, Options[URLDownload]];
-  If[!IntegerQ[r], r = ask[]];
+  If[!IntegerQ[r] && AbsoluteTime[] - t < 5, r = ask[]];
   If[IntegerQ[r], r, None]];
 
-(* step 4: load the new copy in a kernel of its own and build the LEP likelihood. True, or what went wrong *)
+(* step 4: load the new copy in a kernel of its own and build the LEP likelihood. {True or what went wrong, {LaTeX found,
+   Ghostscript found}}: the new copy looks for the programs itself, as its plots do *)
 loadTest[dir_, version_] := Module[{k, r},
   k = Cases[{Quiet[LaunchKernels[1]]}, _KernelObject, Infinity];
-  If[k === {}, Return["no second kernel could be started", Module]];
+  If[k === {}, Return[{"no second kernel could be started", {}}, Module]];
   k = First[k];
   r = Quiet[With[{f = FileNameJoin[{dir, "Maeli.m"}]}, ParallelEvaluate[
     Block[{Print}, Get[f];
-      ToExpression["{$MaeliVersion, With[{lik = BuildLikelihood[\"test\", GetObservables[\"Current\", \"ZandWpole_ee\"], \"BuildPullTable\" -> False]}, NumberQ[Chi2Function[lik, {}][]]]}"]], k]]];
+      ToExpression["{$MaeliVersion, With[{lik = BuildLikelihood[\"test\", GetObservables[\"Current\", \"ZandWpole_ee\"], \"BuildPullTable\" -> False]}, NumberQ[Chi2Function[lik, {}][]]], {dcPdflatex[] =!= None, dcGhostscript[] =!= None}}"]], k]]];
   Quiet[CloseKernels[k]];
-  If[MatchQ[r, {version, True}], True, "it gave " <> ToString[Short[r, 3], InputForm]]];
+  If[MatchQ[r, {version, True, {_, _}}], {True, r[[3]]}, {"it gave " <> StringTake[ToString[r, InputForm], UpTo[200]], {}}]];
+
+(* is the font CMU Serif installed? None without a notebook (only the front end knows the fonts) *)
+fontQ[] := If[!TrueQ[$Notebooks], None,
+  With[{names = Cases[Quiet[Check[TimeConstrained[
+        MathLink`CallFrontEnd[FrontEnd`Value[FEPrivate`GetPopupList["MenuListFonts"]]], 5], {}]], (Rule | RuleDelayed)[n_String, _] :> n]},
+    If[names === {}, None, MemberQ[names, "CMU Serif"]]]];
+
+(* what to say about the optional helpers of the plots: a list of texts, {} when nothing is known to be missing.
+   programs: {LaTeX found, Ghostscript found} or {}; font: True, False or None; version: that of Mathematica *)
+advice[programs_, font_, version_, os_, dir_] := With[
+  {gs = "Ghostscript (https://ghostscript.com" <> If[os === "Windows", "; its folder bin must be on the PATH)", ")"]},
+  Join[
+    Switch[programs,
+      {False, _}, {"optional: LaTeX was not found, so Mathematica sets the labels of plots. For labels set by LaTeX, install LaTeX (https://www.latex-project.org/get)" <>
+        If[programs[[2]] === False, " and " <> gs, ""] <> "."},
+      {True, False}, {If[version < 12.2,
+        "optional: LaTeX was found but Ghostscript was not, so Mathematica sets the labels of plots. For labels set by LaTeX, install " <> gs <> ".",
+        "optional: LaTeX was found and sets the labels of plots. Without Ghostscript a formula of your own is shown as an image, not as outlines. To change that, install " <> gs <> "."]},
+      _, {}],
+    If[font === False,
+      {"optional: the font CMU Serif is not installed, so the numbers in plots are in Times. To install it, open the two .otf files in " <>
+        FileNameJoin[{dir, "fonts"}] <> " and restart Mathematica."}, {}]]];
 
 install[opts_] := Catch[Module[
   {o = Join[defaults, Association[opts]], dir, parent, prev, vOld, work, zip, status, roots, root, bad, vNew, oldPrev = None,
-   kept = None, made = None, emptied = False, done = False, test, entry},
+   kept = None, made = None, emptied = False, done = False, test, programs, entry},
 
   If[Complement[Keys[o], Keys[defaults]] =!= {},
     stop["unknown option(s) ", Complement[Keys[o], Keys[defaults]], "; the options are ", Keys[defaults], "."]];
@@ -250,8 +274,9 @@ install[opts_] := Catch[Module[
   (* 4. test *)
   If[TrueQ[o["Check"]],
     say["loading the new copy in a separate kernel, as a test ..."];
-    test = loadTest[dir, vNew];
-    say[If[test === True, "the test passed.", Row[{"NOTE -- the load test did not pass: ", test, ". Maeli is installed; try to load it in a fresh kernel."}]]]];
+    {test, programs} = loadTest[dir, vNew];
+    say[If[test === True, "the test passed.", Row[{"NOTE -- the load test did not pass: ", test, ". Maeli is installed; try to load it in a fresh kernel."}]]];
+    say /@ advice[programs, fontQ[], $VersionNumber, $OperatingSystem, dir]];
   (* << Maeli` only when it finds this copy (another folder on $Path may hold a Maeli) *)
   entry = Quiet[FindFile["Maeli`"]];
   say["load it in a fresh kernel with  ",
