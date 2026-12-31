@@ -155,7 +155,8 @@ Our choices:
   have other errors: its S1 follows the recipe of our S1 with the
   estimates of `FCCeeThErr2025`, its S2 has no extraction errors.
 - **Absolute shifts:** the SMEFT shifts of [2] are added as absolute changes
-  of an observable. Taken as relative changes, times the SM value used here,
+  of an observable. Taken as relative changes, normalized to the one-loop SM
+  values of the same calculation and multiplied by the SM value used here,
   they would be 3% (A_ℓ, A_FB^b, A_FB^c, A_FB^s) and 6% (A_FB^ℓ) smaller and
   the same within 1% for the other observables, a difference of higher order.
 - **C_H** enters the pole observables first at two loops and is not included.
@@ -163,8 +164,9 @@ Our choices:
   cos θ (width 0.05 from 0 to 0.95, then [0.95, 0.99]) at √s = m_Z. Errors
   are Poisson, with the correlation between R_ee^i and R_eμ^i (shared
   forward electrons) and the energy offset as a fully correlated systematic.
-  No theory or detector uncertainty has
-  been estimated, so the ratios enter only S3, which therefore has one
+  Both photon propagators have the constant coupling α(m_Z²); its running to
+  the momentum transfer of the t channel is not included. No theory or
+  detector uncertainty has been estimated, so the ratios enter only S3, which therefore has one
   observable more than S0–S2. They use the same events as A_FB^e and
   A_FB^μ and are treated as independent of them. The s-channel Z has the
   running width, 1/(s − m_Z² + i s Γ_Z/m_Z), the convention of m_Z and Γ_Z.
@@ -178,7 +180,7 @@ depend on m_Z, m_t, m_H, α_s(m_Z) and the on-shell α(m_Z²).
 |---|---|
 | Z-pole widths, ratios, σ_had, sin²θ_eff, asymmetries | I. Dubovyk, A. Freitas, J. Gluza, T. Riemann and J. Usovitsch, JHEP 08 (2019) 113, arXiv:1906.08815v2 (Eqs. (2.5), (2.9), (3.6), Tables 1, 3, 7, 8; the journal version differs in some coefficients of Table 7) [4] |
 | m_W | M. Awramik, M. Czakon, A. Freitas and G. Weiglein, Phys. Rev. D 69 (2004) 053006, hep-ph/0311148v3 (Eqs. (6), (7), (9)) [5] |
-| Γ_W | one-loop width of A. Denner and T. Sack, Z. Phys. C 46 (1990) 653 (the weak correction −0.00353 of its Table 7, held fixed), with the m_W of [5] |
+| Γ_W | one-loop width of A. Denner and T. Sack, Z. Phys. C 46 (1990) 653 (the weak correction −0.00353 of its Table 7, held fixed), with the m_W of [5] and the QCD corrections for massless quarks through α_s⁴ of P. A. Baikov, K. G. Chetyrkin and J. H. Kühn, Phys. Rev. Lett. 101 (2008) 012002, arXiv:0801.1821 |
 | Reference point and today's input errors (`SMInputsPDG2025`, `SMInputErrorsPDG2025`, `SMInputPriorsPDG2025`) | PDG 2025 [1], Sec. 10, except m_H = 125.20 ± 0.11 GeV from the PDG 2025 Higgs listing (the review's Table 10.5 has 125.1); α(m_Z²) (on shell) from Δα_had^(5) = 0.02758 ± 0.00010 and the leptonic Δα_lep = 0.031497686 of M. Steinhauser, Phys. Lett. B 429 (1998) 158, hep-ph/9803313 (Table 1); the m_t error (0.61 GeV) is the direct average (0.31) and the pole-mass interpretation error (0.52) in quadrature |
 | Running of the b and c masses | the fits of [4] hold m̄_b(m_Z), m̄_c(m_Z) fixed; Maeli holds m̄_b(m̄_b) = 4.1859 GeV and m̄_c(m̄_c) = 1.2729 GeV fixed (the Higgs predictions use the PDG 2025 values 4.183 and 1.273 GeV; for the slopes the difference does not matter), which adds d ln Γ_b/dα_s = 0.0478 and d ln Γ_c/dα_s = 0.0092 to the hadronic widths and ratios (five-loop MS-bar running with RunDec, F. Herren and M. Steinhauser, Comput. Phys. Commun. 224 (2018) 333, arXiv:1703.03751, and the quark-mass terms of the hadronic radiators; checked by an independent four-loop calculation to 0.7%) |
 | Angular ratios | first-order response through Γ_Z, σ_had, R_e, R_μ, A_e, A_μ and the explicit α and m_Z dependence (own calculation) |
@@ -194,7 +196,7 @@ Prior set for FCC-ee (`SMInputPriorsFCCee`):
 | m_t | 250 MeV | our benchmark for the HL-LHC, see below |
 | m_H | 3.95 MeV | recoil mass: arXiv:2505.00272, Sec. 4.3.1 |
 | α_s(m_Z) | 1·10⁻⁴ | our benchmark from the long-term lattice projection, see below |
-| α(m_Z²) | 3·10⁻⁵ relative | our benchmark for future lattice determinations of the hadronic running, see below |
+| α(m_Z²) | 1·10⁻⁵ relative | our benchmark for future lattice determinations of the hadronic running, see below |
 
 Our choices:
 - **No measurement twice:** the future set holds only determinations that
@@ -211,14 +213,15 @@ Our choices:
   J. Phys. G 51 (2024) 090501, arXiv:2203.08271, projects the lattice
   determination to about 0.3% within a decade and 0.1% in the long term
   (1.2·10⁻⁴ at α_s = 0.118); 1·10⁻⁴ rounds the long-term value down.
-- **α(m_Z²):** 3·10⁻⁵ relative is a benchmark. Today's lattice result,
+- **α(m_Z²):** 1·10⁻⁵ relative is a benchmark. Today's lattice result,
   Δα_had^(5)(m_Z²) = 0.027821(34)(35) (A. Conigli et al., arXiv:2511.01623),
   corresponds to about 5·10⁻⁵ relative on α(m_Z²). A. Conigli et al.,
   arXiv:2607.03370, discuss targets of 3·10⁻⁵ and 10⁻⁵ on Δα_had (3.2·10⁻⁵
   and 1.1·10⁻⁵ relative on α): the first can be reached with a lattice
   uncertainty lower by 50% or more and a higher matching scale, the second
   would need factor-five improvements of the lattice and perturbative
-  inputs. 10⁻⁵ can be set by hand.
+  inputs. arXiv:2612.04481 uses 10⁻⁵ in its scenarios AGGR and EXP and
+  3·10⁻⁵ in CONS; the latter can be set by hand.
 - **m_H (FCC-ee):** 3.95 MeV is the value for a perfect muon momentum
   resolution; arXiv:2505.00272 quotes 4.74 MeV for the IDEA detector in the
   muon channel and 4 MeV as the goal.
@@ -439,7 +442,7 @@ Not included: W fusion (e⁺e⁻ → ν ν̄ H) and H → invisible.
 
 | Dataset | Data | SM prediction | SMEFT shift |
 |---|---|---|---|
-| Signal strengths μ (production × decay), ATLAS 140 fb⁻¹ | ATLAS-CONF-2025-006, Fig. 12(a) (central values, total, statistical and systematic errors); correlations: Fig. 15(a) (observed) | μ = 1 | [17] |
+| Signal strengths μ (production × decay), ATLAS 126 to 140 fb⁻¹ | ATLAS, arXiv:2608.07332 (CERN-EP-2026-228), Fig. 26(a) (central values, total, statistical and systematic errors); correlations: Fig. 29(a) (observed; entries below 0.5% not shown, taken as 0); the four entries of tH alone are not used | μ = 1 | [17] |
 | Signal strengths μ, CMS 138 fb⁻¹ | CMS, Rept. Prog. Phys. 89 (2026) 087801, arXiv:2602.18611 (CMS-HIG-21-018), Table of the per production and decay channel fit; correlations: Figure 7 (entries below 0.005 in modulus not shown, taken as 0) | μ = 1 | [17] |
 | Signal strengths μ, HL-LHC 3000 fb⁻¹ (ATLAS, CMS) | projection of the above (see "HL-LHC projections") | μ = 1 | [17] |
 | Di-Higgs signal strength, ATLAS + CMS Run 2 combination | ATLAS and CMS, Phys. Rev. Lett. 137 (2026) 131803, arXiv:2602.23991 | μ = 1 | [18] |
@@ -452,12 +455,19 @@ in the {α, m_Z, G_F} scheme; tree level, and one loop for the loop-induced
 processes (g g → h, h → g g, γγ, Zγ, g g → Z H); the tree-level C_HG term of
 g g → h and h → g g, and so of the total width, carries the NLO QCD correction
 relative to the SM amplitude and the top decoupling of the coefficient, a
-factor 0.914 on its amplitude (physics notes, Section 5.3); linear and quadratic in
+factor 0.914 on its amplitude (physics notes, Section 6.3); linear and quadratic in
 the Wilson coefficients (amplitude linear, squared exactly, except the
 external W mass of W H, which is expanded at the level of the rate; the signal
 strength truncated at second order; vector-boson fusion, h → W W*, Z Z* and
-g g → Z H linear only); CP-even coefficients only. Checked against MG5_aMC
-with SMEFTsim (arXiv:2012.11343) where compared. Production modes weighted
+g g → Z H linear only); CP-even coefficients only. Parton densities of
+vector-boson fusion, W H, Z H and t t̄ h: NNPDF2.3 at LO with QED corrections
+(R. D. Ball et al., Nucl. Phys. B 877 (2013) 290, arXiv:1308.0598; the LO set:
+S. Carrazza, S. Forte and J. Rojo, arXiv:1311.5887), read with
+ManeParse (D. B. Clark, E. Godat and F. I. Olness, Comput. Phys. Commun. 216
+(2017) 126, arXiv:1605.08012). Checked against MG5_aMC
+with SMEFTsim (arXiv:2012.11343) where compared, and the t t̄ h integrals with
+the VEGAS algorithm of the Cuba library (T. Hahn, Comput. Phys. Commun. 168
+(2005) 78, hep-ph/0404043). Production modes weighted
 with fixed SM reference values: the 13 TeV cross sections of gluon fusion
 (48.61 pb), VBF (3.766), W H (1.358) and Z H (0.880 pb) at m_H = 125.09 GeV
 from the HL/HE-LHC Higgs report, CERN Yellow Rep. Monogr. 7 (2019) 221,
@@ -480,7 +490,8 @@ modes.
 
 [18] Our own calculation of gluon-fusion Higgs-pair production at leading
 order (one top loop), linear and quadratic in the Wilson coefficients
-(amplitude linear, squared exactly); production only; NNPDF3.1 LO,
+(amplitude linear, squared exactly); production only; NNPDF3.1 LO
+(arXiv:1706.00428), read with ManeParse (arXiv:1605.08012),
 μ_R = μ_F = m_HH/2; the top chromo-dipole renormalized in MS-bar at
 μ_EFT = 250 GeV. Checked at fixed points against FormCalc with the SmeftFR
 Feynman rules and against MG5_aMC with SMEFT@NLO.
@@ -510,21 +521,21 @@ Our choices:
 - **Signal-strength errors:** the published central value with the
   ± errors symmetrized to their mean; the published correlation matrices,
   every printed entry read from the text layer of the two figures.
-  bbH is counted with ggF; tH is dropped.
+  bbH is counted with ggF; the predictions are those of t t̄ H alone, and the
+  four ATLAS entries of tH alone (b b̄, W W*, ττ, γγ) are left out, which means
+  that tH is free in the fit to the data. The cells of t t̄ H + tH together (ATLAS Z Z*, CMS) are
+  described by t t̄ H.
 - **SM-prediction uncertainty of the ATLAS cells:** the ATLAS cells are cross sections times branching ratios divided
   by the central SM prediction, and such a measurement does not contain the
   normalization uncertainty of the prediction (QCD scales, PDF + α_s,
-  branching ratios), which ATLAS quotes with the prediction (Table 4, fourth
+  branching ratios), which ATLAS quotes with the prediction (Table 4, last
   column). It is added as the theory error of each cell: Table 4's value,
-  symmetrized and relative to the prediction (2.6% to 10.6%), with
-  correlations from the production uncertainty of each mode (Fig. 3, fully
+  symmetrized and relative to the prediction (2.2% to 10.2%), with
+  correlations from the production uncertainty of each mode (Table 2, fully
   correlated across decays) and the branching-ratio uncertainty of each
-  decay (Table 3; c c̄ from PDG 2025, fully correlated across production
-  modes), weighted by the modes' shares of the SM rate (Table 2). The
-  t t̄ H → γγ cell (t t̄ H without tH, the only one) has no
-  production entry of its own in Fig. 3: its production part is its own
-  Table 4 uncertainty less (in quadrature) that of Br(γγ), 10.2%, taken as fully
-  correlated with that of t t̄ H + tH. In the HL-LHC projection these theory errors
+  decay (Table 3; c c̄, 5.4%, from Table 4, because Table 3 gives one digit;
+  fully correlated across production modes), weighted by the modes' shares of
+  the SM rate (Table 2). In the HL-LHC projection these theory errors
   are halved. The CMS cells are signal strengths whose fit
   contains these uncertainties: nothing is added. Not modeled: correlations
   between the branching-ratio uncertainties of different decays, and between
@@ -633,7 +644,7 @@ tt̄ (L = 137 fb⁻¹), four-top (138 and 140 fb⁻¹), tt̄bb̄ (35.9 fb⁻¹, 
 2016 numbers only), the single-top rates and W helicity fractions (the
 luminosity of each measurement) and the
 Higgs signal strengths of CMS (138 fb⁻¹) and ATLAS (140 fb⁻¹, with the
-statistical and systematic errors of its Fig. 12). The
+statistical and systematic errors of its Fig. 26(a)). The
 theory errors of the ATLAS signal strengths are halved too (see
 "SM-prediction uncertainty of the ATLAS cells"). The di-Higgs
 HL-LHC block is described in [18a]. The normalized single-top |y| distributions have

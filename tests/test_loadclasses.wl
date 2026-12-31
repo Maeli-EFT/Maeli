@@ -53,16 +53,13 @@ report["a mistyped ParametricSM value -> ERROR (no fallback to False)",
 If[AssociationQ[SMShiftTable],
   absPrior[set_] := Values[set] Values[SMInputsPDG2025];
   near[a_, b_] := Max[Abs[a/b - 1]] < 10^-12;
-  report["SMInputPriorsFCCee = {0.1 MeV, 250 MeV, 3.95 MeV, 1e-4, 3e-5 relative}",
+  report["SMInputPriorsFCCee = {0.1 MeV, 250 MeV, 3.95 MeV, 1e-4, 1e-5 relative}",
     Keys[SMInputPriorsFCCee] === SMInputShifts && $ParametricSMInputs === SMInputShifts && Length[SMInputShifts] === 5 &&
     near[Most[absPrior[SMInputPriorsFCCee]], {0.0001, 0.250, 0.00395, 0.0001}] &&
-    Last[Values[SMInputPriorsFCCee]] === 3.*^-5];
+    Last[Values[SMInputPriorsFCCee]] === 1.*^-5];
   report["SMInputPriorsPDG2025 = SMInputErrorsPDG2025 / SMInputsPDG2025 = {2 MeV, 610 MeV, 110 MeV, 9e-4, 8.2e-7}",
     near[absPrior[SMInputPriorsPDG2025], Values[SMInputErrorsPDG2025]] &&
-    near[Values[SMInputErrorsPDG2025], {0.002, 0.61, 0.11, 0.0009, 8.2*^-7}]];
-  report["the names of the prior sets in earlier versions are not defined",
-    AllTrue[{"EWPOSMPriorsPDG2025", "EWPOSMPriorsFCCee", "EWPOSMPriorsFCCeeDescoped",
-       "EWPOSMInputsPDG2025", "EWPOSMInputErrorsPDG2025"}, ToExpression[#, InputForm, OwnValues] === {} &]]];
+    near[Values[SMInputErrorsPDG2025], {0.002, 0.61, 0.11, 0.0009, 8.2*^-7}]]];
 (* replay: rebuilding the pull table must use the mode of the chi^2, or stop
    (never fall back to ParametricSM -> False) *)
 If[AssociationQ[SMShiftTable],
@@ -96,10 +93,10 @@ report["AddPriors: an invalid rule -> ERROR (sigma <= 0; not a coefficient; comp
     With[{x = run[AddPriors[lik0, #]]}, x[[1]] === $Aborted && AnyTrue[x[[2]], StringContainsQ[#, "ERROR: AddPriors"] &]] &]];
 If[AssociationQ[SMShiftTable],
   likP0 = run[buildP[GetObservables["Current", "ZandWpole_ee"], "ParametricSM" -> True]][[1]];
-  r = run[AddPriors[likP0, Append[SMInputPriorsFCCee, SMP["dalphaMZ"] -> 1.*^-5]]];
+  r = run[AddPriors[likP0, Append[SMInputPriorsFCCee, SMP["dalphaMZ"] -> 3.*^-5]]];
   report["AddPriors: a ready-made set with one entry replaced by the user",
     MatchQ[r[[1]], _LikelihoodObject] &&
-    Lookup[Association[r[[1]]["Options"]["Priors"]], SMP["dalphaMZ"]] === {0, 1.*^-5} &&
+    Lookup[Association[r[[1]]["Options"]["Priors"]], SMP["dalphaMZ"]] === {0, 3.*^-5} &&
     Lookup[Association[r[[1]]["Options"]["Priors"]], SMP["dmt"]] === {0, SMInputPriorsFCCee[SMP["dmt"]]}];
   r = run[AddPriors[likP0, {SMP["dmT"] -> 0.001}]];
   report["AddPriors: a mistyped input shift (SMP[\"dmT\"]) -> ERROR",

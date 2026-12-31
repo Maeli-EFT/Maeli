@@ -167,9 +167,9 @@
                                    store their LO SM as LO and NLO).
                                For Pole observables it's a no-op (the
                                three sub-keys hold identical
-                               content). Old-shape SMValue (a flat list
-                               with no sub-keys) is returned as-is for
-                               any choice.
+                               content). An SMValue that is a flat list
+                               (no sub-keys) is returned as-is for any
+                               choice.
      "BSMKFactorLift" -> False  If True, rescale the BSM shift in each
                                bin by the per-bin K-factor
                                K_bin = SMValue[smPredictionsKey]_bin
@@ -326,10 +326,9 @@ errScaleFor[which_String] := Lookup[$ErrScales, which, 1.];
    Schema notes:
      - SMValue is a per-bin list (length NBins); GetCentral
        returns the same shape, so no broadcasting needed.
-     - Legacy "old-shape" SMValue (a flat list at the top
-       level, no sub-keys) is returned as-is regardless of
-       $AsimovKey -- the helper mirrors GetSMValue's
-       backwards-compatibility branch.
+     - An SMValue that is a flat list (no sub-keys, e.g. in an
+       observable registered by the user) is returned as-is
+       regardless of $AsimovKey, as in GetSMValue.
    ============================================================ *)
 $AsimovKey = None;
 
@@ -344,9 +343,9 @@ getAsimovCentral[obsName_String, expt_String] := Module[{entry, alt},
   If[$EWPOSMSet === "Legacy" && currentDataExptQ[expt],
     alt = Lookup[ObsRegistry[obsName], "SMValueAlt", Missing[]];
     If[AssociationQ[alt] || ListQ[alt], entry = alt]];
-  (* Old-shape: flat list. Return as-is. *)
+  (* a flat list: returned as it is *)
   If[ListQ[entry], Return[entry]];
-  (* New-shape: 3-key Association. Try requested key first;
+  (* an Association with three keys: the requested key first;
      mirror GetSMValue's defensive fallback if absent. *)
   Which[
     KeyExistsQ[entry, $AsimovKey],                   entry[$AsimovKey],
@@ -478,7 +477,7 @@ checkScenarioMixing[fn_String, blocks_List] := Module[{pairs, byObs, clash, used
     Print["NOTE: ", fn, " -- the selection mixes future scenarios (",
       StringRiffle[used, ", "], ") for different observables."]]];
 
-(* checkLHCEraMixing[fn, blocks] (Dec 2026) -- refuse a block list that
+(* checkLHCEraMixing[fn, blocks] -- refuse a block list that
    holds LHC blocks (the classes whose name contains "_LHC", e.g. Top_LHC, Higgs_LHC)
    of both eras. A Future LHC block is the HL-LHC
    projection of the same ATLAS or CMS measurement to 3000/fb: it contains
@@ -749,8 +748,8 @@ checkOverrides[fn_String, overrides_] := Module[{badKeys, unknown},
    evaluated again at the replay could differ: a loop variable without a value would become a coordinate at 0, and a key
    symbol with a value at the replay would name another observable). *)
 resolveOverrides[overrides_List] := DeleteDuplicatesBy[(overrideKeyName[First[#]] -> Last[#]) & /@ overrides, First];
-(* a likelihood saved by an older version may hold a delayed override: refused when, evaluated now, it depends on a
-   symbol that is not a variable of the likelihood (its value at the build is lost) *)
+(* the overrides stored in a likelihood are plain rules; a delayed one (in a file changed by hand, say) is refused when,
+   evaluated now, it depends on a symbol that is not a variable of the likelihood: its value at the build is not known *)
 delayedOverrideCheck[fn_String, lik_Association] := Module[{dl, extra},
   dl = Cases[Lookup[Lookup[lik, "Options", <||>], "Overrides", {}], _RuleDelayed];
   If[dl === {}, Return[Null, Module]];
@@ -860,9 +859,9 @@ GetSMValue[obsName_String, smPredictions_String:"Best",
       alt = Lookup[ObsRegistry[obsName], "SMValueAlt", Missing[]];
       If[AssociationQ[alt] || ListQ[alt], entry = alt]];
     base = Which[
-      (* Old-shape fallback: a flat list, no sub-keys. *)
+      (* a flat list, no sub-keys *)
       ListQ[entry], entry,
-      (* New shape: 3-key Association. *)
+      (* an Association with three keys *)
       smPredictions === "Best" && KeyExistsQ[entry, "best"],
         entry["best"],
       smPredictions === "OrderMatched" && pertOrder === "NLO" &&
@@ -969,7 +968,7 @@ getBSMKFactorVec[obsName_String, pertOrder_String, smPredictions_String] :=
   nBin = ObsRegistry[obsName]["NBins"];
   smValueEntry = ObsRegistry[obsName]["SMValue"];
 
-  (* Old-shape legacy: flat list, no Best/LO/NLO sub-keys -> K identically 1. *)
+  (* a flat list, without the sub-keys "LO", "NLO", "best": K is identically 1. *)
   If[ListQ[smValueEntry], Return[ConstantArray[1., nBin]]];
   (* OrderMatched: the baseline IS the fixed-order SM (GetSMValue falls back to "LO" where the order is
      missing, as the shift does), so the lift is the identity, also for an observable with "LO" and "best"
@@ -1163,7 +1162,7 @@ GetSystErr[ obsName_, expt_] :=
            ConstantArray[0., ObsRegistry[obsName]["NBins"]]]];
 
 (* GetExpErr: combined per-bin exp error. Honours combined > split
-   priority -- if "ExpErr" is in the registry (legacy / Pole), use
+   priority -- if "ExpErr" is in the registry (one combined error), use
    it directly; otherwise compute sqrt(stat^2 + syst^2) from the
    split fields. DataOverrides on "ExpErr" still take effect via
    overrideOrDefault. Combined branch is multiplied by
@@ -1198,8 +1197,8 @@ GetThErr[  obsName_, expt_] := Module[{meas, base},
       Lookup[meas, "ThErr", ConstantArray[0., ObsRegistry[obsName]["NBins"]]]]];
   errScaleFor["Th"] * base];
 
-(* For ThErr: legacy entries store a scalar 0 (default). Auto-broadcast
-   to a length-NBins zero-vector if a scalar slipped through. *)
+(* For ThErr: an error stored as one number (0, say) is taken for every
+   bin: a vector of length NBins. *)
 broadcastVec[v_?NumericQ, n_Integer] := ConstantArray[v, n];
 broadcastVec[v_List, n_Integer]      := If[Length[v] === n, v, ConstantArray[v, n][[1]]];
 
@@ -1468,6 +1467,38 @@ pullBinNames[obs_, nk_] := Lookup[ObsRegistry[obs], "BinLabels",
       StringQ[dn], Module[{i}, Table[dn <> "[" <> ToString[i] <> "]", {i, nk}]],
       True, Module[{i}, Table[ToString[obs] <> "[" <> ToString[i] <> "]", {i, nk}]]]]];
 
+(* THE NUMBER OF THREADS. Mathematica splits the larger matrix operations over as many threads as there are fast
+   cores. For Maeli's functions 4 are as fast as more on a quiet computer (a build with a variable high scale is
+   twice as fast as with 1, most else does not depend on the number), and on a busy computer the many threads wait
+   for one another: 12 threads on 12 busy cores were more than six times slower than 4. So a function of Maeli runs
+   with at most $MaeliThreads threads, by default 4, or half the number of cores if that is less. The number of the
+   session is put back when the function ends, also after an abort: it is the user's, whose own large matrix
+   products do gain from more threads. It is only ever lowered: parallel kernels, which have 1, keep it; it is put
+   back in any case, since a running function of the user may have changed it.
+   maeliThreads[body] does this; inside a function of Maeli it does nothing. *)
+If[!ValueQ[$MaeliThreads], $MaeliThreads = Max[1, Min[4, Quotient[$ProcessorCount, 2]]]];
+$maeliThreadsOn = False;     (* True while a function of Maeli runs *)
+(* the names of the numbers in the system options (the second one exists on Intel processors only) *)
+$maeliThreadsKeys = Intersection[{"ParallelThreadNumber", "MKLThreadNumber"}, First /@ ("ParallelOptions" /. SystemOptions["ParallelOptions"])];
+(* {the numbers now, the numbers for Maeli}, as system options *)
+maeliThreadsPlan[] := With[{now = $maeliThreadsKeys /. ("ParallelOptions" /. SystemOptions["ParallelOptions"])},
+  Which[
+    $MaeliThreads === Automatic, {None, None},
+    !(IntegerQ[$MaeliThreads] && $MaeliThreads > 0),
+      Print["ERROR: $MaeliThreads must be a positive whole number or Automatic; got ", ToString[$MaeliThreads, InputForm], "."];
+      Abort[],
+    True, {"ParallelOptions" -> Thread[$maeliThreadsKeys -> now],
+           "ParallelOptions" -> Thread[$maeliThreadsKeys -> (Min[#, $MaeliThreads] & /@ now)]}]];
+SetAttributes[maeliThreads, HoldAll];
+maeliThreads[body_] /; TrueQ[$maeliThreadsOn] := body;
+maeliThreads[body_] := Block[{$maeliThreadsOn = True, $maeliThreadsNow = maeliThreadsPlan[]},
+  If[First[$maeliThreadsNow] === None, body,
+    Internal`WithLocalSettings[SetSystemOptions[Last[$maeliThreadsNow]], body, SetSystemOptions[First[$maeliThreadsNow]]]]];
+(* maeliThreadsFor[f]: a call of f from outside runs within maeliThreads. The rule stands before the definitions of f, which
+   stay as they are; f must have a definition for every argument (an unevaluated call would be tried again for ever) *)
+maeliThreadsFor[f_Symbol] := (DownValues[f] = Prepend[DeleteCases[DownValues[f], r_ /; !FreeQ[r, maeliThreads]],
+  HoldPattern[f[args___] /; !TrueQ[$maeliThreadsOn]] :> maeliThreads[f[args]]];);
+
 (* "SymbolicChi2" -> Automatic writes lik["Chi2"] and the symbolic pull
    table when the chi^2 has at most this many terms (an upper bound,
    arraysSymbolicBound); above it they are Missing["NotBuilt"] and the
@@ -1500,6 +1531,10 @@ Options[BuildLikelihood] = {
                                         "Quadratic" | "Exact"
                                         (True = "Linear"); see
                                         $ParametricSM. *)
+  "SMInputPriors"      -> None,      (* None | priors on the SM-input shifts:
+                                        the inputs are then integrated out
+                                        (the block "THE SM INPUTS INTEGRATED
+                                        OUT") *)
   "Parallel"           -> False,
   "ParallelInit"       :> Hold[Null],
   "Verbose"            -> True,
@@ -1891,18 +1926,18 @@ mergeStampCheck[fn_String, o_, mi_List] := With[{k = runningKey[o]},
    Maeli's own running or "Coefficients" is built, stamped as
    "RunningRules". 2: the symmetry and the selection act on every
    coordinate, an override's included; only recognized coefficient names
-   are selected; a symmetry is imposed on the general arrays. A likelihood
-   of a development version of November 2026 (the key "Running" and no
-   "RunningRules") can hold a chi2 that a replay under the present rules
-   does not reproduce: runningRulesCheck makes its replay and its merge an
-   ERROR. Files from before native running have no "Running" key and are
-   replayed without running. *)
+   are selected; a symmetry is imposed on the general arrays. A replay
+   gives the stored chi2 only when both follow the same rules, so
+   runningRulesCheck makes the replay and the merge of a likelihood whose
+   stamps name Maeli's own running or "Coefficients" without this number an
+   ERROR. Stamps without the key "Running" are replayed without Maeli's
+   own running (a stamped "RGEFunc" is used). *)
 $runningRules = 2;
 runningRulesCheck[fn_String, o_] := (
   If[KeyExistsQ[o, "Running"] && Replace[Lookup[o, "RunningRules", 1], Except[_Integer] -> 1] < $runningRules &&
      (nativeStampQ[o] || coefficientStamp[o] =!= All),
-    Print["ERROR: ", fn, " -- this likelihood was built with Maeli's own running or \"Coefficients\" by an ",
-          "older version: its stored chi2 and a replay need not agree. Build it again."];
+    Print["ERROR: ", fn, " -- the stamps of this likelihood are incomplete (\"RunningRules\", which goes with Maeli's own ",
+          "running and \"Coefficients\", is missing or not valid): a replay need not give its chi2. Build it again."];
     Abort[]];
   Scan[runningRulesCheck[fn, #["Options"]] &, Replace[Lookup[o, "MergeInputs", {}], Except[_List] -> {}]]);
 (* hiddenCoefficients[expr] -- the coefficients and flavor parameters that
@@ -1916,8 +1951,8 @@ hiddenCoefficients[expr_] := If[FreeQ[expr, (_[___])[___]], {},
     likelihoodVariables[expr]]];
 (* the leaves of a likelihood for the comparison of running functions:
    {depends on a coefficient, options} for the likelihood itself, or for
-   each input of a merge (recursively; an input stored by an older version
-   has no "CoefficientsQ" and counts as depending on one) *)
+   each input of a merge (recursively; an input without the key
+   "CoefficientsQ" counts as depending on one) *)
 runningLeaves[dep_, o_] := With[{mi = Replace[Lookup[o, "MergeInputs", {}], Except[_List] -> {}]},
   If[mi === {}, {{dep, o}},
     Join @@ (runningLeaves[Lookup[#, "CoefficientsQ", True], #["Options"]] & /@ mi)]];
@@ -2285,7 +2320,8 @@ scaleArraysAt[fn_String, sa_Association, value_] := Module[
     "Quad" -> Map[If[# === None, None,
        <|"U" -> If[t === None, SparseArray[{}, {Length[#["q"]], nx}, 0.],
                    SparseArray[SparseArray[#["U"]] . t, {Length[#["q"]], nx}, 0.]], "q" -> #["q"]|>] &, yb["Quad"]],
-    "Remainder" -> yb["Remainder"], "Blocks" -> yb["Blocks"], "Priors" -> sa["Priors"], "Version" -> 1|>;
+    "Remainder" -> yb["Remainder"], "Blocks" -> yb["Blocks"], "Priors" -> sa["Priors"], "Version" -> 1,
+    If[KeyExistsQ[yb, "SMInputs"], "SMInputs" -> yb["SMInputs"], {}]|>;
   ax = arraysWiden[ax, Union[sa["XVars"], priorAllVars[First /@ sa["Priors"]]]];
   $scaleAtCache = Take[Prepend[$scaleAtCache, {sa["ID"], value, ax}], UpTo[4]];
   ax];
@@ -2704,6 +2740,7 @@ modelPrep[fn_String, lik_Association, listed_List, fixedRaw_, allowAbsent_] := M
   unknown = Select[all, !KeyExistsQ[known, #] &];
   If[unknown =!= {} && !allowAbsent,
     hint[v_] := absentHint[v, Keys[known]];
+    smInputsGoneCheck[fn, lik, unknown];
     Print["ERROR: ", fn, " -- not variables of this likelihood (a function of the parameters of a model; its ",
           "variables are lik[\"Variables\"]): ", StringRiffle[(ToString[#, InputForm] <> hint[#]) & /@ unknown, ", "],
           ". \"AllowAbsent\" -> True ignores them (the chi2 does not depend on them)."];
@@ -3297,12 +3334,67 @@ modelScaleFunctionData[fn_String, lik_Association, vars_List, mp_Association, or
       "Targets" -> (scaleSeal /@ rec["Pairs"][[All, 1]]), "Lo" -> N[rec["Pairs"][[All, 2]]],
       "MapJ" -> rec["Map"][[All, jsel]], "Loop" -> rec["RGLoopOrder"], "Range" -> scaleRange[],
       "ScaleName" -> ToString[ma["Scale"], InputForm],
+      (* (None without coordinates: data that depend on no coefficient) *)
+      "Reuse" -> If[ny === 0, None, modelScaleReuse[Hash[{ma["ID"], vars, Normal[fx]}, "SHA256"], rhsPh, ph[[lp]], lp,
+        Select[Range[Length[lp]], !FreeQ[scPh, ph[[lp[[#]]]]] &], Length[vars]]],
       "RuleNames" -> (ToString[#, InputForm] & /@ ma["ModelRules"][[xrule[[varyK]], 1]]),
       "ParNames" -> (ToString[#, InputForm] & /@ P), "VarNames" -> (ToString[#, InputForm] & /@ vars),
       "Priors" -> priors, "PriorsCombo" -> modelComboPriors[ma["Priors"], vpos, Association[fx], Length[vars]]|>|>]];
+(* modelScaleRows[fn, m, mu] -- the running matrix T at the number mu: slots x columns *)
+modelScaleRows[fn_String, m_Association, mu_] := If[m["F"] === None,
+  scaleExactRows[fn, Transpose[{scaleUnseal /@ m["Targets"], m["Lo"]}], m["MapJ"], m["Loop"], mu],
+  With[{t = m["F"][mu], eq = scaleEqualPairs[m["Lo"], mu]},
+    If[!MatrixQ[t, NumberQ], Print["ERROR: ", fn, " -- the running to the scale ", mu, " GeV failed."]; Abort[]];
+    If[eq === {}, t,
+      ReplacePart[t, Thread[eq -> scaleExactRows[fn, Transpose[{scaleUnseal /@ m["Targets"][[eq]], m["Lo"][[eq]]}],
+                                                  m["MapJ"], m["Loop"], mu]]]]]];
+
+(* The reuse of the running in a figure. DeltaChi2Plot traces a region with thousands of values of the chi2 at a few
+   hundred values of the scale. When every rule is a polynomial in the one other listed parameter q, the slot
+   coordinates at a given scale are y = Y.{1, q, q^2, ...} with a matrix of numbers Y (slots x powers): the rules, with
+   their SM couplings, and the running are evaluated once per value of the scale, and a point costs a product with a
+   few columns and the chi2 of the data. Y is kept and not the running matrix, which is about 40 times larger for a
+   model of 200 rules.
+   $modelScaleMemo holds these matrices while DeltaChi2Plot traces its regions (a Block there); None: every value on its
+   own (modelScaleRun). modelScaleReuse[id, rules, plist, lp, inScale, k]: the data of a function for it, <|"ID" (the
+   likelihood, its variables and fixed values), "Scale", "Q" (the positions among all parameters of the listed ones in
+   the scale and of q; {} when the rules have no other listed parameter)|>, or None when it does not apply: every listed
+   variable enters the scale, the rules have two or more other listed parameters, or a rule is not a polynomial in q *)
+$modelScaleMemo = None;
+$modelScaleMemoMax = 3.*^8;                 (* bytes; above it the matrices are dropped, and made again when needed *)
+$modelScaleQ = Symbol["MaeliModelArg`q"];   (* q in the rules evaluated at a scale *)
+modelScaleReuse[id_, rules_List, plist_List, lp_List, inScale_List, k_Integer] := With[
+  {q = Select[Complement[Range[Length[lp]], inScale], !FreeQ[rules, plist[[#]]] &]},
+  If[k > Length[inScale] && (q === {} || Length[q] === 1 && AllTrue[rules, PolynomialQ[#, plist[[q]]] &]),
+    <|"ID" -> id, "Scale" -> lp[[inScale]], "Q" -> lp[[q]]|>, None]];
+(* modelScaleMatrix[fn, m, pv] -- Y at the values pv of all parameters, from the memo or made and kept there (called in a
+   figure, for a function with the data of modelScaleReuse); None at a scale outside the range of the data or where a
+   coefficient of a rule is not a real number (the single value then decides, with its ERRORs) *)
+modelScaleMatrix[fn_String, m_Association, pv_List] := Module[{ru = m["Reuse"], key, hit, mu, cl, xq, y = None},
+  key = {ru["ID"], pv[[ru["Scale"]]]};
+  hit = Lookup[$modelScaleMemo, Key[key], $Failed];
+  If[hit =!= $Failed, Return[hit, Module]];
+  mu = Quiet[N[m["ScaleF"] @@ pv]];
+  (* the coefficients of the powers of q in the rules at this scale *)
+  cl = If[m["VaryPos"] === {}, {},
+    Quiet[CoefficientList[#, $modelScaleQ] & /@ N[m["RuleF"] @@ ReplacePart[Normal[pv], Thread[ru["Q"] -> $modelScaleQ]]]]];
+  If[accessorRealQ[mu] && m["Range"][[1]] <= Re[mu] <= m["Range"][[2]] &&
+      accessorRealQ1[Developer`ToPackedArray[N[Flatten[cl]]]],
+    (* the coordinates x of the slot arrays, one column per power of q; the listed symbols that are not run are added
+       at each point *)
+    xq = ConstantArray[0., {m["NX"], Max[1, Length /@ cl]}];
+    xq[[All, 1]] = m["X0"];
+    If[cl =!= {}, xq[[m["VaryPos"]]] =
+      Developer`ToPackedArray[N[PadRight[Re[cl], {Length[cl], Last[Dimensions[xq]]}]]]];
+    y = ConstantArray[0., {m["NY"], Last[Dimensions[xq]]}];
+    If[m["SlotIdx"] =!= {} && m["ColX"] =!= {}, y[[m["SlotIdx"]]] = modelScaleRows[fn, m, Re[mu]] . xq[[m["ColX"]]]];
+    If[m["FinalIdx"] =!= {}, y[[m["FinalIdx"]]] = xq[[m["FinalX"]]]]];
+  If[Lookup[$modelScaleMemo, "Bytes", 0] > $modelScaleMemoMax, $modelScaleMemo = <||>];
+  $modelScaleMemo["Bytes"] = Lookup[$modelScaleMemo, "Bytes", 0] + ByteCount[y];
+  $modelScaleMemo[key] = y];
 (* modelScaleRun[d, l] -- a call of such a function *)
 modelScaleRun[d_Association, l_List] := Module[
-  {m = d["ModelScale"], fn = d["Fn"], k = d["K"], order = d["Order"], x, pv, xr, mu, xx, xj = {}, rj = None, y, pt,
+  {m = d["ModelScale"], fn = d["Fn"], k = d["K"], order = d["Order"], x, pv, xr, mu, xx, xj = {}, rj = None, y, ym, pt,
    pr, prv, b, nx, dX, ds, dt, j, t1 = None, t1x = {}, gy, hy, res, d2X, d2s, d2t, gs, w, pc},
   x = N[l];
   If[!VectorQ[x, accessorRealQ],
@@ -3310,33 +3402,34 @@ modelScaleRun[d_Association, l_List] := Module[
     Abort[]];
   x = Re[x];
   pv = m["PVal"]; If[m["PPos"] =!= {}, pv[[m["PPos"]]] = x[[m["PArg"]]]];
-  xr = If[m["VaryPos"] === {}, {}, Quiet[N[m["RuleF"] @@ pv]]];
-  If[!modelRealQ[xr],
-    b = First[Flatten[Position[xr, z_ /; !accessorRealQ[z], {1}, Heads -> False]]];
-    Print["ERROR: ", fn, " -- the rule for ", m["RuleNames"][[b]], " of the model is not a real, finite number at ",
-          arraysPointString[m["ParNames"], pv], ": ", ToString[Short[InputForm[xr[[b]]], 3]], "."];
-    Abort[]];
-  mu = Quiet[N[m["ScaleF"] @@ pv]];
-  If[!(accessorRealQ[mu] && m["Range"][[1]] <= Re[mu] <= m["Range"][[2]]),
-    Print["ERROR: ", fn, " -- the high scale of the model, ", m["ScaleName"], ", is ", ToString[Short[InputForm[mu], 3]],
-          " at ", arraysPointString[m["ParNames"], pv], ": it must be a real number of GeV between ", m["Range"][[1]],
-          " and ", m["Range"][[2]], " (the range of the evolution data)."];
-    Abort[]];
-  mu = Re[mu];
-  xx = m["X0"]; If[m["VaryPos"] =!= {}, xx[[m["VaryPos"]]] = Re[xr]];
-  If[m["PassPos"] =!= {}, xx[[m["PassPos"]]] = x[[m["PassArg"]]]];
-  y = ConstantArray[0., m["NY"]];
-  If[m["SlotIdx"] =!= {} && m["ColX"] =!= {},
-    xj = xx[[m["ColX"]]];
-    rj = If[m["F"] === None,
-      scaleExactRows[fn, Transpose[{scaleUnseal /@ m["Targets"], m["Lo"]}], m["MapJ"], m["Loop"], mu],
-      With[{t = m["F"][mu], eq = scaleEqualPairs[m["Lo"], mu]},
-        If[!MatrixQ[t, NumberQ], Print["ERROR: ", fn, " -- the running to the scale ", mu, " GeV failed."]; Abort[]];
-        If[eq === {}, t,
-          ReplacePart[t, Thread[eq -> scaleExactRows[fn, Transpose[{scaleUnseal /@ m["Targets"][[eq]], m["Lo"][[eq]]}],
-                                                      m["MapJ"], m["Loop"], mu]]]]]];
-    y[[m["SlotIdx"]]] = rj . xj];
-  If[m["FinalIdx"] =!= {}, y[[m["FinalIdx"]]] = xx[[m["FinalX"]]]];
+  ym = If[$modelScaleMemo =!= None && order <= 0 && m["Reuse"] =!= None, modelScaleMatrix[fn, m, pv], None];
+  If[ym =!= None,
+    (* in a figure: the running and the rules of this scale from the memo; the symbols that are not run added *)
+    y = ym . If[m["Reuse"]["Q"] === {}, {1.}, Join[{1.}, First[pv[[m["Reuse"]["Q"]]]]^Range[Last[Dimensions[ym]] - 1]]];
+    If[m["PassPos"] =!= {},
+      xx = ConstantArray[0., m["NX"]]; xx[[m["PassPos"]]] = x[[m["PassArg"]]];
+      y[[m["FinalIdx"]]] += xx[[m["FinalX"]]]],
+    xr = If[m["VaryPos"] === {}, {}, Quiet[N[m["RuleF"] @@ pv]]];
+    If[!modelRealQ[xr],
+      b = First[Flatten[Position[xr, z_ /; !accessorRealQ[z], {1}, Heads -> False]]];
+      Print["ERROR: ", fn, " -- the rule for ", m["RuleNames"][[b]], " of the model is not a real, finite number at ",
+            arraysPointString[m["ParNames"], pv], ": ", ToString[Short[InputForm[xr[[b]]], 3]], "."];
+      Abort[]];
+    mu = Quiet[N[m["ScaleF"] @@ pv]];
+    If[!(accessorRealQ[mu] && m["Range"][[1]] <= Re[mu] <= m["Range"][[2]]),
+      Print["ERROR: ", fn, " -- the high scale of the model, ", m["ScaleName"], ", is ", ToString[Short[InputForm[mu], 3]],
+            " at ", arraysPointString[m["ParNames"], pv], ": it must be a real number of GeV between ", m["Range"][[1]],
+            " and ", m["Range"][[2]], " (the range of the evolution data)."];
+      Abort[]];
+    mu = Re[mu];
+    xx = m["X0"]; If[m["VaryPos"] =!= {}, xx[[m["VaryPos"]]] = Re[xr]];
+    If[m["PassPos"] =!= {}, xx[[m["PassPos"]]] = x[[m["PassArg"]]]];
+    y = ConstantArray[0., m["NY"]];
+    If[m["SlotIdx"] =!= {} && m["ColX"] =!= {},
+      xj = xx[[m["ColX"]]];
+      rj = modelScaleRows[fn, m, mu];
+      y[[m["SlotIdx"]]] = rj . xj];
+    If[m["FinalIdx"] =!= {}, y[[m["FinalIdx"]]] = xx[[m["FinalX"]]]]];
   If[order === -1, Return[<|"R" -> If[Length[m["R"]["R0"]] === 0, {}, arraysPoint[m["R"], Developer`ToPackedArray[N[y]], -1, fn]],
                             "V" -> N[y]|>, Module]];
   pt = arraysPoint[m["R"], Developer`ToPackedArray[N[y]], order, fn];
@@ -3524,8 +3617,8 @@ buildShiftInputs[datasetDef_, rgeFunc_, hiScale_, overrides_, truncation_,
       entry = ObsRegistry[#]["BSMShift"];
       If[MemberQ[liftedObs, #], entry = liftedShiftEntry[#, entry]];
       (* Resolve LO/NLO sub-key with silent fallback to LO if NLO is
-         missing. Old-shape entries (no "LO" sub-key, polynomials at top
-         level) pass through untouched for backward compatibility. *)
+         missing. An entry without these sub-keys (its polynomials at the
+         top level) is used as it is. *)
       orderEntry = Which[
         pertOrder === "NLO" && KeyExistsQ[entry, "NLO"], entry["NLO"],
         KeyExistsQ[entry, "LO"],                          entry["LO"],
@@ -3741,9 +3834,9 @@ withBuildEnvironment[fn_String, getOpt_, body_] := Module[
   ewpoSMSet    = getOpt["EWPOSMSet", "PDG2025"];
   (* the stamped values a replay uses must be valid ones (a file whose
      stamps were changed by hand; BuildLikelihood stamps valid values).
-     The fallback "Quadratic" of EFTtruncation is for a likelihood whose
-     stamps lack the option: it was built when "Quadratic" was the default;
-     do not change it. *)
+     Stamps that lack EFTtruncation are read as "Quadratic", which leaves
+     no term out, here, in replayShiftInputs and in a merge: keep them the
+     same. *)
   Scan[Function[o, With[{v = getOpt[o[[1]], o[[2]]]},
       If[!optionIsQ[v, o[[3]]],
         Print["ERROR: ", fn, " -- the likelihood is stamped with ", o[[1]], " = ", ToString[v, InputForm],
@@ -3785,8 +3878,7 @@ withBuildEnvironment[fn_String, getOpt_, body_] := Module[
          $nativeVerbose  = TrueQ[getOpt["Verbose", True]]},
     body]];
 
-(* tr: "Quadratic" when the stamps lack EFTtruncation (a likelihood built
-   when it was the default) *)
+(* tr: stamps that lack EFTtruncation are read as "Quadratic" *)
 replayShiftInputs[getOpt_, dataset_] := With[
   {rf = getOpt["RGEFunc", None], hs = getOpt["HiScale", None],
    ov = getOpt["Overrides", {}], tr = getOpt["EFTtruncation", "Quadratic"],
@@ -3855,6 +3947,10 @@ referenceLikelihood[lik_Association, pullsQ_ : True] := Module[{rec, priorChi2, 
     {getOpt, mi = Lookup[o, "MergeInputs", {}], pri = Lookup[o, "Priors", {}], parts, own, r},
     getOpt[k_, d_] := Lookup[o, k, d];
     runningRulesCheck["referenceLikelihood", o];
+    If[smInputStamp[o] =!= None,
+      Print["ERROR: referenceLikelihood -- a likelihood with \"SMInputPriors\" has no reference method; compare it with ",
+            "\"ParametricSM\" -> \"Linear\", AddPriors and \"Profile\" -> \"SMInputs\"."];
+      Abort[]];
     If[nativeStampQ[o] && scaleSymbolQ[Lookup[o, "HiScale", None]],
       Print["ERROR: referenceLikelihood -- a likelihood with a symbolic high scale has no reference method; ",
             "compare it with a build at a number for the scale."];
@@ -4344,7 +4440,8 @@ arraysWiden[arr_Association, vars_List] := Module[{pos, n = Length[vars], re},
 (* arraysMerge[{arrays1, arrays2, ...}] -- MergeLikelihoods: the sorted
    union of the coordinates; each input re-indexed to it; bins, blocks
    (bin ranges shifted) and priors concatenated in input order. *)
-arraysMerge[list_List] := Module[{vars = Union @@ (#["Variables"] & /@ list), wide, offs},
+arraysMerge[list_List] := If[AnyTrue[list, KeyExistsQ[#, "SMInputs"] &], smInputsMerge[list], arraysMergePlain[list]];
+arraysMergePlain[list_List] := Module[{vars = Union @@ (#["Variables"] & /@ list), wide, offs},
   wide = arraysWiden[#, vars] & /@ list;
   offs = Most[FoldList[Plus, 0, Length[#["R0"]] & /@ list]];
   <|"Variables" -> vars,
@@ -4365,6 +4462,157 @@ arraysMerge[list_List] := Module[{vars = Union @@ (#["Variables"] & /@ list), wi
                        arr["Blocks"]]], {list, offs}],
     "Priors"    -> Join @@ (#["Priors"] & /@ list),
     "Version"   -> 1|>];
+
+(* ============================================================
+   THE SM INPUTS INTEGRATED OUT ("SMInputPriors" of BuildLikelihood).
+
+   With "ParametricSM" -> "Linear" the residuals are r - S p, with p the
+   shifts of the SM inputs and S the response of the bins to them. With
+   Gaussian priors, (p - mu).K.(p - mu), the minimum of the chi^2 over p at
+   every value of the other variables is
+
+     r'.W'.r',  r' = r - S mu,
+     W' = W - W S (S^T W S + K)^-1 S^T W = (W^-1 + S K^-1 S^T)^-1,
+
+   i.e. the covariance of the data gets the parametric uncertainty
+   S K^-1 S^T of the predictions. Minimizing over p and integrating over it
+   are the same up to a constant. It is exact, also with quadratic terms in
+   the coefficients, because p enters every residual linearly and on its
+   own.
+
+   With wide priors W' is nearly flat along as many directions as there are
+   inputs that the data must determine themselves, and its rounding to
+   machine numbers (1e-16 of its largest element) would hide what the data
+   say about them. So the joint block also carries "F", the triangular
+   factor of W' (W' = F^T F) formed with 60 digits before the rounding, and
+   everything that uses the weight of a block uses "F" when it is there
+   (blockFactor, blockForm, blockWeight, arraysWR, arraysRWR).
+
+   smInputsEliminate does this once, right after the arrays of a build (or
+   of a replay) are made: the shifts are no longer coordinates, and the
+   blocks whose bins respond to them become one block with W'. Running,
+   flavor symmetries, models and every function act on the result as on
+   any other likelihood. The arrays keep the key
+
+     "SMInputs" -> <|"Shifts" -> the shifts, "S" -> bins x shifts,
+                     "Priors" -> the normalized rules, "Blocks" -> the
+                     blocks before (their W)|>
+
+   so that a merge puts the blocks before and S together and eliminates
+   once (smInputsMerge): two likelihoods with the same priors can be merged
+   in any order, and the priors count once.
+   ============================================================ *)
+(* the arrays that hold the bins: those of the slots for a symbolic scale, those underneath a model *)
+smInputsOf[arr_] := Which[!AssociationQ[arr], None, modelArraysQ[arr], smInputsOf[arr["Under"]],
+  scaleArraysQ[arr], smInputsOf[arr["Slots"]], True, Lookup[arr, "SMInputs", None]];
+smInputStamp[o_] := Replace[Lookup[o, "SMInputPriors", None], _Missing -> None];
+(* smInputPriorSpec[fn, spec] -- the rules of "SMInputPriors", normalized as those of AddPriors *)
+smInputPriorSpec[fn_String, spec_] := Module[{rules, bad, norm, vars, m},
+  rules = If[AssociationQ[spec], Normal[spec], spec];
+  bad = If[!ListQ[rules] || rules === {}, {spec},
+    Select[rules, !(MatchQ[#, (Rule | RuleDelayed)[k_, s_ | {_?priorRealQ, s_}] /; priorRealQ[s] && N[s] > 0 &&
+                       (priorComboKeyQ[k] || priorSymbolQ[k])] &&
+                    SubsetQ[profileSMInputs[], priorVars[First[#]]]) &]];
+  If[bad =!= {},
+    Print["ERROR: ", fn, " -- \"SMInputPriors\" must be None or priors on the shifts of the SM inputs (",
+          StringRiffle[ToString[#, InputForm] & /@ profileSMInputs[], ", "], "): a list of rules shift -> sigma or ",
+          "shift -> {mu, sigma}, where a linear combination of shifts can take the place of one, e.g. ",
+          "SMInputPriorsPDG2025 or SMInputPriorsFCCee; got ", ToString[Short[InputForm[First[bad]], 3]], "."];
+    Abort[]];
+  (* means and widths as machine numbers, so that s and {0, s} are the same prior in a merge *)
+  norm = normalizePriorRule /@ rules /. (Rule[k_, {mu_, s_}] :> (k -> N[{mu, s}]));
+  {vars, m} = smInputPriorMatrix[norm];
+  If[MatrixRank[m] < Length[norm],
+    Print["ERROR: ", fn, " -- \"SMInputPriors\" gives more than one prior for the same input or combination of inputs. ",
+          "Combine them into one."];
+    Abort[]];
+  If[MatrixRank[m] < Length[vars],
+    Print["ERROR: ", fn, " -- \"SMInputPriors\" does not constrain ", StringRiffle[ToString[#, InputForm] & /@ vars, ", "],
+          " separately: with priors on combinations, give as many independent ones as there are inputs in them."];
+    Abort[]];
+  norm];
+(* the shifts of the rules, in the order of the package, and the coefficients: rules x shifts *)
+smInputPriorMatrix[norm_List] := With[{vars = Select[profileSMInputs[], MemberQ[priorAllVars[First /@ norm], #] &]},
+  {vars, Map[Function[r, With[{t = Association[Rule @@@ priorTerms[First[r]]]}, N[Lookup[t, vars, 0]]]], norm]}];
+(* {K, mu} of the rules, with 60 digits: (p - mu).K.(p - mu) = the sum of ((v.p - m)/sigma)^2 *)
+smInputPriorForm[norm_List] := Module[{m = SetPrecision[Last[smInputPriorMatrix[norm]], 60]},
+  {Transpose[m] . (m/SetPrecision[norm[[All, 2, 2]], 60]^2), LinearSolve[m, SetPrecision[N[norm[[All, 2, 1]]], 60]]}];
+(* W' from W, S (the bins of W) and K, with 60 digits *)
+smInputsWeightPrec[w_, s_, k_] := Module[{wp = SetPrecision[w, 60], sp = SetPrecision[s, 60], ws, r},
+  wp = (wp + Transpose[wp])/2;
+  ws = wp . sp;
+  r = wp - ws . LinearSolve[Transpose[sp] . ws + k, Transpose[ws]];
+  (r + Transpose[r])/2];
+smInputsWeight[w_, s_, k_] := Developer`ToPackedArray[N[smInputsWeightPrec[w, s, k]]];
+(* the keys "W" and "F" of a block; without "F" when the matrix has no factor *)
+smInputsWeightKeys[w_, s_, k_] := Module[{m = smInputsWeightPrec[w, s, k], f},
+  f = Quiet[CholeskyDecomposition[m]];
+  <|"W" -> Developer`ToPackedArray[N[m]],
+    If[MatrixQ[f, NumericQ] && Dimensions[f] === Dimensions[m] && FreeQ[f, _Complex], "F" -> Developer`ToPackedArray[N[f]], {}]|>];
+(* the weight of a pull row: the own covariance of its bins with their parametric part *)
+smInputsRowWeight[arr_, bins_List, w_] := With[{sm = smInputsOf[arr]},
+  If[sm === None || Max[Abs[sm["S"][[bins]]]] == 0, w,
+    smInputsWeight[w, sm["S"][[bins]], First[smInputPriorForm[sm["Priors"]]]]]];
+(* the blocks with the inputs integrated out: those that respond to them are one block, at the place of the first *)
+smInputsBlocks[sm_Association] := Module[{bl = sm["Blocks"], s = sm["S"], dep, idx, w, at = 0, joint},
+  dep = Select[Range[Length[bl]], Max[Abs[s[[arraysBlockBins[bl[[#]]]]]]] > 0 &];
+  If[dep === {}, Return[bl, Module]];
+  idx = Join @@ (arraysBlockBins[bl[[#]]] & /@ dep);
+  w = ConstantArray[0., {Length[idx], Length[idx]}];
+  Scan[Function[b, With[{p = Range[at + 1, at + Length[b["W"]]]}, w[[p, p]] = Normal[b["W"]]; at += Length[b["W"]]]], bl[[dep]]];
+  joint = <|"Name" -> If[Length[dep] === 1, bl[[dep[[1]]]]["Name"], "blocks that depend on the SM inputs"],
+    "Experiment" -> StringRiffle[DeleteDuplicates[ToString[#["Experiment"]] & /@ bl[[dep]]], ", "],
+    "Observables" -> Join @@ (#["Observables"] & /@ bl[[dep]]),
+    smInputsWeightKeys[w, s[[idx]], First[smInputPriorForm[sm["Priors"]]]]|>;
+  Join[bl[[;; dep[[1]] - 1]], {joint}, Delete[bl[[dep[[1]] ;;]], List /@ (dep - dep[[1]] + 1)]]];
+smInputsEliminate[fn_String, arr_Association, norm_List] := Module[
+  {vars = arr["Variables"], nb = Length[arr["R0"]], pres, pos, keep, shifts, miss, a, s, bad, sm},
+  pres = Select[profileSMInputs[], MemberQ[vars, #] &];
+  If[pres === {}, Return[arr, Module]];   (* no bin responds to the inputs *)
+  shifts = First[smInputPriorMatrix[norm]];
+  miss = Complement[pres, shifts];
+  If[miss =!= {},
+    Print["ERROR: ", fn, " -- \"SMInputPriors\" has no prior for ", StringRiffle[ToString[#, InputForm] & /@ miss, ", "],
+          ", on which the SM predictions of these observables depend. Give one for each input (a wide one, e.g. ",
+          "sigma = 1, leaves the input to the data)."];
+    Abort[]];
+  pos = Flatten[Position[vars, #, {1}, Heads -> False] & /@ pres];
+  bad = Select[Range[nb], !FreeQ[arr["Remainder"][[#]], Alternatives @@ pres] ||
+          (AssociationQ[arr["Quad"][[#]]] && Max[Abs[Normal[arr["Quad"][[#]]["U"]][[All, pos]]]] > 0) &];
+  If[bad =!= {},
+    Print["ERROR: ", fn, " -- \"SMInputPriors\": the prediction of ", arraysBinName[arr["Blocks"], First[bad]],
+          " is not linear in the SM inputs (an override of yours that contains them?)."];
+    Abort[]];
+  a = Normal[arr["A"]];
+  s = ConstantArray[0., {nb, Length[shifts]}];
+  s[[All, Flatten[Position[shifts, #, {1}, Heads -> False] & /@ pres]]] = a[[All, pos]];
+  keep = Complement[Range[Length[vars]], pos];
+  sm = <|"Shifts" -> shifts, "S" -> Developer`ToPackedArray[s], "Priors" -> norm, "Blocks" -> arr["Blocks"]|>;
+  <|arr, "Variables" -> vars[[keep]],
+    "R0" -> Developer`ToPackedArray[arr["R0"] - s . N[Last[smInputPriorForm[norm]]]],
+    "A" -> SparseArray[a[[All, keep]], {nb, Length[keep]}, 0.],
+    "Quad" -> Map[If[AssociationQ[#],
+        <|#, "U" -> SparseArray[Normal[#["U"]][[All, keep]], {Length[#["q"]], Length[keep]}, 0.]|>, #] &, arr["Quad"]],
+    "Blocks" -> smInputsBlocks[sm], "SMInputs" -> sm|>];
+(* the merge: the blocks before and the responses of all inputs together, then one elimination (the priors are the same
+   on all inputs that depend on the shifts: CHECK 8 of likCombinationChecks) *)
+smInputsMerge[list_List] := Module[{first = SelectFirst[list, KeyExistsQ[#, "SMInputs"] &]["SMInputs"], n, res, sm},
+  n = Length[first["Shifts"]];
+  res = arraysMergePlain[Map[If[KeyExistsQ[#, "SMInputs"], <|#, "Blocks" -> #["SMInputs"]["Blocks"]|>, #] &, list]];
+  sm = <|first, "S" -> Developer`ToPackedArray[Join @@ Map[If[KeyExistsQ[#, "SMInputs"], #["SMInputs"]["S"],
+            ConstantArray[0., {Length[#["R0"]], n}]] &, list]], "Blocks" -> res["Blocks"]|>;
+  <|res, "Blocks" -> smInputsBlocks[sm], "SMInputs" -> sm|>];
+(* does a likelihood depend on the SM inputs? True also when they are held at their central values *)
+smInputsDependQ[lik_] := With[{l = likAssoc[lik]},
+  smInputsOf[Lookup[l, "Arrays", None]] =!= None || IntersectingQ[Lookup[l, "Variables", {}], profileSMInputs[]] ||
+  (AssociationQ[SMShiftTable] && AnyTrue[Flatten[#["Observables"] & /@ Lookup[l, "Dataset", {}]], KeyExistsQ[SMShiftTable, #] &])];
+(* the ERROR of a function that gets a shift of the SM inputs for a likelihood without them *)
+smInputsGoneCheck[fn_String, lik_Association, names_List] := With[{bad = Select[names, MemberQ[profileSMInputs[], #] &]},
+  If[bad =!= {} && smInputStamp[Lookup[lik, "Options", <||>]] =!= None && !IntersectingQ[Lookup[lik, "Variables", {}], bad],
+    Print["ERROR: ", fn, " -- ", StringRiffle[ToString[#, InputForm] & /@ bad, ", "], ": the SM inputs of this likelihood ",
+          "are integrated out (it was built with \"SMInputPriors\"), so they are no longer variables. Build it with ",
+          "\"ParametricSM\" -> \"Linear\" instead to keep them."];
+    Abort[]]];
 
 (* arraysProject[fn, arrays, rules] -- a linear change of coordinates
    (ImposeFlavorSymmetry). rules: coordinate -> a homogeneous linear
@@ -4633,7 +4881,7 @@ arraysChi2Poly[arr_Association, rules_List, z_] := Module[
           With[{u = Normal[arraysContract[#["U"], cs, acs, xcs]]}, PadRight[arraysQuadPoly[u, #["q"]], w]]] &, arr["Quad"]]]];
     Map[PadRight[{#}, w] &, N[arr["R0"]]] - Map[PadRight[#, w] &, lin] - quad - Map[PadRight[Re[N[#]], w] &, rem]];
   tot = If[nB === 0, {0.},
-    Total[Map[With[{rb = rm[[arraysBlockBins[#]]]}, arraysAntiSum[Transpose[rb] . Normal[#["W"]] . rb]] &, arr["Blocks"]]]];
+    Total[Map[With[{rb = rm[[arraysBlockBins[#]]]}, arraysAntiSum[blockForm[#, rb]]] &, arr["Blocks"]]]];
   val = Association[rules];
   If[!VectorQ[tot, NumericQ], Return[$Failed]];
   If[TrueQ[$arraysPolyAbs], Sow[arraysChi2PolyAbs[arr, cm, rem, w, val, z], "arraysPolyAbs"]];
@@ -4650,7 +4898,7 @@ arraysChi2PolyAbs[arr_Association, cm_, rem_List, w_Integer, val_Association, z_
         With[{ua = Normal[Abs[#["U"]] . acm]}, PadRight[arraysAntiSum[Transpose[ua] . Abs[Normal[#["q"]]] . ua], w]]] &, arr["Quad"]];
     rbA = Map[PadRight[{#}, w] &, Abs[N[arr["R0"]]]] + Map[PadRight[#, w] &, linA] + quadA +
       If[rem === {}, 0., Map[PadRight[Abs[Re[N[#]]], w] &, rem]];
-    Total[Map[With[{rb = rbA[[arraysBlockBins[#]]]}, arraysAntiSum[Transpose[rb] . Abs[Normal[#["W"]]] . rb]] &, arr["Blocks"]]]];
+    Total[Map[With[{rb = rbA[[arraysBlockBins[#]]]}, arraysAntiSum[blockForm[Abs[KeyTake[#, {"W", "F"}]], rb]]] &, arr["Blocks"]]]];
   prA = Map[Function[pr, With[{a = priorAbsList[pr, Lookup[val, #, 0.] &, z]}, ListConvolve[a, a, {1, -1}, 0]]], arr["Priors"]];
   With[{n = Max[Length[totA], Max[Length /@ prA, 0]]}, PadRight[totA, n] + Total[PadRight[#, n] & /@ prA]]];
 (* the coefficients in |z| of the terms of a prior's residual in absolute values, before they cancel (a combination
@@ -4690,7 +4938,7 @@ arraysChi2PolyP[arr_Association, rules_List, z_, prec_] := Block[{$MinPrecision 
         With[{u = Normal[arraysPrecArray[#["U"], prec] . cm]}, PadRight[arraysAntiSum[Transpose[u] . sp[Normal[#["q"]]] . u], w]]] &, arr["Quad"]];
     Map[PadRight[{#}, w] &, sp[arr["R0"]]] - Map[PadRight[#, w] &, lin] - quad - Map[PadRight[Re[#], w] &, rem]];
   tot = If[nB === 0, {0},
-    Total[Map[With[{rb = rm[[arraysBlockBins[#]]]}, arraysAntiSum[Transpose[rb] . sp[Normal[#["W"]]] . rb]] &, arr["Blocks"]]]];
+    Total[Map[With[{rb = rm[[arraysBlockBins[#]]]}, arraysAntiSum[Transpose[rb] . blockWeight[#, prec] . rb]] &, arr["Blocks"]]]];
   val = Association[Thread[(First /@ rules) -> (sp[#[[2]]] & /@ rules)]];
   If[!VectorQ[tot, NumericQ], Return[$Failed, Module]];
   Expand[tot . z^Range[0, Length[tot] - 1] +
@@ -4710,7 +4958,7 @@ arraysChi2[arr_Association, rules_List] := Module[{bad, r, val},
     With[{p = arraysChi2Poly[arr, rules, $arraysPolyVar]}, If[p =!= $Failed, Return[p, Module]]]];
   r = arraysResiduals[arr, rules];
   val = Association[rules];
-  Total[Map[With[{rb = r[[arraysBlockBins[#]]]}, rb . #["W"] . rb] &, arr["Blocks"]]] +
+  Total[Map[With[{rb = r[[arraysBlockBins[#]]]}, If[KeyExistsQ[#, "F"], Total[(#["F"] . rb)^2], rb . #["W"] . rb]] &, arr["Blocks"]]] +
     Total[(((priorKeyValue[#[[1]], Lookup[val, #, 0.] &] - #[[2, 1]])/#[[2, 2]])^2) & /@ arr["Priors"]]];
 
 
@@ -4759,6 +5007,19 @@ arraysBlockFactor[w_] := Module[{ws, r, ri, g},
     Transpose[ri] . With[{wp = SetPrecision[w, 50]}, (wp + Transpose[wp])/2] . ri - IdentityMatrix[Length[ws]],
     $Failed]];
   If[MatrixQ[g, NumericQ] && Norm[N[g], "Frobenius"] <= 1.*^-10, r, $Failed]];
+
+(* the weight of a block b: its factor "F" when the block has one (W = F^T F, formed with more digits than W: the
+   block "THE SM INPUTS INTEGRATED OUT"), otherwise its "W". blockFactor: the factor, or $Failed. blockForm: x^T W x of
+   a matrix x of rows = bins. blockWeight: W with prec digits. *)
+blockFactor[b_Association] := If[KeyExistsQ[b, "F"], b["F"], arraysBlockFactor[b["W"]]];
+blockForm[b_Association, x_] := If[KeyExistsQ[b, "F"], With[{y = b["F"] . x}, Transpose[y] . y], Transpose[x] . Normal[b["W"]] . x];
+blockWeight[b_Association, prec_] := If[KeyExistsQ[b, "F"],
+  With[{f = SetPrecision[b["F"], prec]}, Transpose[f] . f],
+  With[{w = SetPrecision[Normal[b["W"]], prec]}, (w + Transpose[w])/2]];
+(* the same for the restricted arrays R (arraysRestrict): W r, and r.W.r from r and W r *)
+arraysWR[R_Association, r_] := If[KeyExistsQ[R, "F"],
+  Normal[R["W"] . r] + Normal[Transpose[R["F"]] . Normal[R["F"] . r]], Normal[R["W"] . r]];
+arraysRWR[R_Association, r_, wr_] := If[KeyExistsQ[R, "F"], r . Normal[R["W"] . r] + Total[Normal[R["F"] . r]^2], r . wr];
 
 (* The columns (coordinates) that a numerical matrix uses. On a dense
    copy: Total of a SparseArray matrix can crash the kernel (Wolfram
@@ -4815,7 +5076,7 @@ arraysPolys[arr_, idx_List, tm_, linF_ : None] := Module[
     c0[[k]] - lin - quad - rk], {k, Length[tm]}]];
 
 (* arraysForm[arrays, idx, w] -- the symbolic r . w . r of the bins idx *)
-arraysForm[arr_, idx_List, w_, linF_ : None] := With[{r = arraysBlockFactor[w]},
+arraysForm[arr_, idx_List, w_, linF_ : None, fac_ : Automatic] := With[{r = If[fac === Automatic, arraysBlockFactor[w], fac]},
   If[r === $Failed,
     With[{p = arraysPolys[arr, idx, IdentityMatrix[Length[idx]], linF]}, p . (w . p)],
     Total[arraysPolys[arr, idx, r, linF]^2]]];
@@ -4823,7 +5084,7 @@ arraysForm[arr_, idx_List, w_, linF_ : None] := With[{r = arraysBlockFactor[w]},
 (* arraysSymbolicChi2[arrays] -- lik["Chi2"]: the blocks, then the priors
    (written as AddPriors writes them) *)
 arraysSymbolicChi2[arr_Association, linF_ : None] :=
-  Total[arraysForm[arr, arraysBlockBins[#], #["W"], linF] & /@ arr["Blocks"]] +
+  Total[arraysForm[arr, arraysBlockBins[#], #["W"], linF, blockFactor[#]] & /@ arr["Blocks"]] +
     Total[(((#[[1]] - #[[2, 1]])/#[[2, 2]])^2) & /@ arr["Priors"]];
 
 (* arraysSymbolicBound[arrays] -- an upper bound of the number of terms of
@@ -4840,7 +5101,7 @@ arraysRemainderSize[e_] := If[e === 0, 0,
   Max[1 + Total[Length /@ Cases[e, _Plus, {0, Infinity}]], Ceiling[LeafCount[e]/4]]];
 arraysSymbolicBound[arr_Association] := Total[Map[Function[b, Module[
     {idx = arraysBlockBins[b], r, lin, qs, rs, i, k},
-    r = arraysBlockFactor[b["W"]];
+    r = blockFactor[b];
     If[r === $Failed, r = ConstantArray[1., {Length[idx], Length[idx]}]];
     lin = If[Length[arr["Variables"]] === 0, Table[{}, {idx}],
             Pick[Range[Length[#]], Unitize[#], 1] & /@ Normal[arr["A"][[idx]]]];
@@ -4873,16 +5134,17 @@ arraysSymbolicBound[arr_Association] := Total[Map[Function[b, Module[
    dataset order. Must run inside the build environment (own covariances
    through the accessors). arrays must be the arrays of datasetDef. *)
 buildPullArrays[datasetDef_List, arr_Association, pmode_] := Module[{rows},
+  (* with the SM inputs integrated out: the blocks of the data set, and each own covariance with its parametric part *)
   rows = Join @@ MapThread[Function[{b, ab}, Module[{expt = b["Experiment"]},
       Join @@ Map[Function[rule, Module[{obs = rule[[1]], bins = Range @@ rule[[2]], sig, names, i},
           sig = obsOwnSigma[obs, expt];
           If[pmode === "bins",
             names = pullBinNames[obs, Length[bins]];
             Table[<|"Name" -> names[[i]], "Experiment" -> expt, "Bins" -> {bins[[i]]},
-                    "W" -> {{1/sig[[i, i]]}}, "Obs" -> obs, "Bin" -> i|>, {i, Length[bins]}],
+                    "W" -> smInputsRowWeight[arr, {bins[[i]]}, {{1/sig[[i, i]]}}], "Obs" -> obs, "Bin" -> i|>, {i, Length[bins]}],
             {<|"Name" -> obs, "Experiment" -> expt, "Bins" -> bins,
-               "W" -> safeInverse[sig, ToString[obs] <> "@" <> ToString[expt]], "Obs" -> obs|>}]]],
-        ab["Observables"]]]], {datasetDef, arr["Blocks"]}];
+               "W" -> smInputsRowWeight[arr, bins, safeInverse[sig, ToString[obs] <> "@" <> ToString[expt]]], "Obs" -> obs|>}]]],
+        ab["Observables"]]]], {datasetDef, With[{sm = smInputsOf[arr]}, If[sm === None, arr["Blocks"], sm["Blocks"]]]}];
   <|"Rows" -> rows, "Source" -> Automatic, "Pulls" -> pmode|>];
 
 (* the rows of priors (normalized rules symbol -> {mu, sigma}) *)
@@ -4908,7 +5170,7 @@ arraysResidualsAt[arr_Association, point_List] := Module[
   {val = Association[Reverse[Flatten[point]]], isC = AssociationThread[arr["Variables"] -> True]},
   arraysResiduals[arr, Select[Normal[val], Lookup[isC, Key[First[#]], False] &]]];
 (* pullRowIds[src, rows] -- per pull row {observable, bin or None}, or None (a prior row): from the
-   row's keys "Obs", "Bin"; for a file saved without them, from the bin ranges of the stored
+   row's keys "Obs", "Bin"; for a row without them, from the bin ranges of the stored
    arrays ("Blocks" -> "Observables" -> {obs -> {first, last}}), so that ConstrainingObs and the bounds
    name such a row the same way *)
 pullRowIds[src_, rows_List] := Module[{map = <||>, j},
@@ -5050,7 +5312,7 @@ accessorArrays[fn_String, lik_Association] := (assignedVariablesCheck[fn, lik]; 
   If[AssociationQ[a], a,
     Print["ERROR: ", fn, " -- this likelihood has no arrays (lik[\"Arrays\"] is ",
           If[KeyExistsQ[lik, "Arrays"], ToString[a, InputForm], "absent"],
-          "): it was saved before the arrays existed; rebuild it with BuildLikelihood."];
+          "): rebuild it with BuildLikelihood."];
     Abort[]]]);
 
 (* "bin j of obs at expt (block name)" for bin i of the arrays *)
@@ -5096,6 +5358,7 @@ accessorResolve[fn_String, lik_Association, arr_Association, listed_List, fixedR
   unknown = Select[all, !KeyExistsQ[known, #] &];
   If[unknown =!= {} && !allowAbsent,
     hint[v_] := absentHint[v, Keys[known]];
+    smInputsGoneCheck[fn, lik, unknown];
     Print["ERROR: ", fn, " -- not variables of this likelihood: ",
           StringRiffle[(ToString[#, InputForm] <> hint[#]) & /@ unknown, ", "],
           ". \"AllowAbsent\" -> True ignores them (the chi2 does not depend on them)."];
@@ -5134,7 +5397,7 @@ arraysRestrict[arr_Association, cols_List, cfix_List, others_List, order_Integer
                fn_String] := Module[
   {nb = Length[arr["R0"]], n = Length[arr["Variables"]], kp = Length[cols], vars,
    fixedQ, r0, aP, corr = {}, off = 0, uList, qPos, qVal, slots, sown,
-   w, sub, colPos, idxPos, rem = {}, pIdx = {}, pMu = {}, pSig = {}, pConst = 0., a, i,
+   w, wf, sub, colPos, idxPos, rem = {}, pIdx = {}, pMu = {}, pSig = {}, pConst = 0., a, i,
    cRows = {}, cOff = {}, cMu = {}, cSig = {}},
   vars = arr["Variables"][[cols]];
   fixedQ = AnyTrue[cfix, # != 0 &];
@@ -5164,11 +5427,14 @@ arraysRestrict[arr_Association, cols_List, cfix_List, others_List, order_Integer
     aP = aP + SparseArray[Flatten[Function[c, Table[{c[[1]], a} -> c[[2, a]], {a, kp}]] /@ corr],
                           {nb, kp}, 0.]];
   (* each bin belongs to one block: the positions of the blocks are disjoint *)
-  w = If[nb === 0 || arr["Blocks"] === {}, SparseArray[{}, {nb, nb}, 0.],
-    SparseArray[
-      (Join @@ Map[Tuples[Join @@ (Range @@@ Values[#["Observables"]]), 2] &, arr["Blocks"]]) ->
-        (Join @@ Map[Flatten[N[(#["W"] + Transpose[#["W"]])/2]] &, arr["Blocks"]]),
-      {nb, nb}, 0.]];
+  With[{big = Function[{bl, get}, If[nb === 0 || bl === {}, SparseArray[{}, {nb, nb}, 0.],
+      SparseArray[
+        (Join @@ Map[Tuples[Join @@ (Range @@@ Values[#["Observables"]]), 2] &, bl]) ->
+          (Join @@ Map[Flatten[N[get[#]]] &, bl]),
+        {nb, nb}, 0.]]]},
+    w = big[Select[arr["Blocks"], !KeyExistsQ[#, "F"] &], (#["W"] + Transpose[#["W"]])/2 &];
+    (* the blocks that carry a factor: F instead of W (arraysWR, arraysRWR) *)
+    wf = With[{bl = Select[arr["Blocks"], KeyExistsQ[#, "F"] &]}, If[bl === {}, None, big[bl, #["F"] &]]]];
 
   (* the remainders: the other coordinates substituted, then D *)
   sub = Dispatch[others];
@@ -5218,7 +5484,7 @@ arraysRestrict[arr_Association, cols_List, cfix_List, others_List, order_Integer
     "Seg" -> If[slots === {}, SparseArray[{}, {nb, off}, 0.],
                SparseArray[(Join @@ Map[Thread[{#[[1]], Range[#[[2]], #[[3]]]}] &, slots]) -> 1.,
                            {nb, off}, 0.]],
-    "Slots" -> slots, "W" -> w, "Rem" -> rem,
+    "Slots" -> slots, "W" -> w, If[wf === None, {}, "F" -> wf], "Rem" -> rem,
     "PriorIdx" -> pIdx, "PriorMu" -> Developer`ToPackedArray[pMu],
     "PriorSig" -> Developer`ToPackedArray[pSig], "PriorConst" -> N[pConst],
     "PriorCombo" -> <|"P" -> If[cRows === {}, SparseArray[{}, {0, kp}, 0.], SparseArray[cRows]],
@@ -5263,8 +5529,8 @@ arraysPoint[R_Association, v_List, order_Integer, fn_String] := Module[
   r = R["R0"] - lin - quad - remV;
   (* order -1 ("Profile"): the residual vector, for the whitened residual of a stable solve *)
   If[order === -1, Return[If[nb === 0, {}, r], Module]];
-  wr = If[nb === 0, {}, Normal[R["W"] . r]];
-  chi2 = If[nb === 0, 0., r . wr] + R["PriorConst"] +
+  wr = If[nb === 0, {}, arraysWR[R, r]];
+  chi2 = If[nb === 0, 0., arraysRWR[R, r, wr]] + R["PriorConst"] +
     Total[((v[[R["PriorIdx"]]] - R["PriorMu"])/R["PriorSig"])^2];
   If[comboQ, cz = (Normal[cmb["P"] . v] + cmb["Off"] - cmb["Mu"])/cmb["Sig"]; chi2 += Total[cz^2]];
   out = <|"Chi2" -> chi2|>;
@@ -5292,7 +5558,8 @@ arraysPoint[R_Association, v_List, order_Integer, fn_String] := Module[
     If[comboQ, hPrior += 2 Normal[Transpose[cmb["P"]] . (DiagonalMatrix[SparseArray[1/cmb["Sig"]^2]] . cmb["P"])]];
     out["Hessian"] = <|
       "GaussNewton" -> If[nb === 0 || kp === 0, ConstantArray[0., {kp, kp}],
-                          2 Normal[Transpose[j] . (R["W"] . j)]],
+                          2 Normal[Transpose[j] . (R["W"] . j)] +
+                            If[KeyExistsQ[R, "F"], With[{fj = R["F"] . j}, 2 Normal[Transpose[fj] . fj]], 0.]],
       "Quad"        -> If[quadQ, -4 Normal[Transpose[R["U"]] .
                             (DiagonalMatrix[SparseArray[la]] . (R["Q"] . R["U"]))],
                           ConstantArray[0., {kp, kp}]],
@@ -5376,14 +5643,14 @@ arraysNonRealBins[R_Association] := Module[{realQ, bad},
    and returned is never removed, which kept the arrays of every function
    ever made (8.6 MB each on the Future LHC + FCC-ee bundle).
    Shown as MaeliFunction[name, <k variables>]. *)
-MaeliFunction[d_Association][l_List] /; accessorArgsQ[l, d["K"]] :=
+MaeliFunction[d_Association][l_List] /; accessorArgsQ[l, d["K"]] := maeliThreads[
   Which[KeyExistsQ[d, "ProfileGroup"], profileGroupRun[d, l], KeyExistsQ[d, "Model"], modelRun[d, l], KeyExistsQ[d, "Scale"], scaleRun[d, l],
         KeyExistsQ[d, "ModelScale"], modelScaleRun[d, l],
-        True, accessorRun[d["Fn"], d["R"], d["Present"], d["Order"], d["K"], l]];
-MaeliFunction[d_Association][l___] /; accessorArgsQ[{l}, d["K"]] :=
+        True, accessorRun[d["Fn"], d["R"], d["Present"], d["Order"], d["K"], l]]];
+MaeliFunction[d_Association][l___] /; accessorArgsQ[{l}, d["K"]] := maeliThreads[
   Which[KeyExistsQ[d, "ProfileGroup"], profileGroupRun[d, {l}], KeyExistsQ[d, "Model"], modelRun[d, {l}], KeyExistsQ[d, "Scale"], scaleRun[d, {l}],
         KeyExistsQ[d, "ModelScale"], modelScaleRun[d, {l}],
-        True, accessorRun[d["Fn"], d["R"], d["Present"], d["Order"], d["K"], {l}]];
+        True, accessorRun[d["Fn"], d["R"], d["Present"], d["Order"], d["K"], {l}]]];
 Format[MaeliFunction[d_Association]] := Row[{"MaeliFunction[", d["Fn"], ", <", d["K"],
   If[d["K"] === 1, " variable", " variables"],
   If[KeyExistsQ[d, "ProfileGroup"] && d["ProfileGroup"]["NU"] > 0, ", " <> ToString[d["ProfileGroup"]["NU"]] <> " profiled", ""], ">]"}];
@@ -5548,6 +5815,7 @@ profileResolve[fn_String, lik_Association, spec_, vars_List, fixed_List, allowAb
           ToString[First[Select[Tally[plain], #[[2]] > 1 &]][[1]], InputForm], "."];
     Abort[]];
   sm = Select[profileSMInputs[], MemberQ[lv, #] && !MemberQ[vars, #] && !MemberQ[fxs, #] &];
+  If[!TrueQ[allowAbsent], smInputsProfileCheck[fn, lik, items]];
   If[MemberQ[items, "SMInputs"] && sm === {} && !TrueQ[allowAbsent],
     Print["ERROR: ", fn, " -- \"Profile\" -> \"SMInputs\": the likelihood ", ToString[lik["Name"], InputForm],
           " has no SM input shift that is neither listed nor fixed",
@@ -5734,7 +6002,9 @@ profileGroupRun[d_Association, l_List] := Module[{g = d["ProfileGroup"], x = N[l
   ps = profileSolveAt[g, xs, d["Fn"]];
   If[d["Order"] === 0,
     vals = Total[MapThread[Function[{r, xr}, MaeliFunction[<|r["D"], "Order" -> 0|>][Join[xr, ps[[r["Map"]]]]]], {g["Parts"], xs}]];
-    If[TrueQ[d["Details"]], <|"Chi2" -> vals, "Profiled" -> Thread[Uncompress[g["PComp"]] -> ps]|>, vals],
+    If[TrueQ[d["Details"]],
+      <|"Chi2" -> vals, "Profiled" -> Join[Thread[Uncompress[g["PComp"]] -> ps],
+          If[KeyExistsQ[d, "SMFit"], smInputsFitted[d["SMFit"], Join[x, ps], d["Fn"]], {}]]|>, vals],
     (* the gradient in the k numbers: each part's gradient in its listed values, through its map *)
     Total[MapThread[Function[{r, xr}, With[{gv = MaeliFunction[<|r["D"], "Order" -> 1|>][Join[xr, ps[[r["Map"]]]]][[1 ;; r["K"]]]},
         Which[r["XMap"] === All, gv,
@@ -5755,7 +6025,27 @@ profileFunction[fn_String, lik_Association, vars_List, fixed_, allowAbsent_, ord
   If[ps === {} && !(details && order === 0), Return[accessorFunction[fn, lik, vars, fixed, allowAbsent, order], Module]];
   (* the ERRORs of the function without profiling first (unknown variables, "Fixed", "AllowAbsent") *)
   accessorFunction[fn, lik, vars, fixed, allowAbsent, 0];
-  MaeliFunction[profileGroupData[fn, {{lik, vars, fx, ps}}, {All}, Length[vars], order, details]]];
+  MaeliFunction[<|profileGroupData[fn, {{lik, vars, fx, ps}}, {All}, Length[vars], order, details],
+    If[details && order === 0 && smInputsOf[Lookup[lik, "Arrays", None]] =!= None,
+      "SMFit" -> smInputsFit[fn, lik, Join[vars, ps], fx], {}]|>]];
+(* the values of SM inputs that are integrated out: p = mu + (S^T W S + K)^-1 S^T W r', with r' the residuals at the
+   point (the inputs at mu) and W the weights before; the data of a call (smInputsFitted) *)
+smInputsFit[fn_String, lik_Association, u_List, fixed_List] := Module[
+  {sm = smInputsOf[lik["Arrays"]], d = First[accessorFunction[fn, lik, u, fixed, True, 0]], s, ws, k, mu},
+  If[KeyExistsQ[d, "Scale"],
+    Print["ERROR: ", fn, " -- \"Details\" with the symbolic high scale among the variables is not available: give the ",
+          "scale a value with \"Fixed\"."];
+    Abort[]];
+  {k, mu} = smInputPriorForm[sm["Priors"]];
+  s = SetPrecision[sm["S"], 60];
+  ws = 0 s;
+  Scan[Function[b, With[{ix = arraysBlockBins[b]}, ws[[ix]] = SetPrecision[Normal[b["W"]], 60] . s[[ix]]]], sm["Blocks"]];
+  <|"D" -> d, "G" -> Developer`ToPackedArray[N[LinearSolve[Transpose[s] . ws + k, Transpose[ws]]]],
+    "Mu" -> Developer`ToPackedArray[N[mu]], "Shifts" -> Compress[sm["Shifts"]]|>];
+smInputsFitted[f_Association, x_List, fn_String] := Module[{d = f["D"], r},
+  r = If[KeyExistsQ[d, "Model"] || KeyExistsQ[d, "ModelScale"], MaeliFunction[<|d, "Order" -> -1|>][x]["R"],
+    arraysPoint[d["R"], Developer`ToPackedArray[N[x[[d["Present"]]]]], -1, fn]];
+  Thread[Uncompress[f["Shifts"]] -> f["Mu"] + f["G"] . r]];
 (* the profiled chi2 of an expression that is quadratic in ps: c0 - b.F^-1.b/4 *)
 profileExpr[e_, ps_List, finv_] := If[ps === {}, e,
   With[{z = Thread[ps -> 0]}, With[{c0 = e /. z, b = (D[e, #] & /@ ps) /. z}, c0 - b . finv . b/4]]];
@@ -5905,11 +6195,12 @@ quadraticFormParts[fn_String, lik_Association, vars_, allowAbsent_, fx_List, hin
     Abort[]], R["Rem"]];
   kp = R["N"]; k = Length[vs];
   g = Normal[R["A"]];
-  wr0 = If[Length[R["R0"]] === 0, {}, Normal[R["W"] . R["R0"]]];
-  c0 = If[wr0 === {}, 0., R["R0"] . wr0] + R["PriorConst"];
+  wr0 = If[Length[R["R0"]] === 0, {}, arraysWR[R, R["R0"]]];
+  c0 = If[wr0 === {}, 0., arraysRWR[R, R["R0"], wr0]] + R["PriorConst"];
   b = If[wr0 === {} || kp === 0, ConstantArray[0., kp], -2 Transpose[g] . wr0];
   f = If[wr0 === {} || kp === 0, ConstantArray[0., {kp, kp}],
-         With[{m = Transpose[g] . Normal[R["W"] . g]}, (m + Transpose[m])/2]];
+         With[{m = Transpose[g] . Normal[R["W"] . g] +
+             If[KeyExistsQ[R, "F"], With[{fg = Normal[R["F"] . g]}, Transpose[fg] . fg], 0.]}, (m + Transpose[m])/2]];
   MapThread[(c0 += (#2/#3)^2; b[[#1]] += -2 #2/#3^2; f[[#1, #1]] += 1/#3^2) &,
             {R["PriorIdx"], R["PriorMu"], R["PriorSig"]}];
   With[{cmb = Lookup[R, "PriorCombo", None]}, If[AssociationQ[cmb] && Length[cmb["Mu"]] > 0,
@@ -5975,7 +6266,7 @@ hmNum[x_] := StringReplace[ToString[N[x], InputForm], "*^" -> "e"];
 hmFactors[R_Association] := If[Length[R["R0"]] === 0 || R["N"] === 0, {},
   Map[Function[blk, With[{idx = arraysBlockBins[blk]}, Module[{w = N[Normal[blk["W"]]], f},
       w = (w + Transpose[w])/2;
-      f = arraysBlockFactor[w];
+      f = If[KeyExistsQ[blk, "F"], blk["F"], arraysBlockFactor[w]];
       If[f === $Failed, f = With[{es = Eigensystem[w]}, Sqrt[Clip[es[[1]], {0., Infinity}]] es[[2]]]];
       {idx, f}]]], R["Blocks"]]];
 hmWhitened[R_Association, k_Integer, present_List, fac_ : Automatic] := Module[
@@ -6211,7 +6502,7 @@ BoundTable[hm_?hmResultQ, opts : OptionsPattern[]] /;
        Which[mm == Infinity || mi == Infinity || mi == 0, "--",
              q === "EffScale", sigString[N[Sqrt[mi/mm]], dig], True, sigString[N[mm/mi], dig]]}]], order];
   main = Grid[Prepend[body, head], Frame -> All];
-  dirs = Lookup[hm, "Directions", None];      (* (absent in a result saved without it) *)
+  dirs = Lookup[hm, "Directions", None];
   If[!dirQ || Length[cs] < 2 || dirs === None, Return[main]];
   (* the flat directions of the coefficients: "FlatDirections" also has those of the listed SM-input shifts alone *)
   nf = Length[cs] - Length[dirs];
@@ -6308,7 +6599,7 @@ Options[BoundTable] = Join[DeleteCases[Options[SingleOperatorBounds], "Details" 
    "ScaleLower", "ScaleUpper"; BoundTable reads them). "Details" -> True: those rows with the scale keys named
    "EffScale", "EffScaleLower", "EffScaleUpper". Default: per likelihood an association coefficient -> <|"Interval"
    -> {Lower, Upper}, "EffScale" (when the coordinate has a scale), "Observables" -> {at Lower, at Upper} (with
-   "ConstrainingObs"), "Status" (only when it is not "ok")|>; one likelihood given alone: that association, a list of
+   "ConstrainingObs"; None at an end at infinity), "Status" (only when it is not "ok")|>; one likelihood given alone: that association, a list of
    likelihoods: a list of them. *)
 $boundsSingle = False;
 boundsFullRow[r_Association] :=
@@ -6322,7 +6613,7 @@ boundsShortRow[r_Association] := If[MissingQ[r["Lower"]] && MissingQ[r["Upper"]]
     If[KeyExistsQ[r, "Scale"] && !MissingQ[r["Scale"]], "EffScale" -> r["Scale"], {}],
     (* not with "ConstrainingObs" -> False *)
     If[KeyExistsQ[r, "ObservableLower"] && !MatchQ[{r["ObservableLower"], r["ObservableUpper"]}, {Missing["NotRequested"] ..}],
-      "Observables" -> {r["ObservableLower"], r["ObservableUpper"]}, {}],
+      "Observables" -> Replace[{r["ObservableLower"], r["ObservableUpper"]}, Missing["NoBound"] -> None, {1}], {}],
     If[r["Status"] =!= "ok", "Status" -> r["Status"], {}]]];
 boundsOutput[rows_List, nl_Integer, details_] := Which[
   TrueQ[details], boundsFullRow /@ rows,
@@ -6820,7 +7111,7 @@ boundsQuartics[L_Association] := Module[
       act = Flatten[Position[Unitize[Total[Abs[a[[idx]]] + Abs[b[[idx]]]]], 1, {1}, Heads -> False]];
       s0 = hp[r0[[idx]]]; sa = hp[a[[idx, act]]]; sb = hp[b[[idx, act]]];
       (* one bin: W itself (nothing cancels); otherwise the factor, if accepted *)
-      f = If[Length[idx] === 1, $Failed, arraysBlockFactor[w]];
+      f = If[Length[idx] === 1, $Failed, blockFactor[blk]];
       If[f =!= $Failed,
         f = hp[f]; s0 = f . s0;
         c0 += s0 . s0;
@@ -7393,8 +7684,25 @@ Options[DeltaChi2] = {"Fixed" -> {}, "Model" -> None, "Minimum" -> Automatic,
                       "Profile" -> None};
 Options[DeltaChi2Plot] = Join[Options[DeltaChi2],
   {"Filling" -> Automatic, "BestFit" -> False, "SMPoint" -> True, "TeX" -> Automatic,
-   PlotStyle -> Automatic, PlotLegends -> Automatic, PlotPoints -> 40, MaxRecursion -> 2,
+   "Logo" -> False, PlotStyle -> Automatic, PlotLegends -> Automatic, PlotPoints -> 40, MaxRecursion -> 2,
    ScalingFunctions -> None}];
+
+(* the option "Logo": the Maeli logo (code/MaeliLogo.m, vector graphics, read once) in a corner of the frame, a fifth of
+   its width; True is the lower right corner, Scaled[{x, y}] the position of the lower left corner of the logo *)
+With[{file = FileNameJoin[{DirectoryName[$InputFileName], "MaeliLogo.m"}]},
+  dcLogoGraphics[] := dcLogoGraphics[] = If[FileExistsQ[file], Quiet[Check[Get[file], $Failed]], $Failed]];
+dcLogo[fn_String, spec_] := Module[{corner = If[spec === True, {Right, Bottom}, spec], x, y},
+  If[spec === False, Return[{}, Module]];
+  If[!MatchQ[corner, {Left | Right, Bottom | Top} | Scaled[{_?accessorRealQ, _?accessorRealQ}]],
+    Print["ERROR: ", fn, " -- \"Logo\" must be False, True, a corner {Left | Right, Bottom | Top} or a position ",
+          "Scaled[{x, y}]; got ", ToString[spec, InputForm], "."];
+    Abort[]];
+  If[Head[dcLogoGraphics[]] =!= Graphics,
+    Print["ERROR: ", fn, " -- \"Logo\": the file code/MaeliLogo.m of this copy of Maeli is missing or cannot be read."];
+    Abort[]];
+  If[Head[corner] === Scaled, Return[{Inset[dcLogoGraphics[], corner, Scaled[{0, 0}], Scaled[{0.2, 0.2}]]}, Module]];
+  {x, y} = {If[corner[[1]] === Right, 1, 0], If[corner[[2]] === Top, 1, 0]};
+  {Inset[dcLogoGraphics[], Scaled[{0.03 + 0.94 x, 0.0375 + 0.925 y}], Scaled[{x, y}], Scaled[{0.2, 0.2}]]}];
 
 (* ---------- labels ---------- *)
 
@@ -8001,7 +8309,7 @@ dcPlane40[arr_Association, pres_List, sub_List, fx_List, {X_, Y_}, prec_ : 40] :
     M = Transpose[{SetPrecision[Re[N[arr["R0"]]], prec] - l0 - SetPrecision[Re[rem], prec], -lx, -ly,
                    ConstantArray[0, nB], ConstantArray[0, nB], ConstantArray[0, nB]}] - qd;
     Do[b = arraysBlockBins[blk]; mb = M[[b]];
-      w = SetPrecision[Normal[blk["W"]], prec]; w = (w + Transpose[w])/2;
+      w = blockWeight[blk, prec];
       tot += If[AllTrue[Flatten[mb[[All, 2 ;;]]], # == 0 &],
         With[{c = mb[[All, 1]]}, c . w . c],
         mono . (Transpose[mb] . w . mb) . mono],
@@ -8071,7 +8379,7 @@ dcPlane40G[arr_Association, pres_List, sub_List, fx_List, {X_, Y_}, ps_List, pre
       If[MemberQ[qp, $Failed], Return[$Failed, Module]];
       M[[All, 7 ;; 6 + np]] -= qp];
     Do[b = arraysBlockBins[blk]; mb = M[[b]];
-      w = SetPrecision[Normal[blk["W"]], prec]; w = (w + Transpose[w])/2;
+      w = blockWeight[blk, prec];
       G += Transpose[mb] . w . mb, {blk, arr["Blocks"]}]];
   prow[t_] := If[KeyExistsQ[pos, t], crow[pos[t]], ConstantArray[0, nbas]];
   Scan[Function[pr, With[{mu = SetPrecision[pr[[2, 1]], prec], sg = SetPrecision[pr[[2, 2]], prec]},
@@ -8181,7 +8489,7 @@ dcExpandedNote[P_Association, ref_, pos_List] := Module[{pm = Quiet[P["Fun"] @@ 
 dcSMRegion2D[fn_String, s_Association, P_Association, name_String] := Module[
   {XY = P["XY"], delta = s["RefDelta"], pE, src, pd, v0, L, tol, sols, isolated, stat = {}, kinds = {}, nsMins,
    nodes, cls, esc = {}, stack, item, dr, e, t1, lam, vec, cand, c0, mins, vals, best, ref, refE, pos, posR, refD, status,
-   method, notes = {}, other, nPrec, cd, tie, sgn, hp, asimov, kk, rad, i, m},
+   method, notes = {}, other, nPrec, cd, tie, sgn, hp, asimov, kk, rad, i, m, allMins},
   hp = dcEx;
   {pE, src} = dcRefPoly[s, P];
   pd = {pE, D[pE, XY[[1]]], D[pE, XY[[2]]], D[pE, {XY[[1]], 2}], D[pE, XY[[1]], XY[[2]]], D[pE, {XY[[2]], 2}]};
@@ -8252,6 +8560,8 @@ dcSMRegion2D[fn_String, s_Association, P_Association, name_String] := Module[
           cand = cand[[First[Ordering[N[Norm[(dr["End"] - nodes[[#]]["Pos"])/(1 + Abs[nodes[[#]]["Pos"]])], 30] & /@ cand, 1]]]];
           If[dcSegMax[pE, XY, dr["End"], nodes[[cand]]["Pos"]] < L - tol, cls = dcJoin[cls, cand, Length[nodes]]]]]];
   c0 = cls[[1]];
+  (* every minimum found, in C0 or not, with its exact value (for "Global") *)
+  allMins = {dcVal[pE, XY, #["Pos"]], #["Pos"], #["Kind"]} & /@ Select[nodes, MemberQ[{"min", "stuck"}, #["Kind"]] &];
   mins = Select[Range[Length[nodes]], cls[[#]] === c0 && MemberQ[{"min", "stuck"}, nodes[[#]]["Kind"]] &];
   vals = dcVal[pE, XY, nodes[[#]]["Pos"]] & /@ mins;
   If[asimov,
@@ -8264,7 +8574,7 @@ dcSMRegion2D[fn_String, s_Association, P_Association, name_String] := Module[
       Return[<|"Value" -> Missing["NoMinimum"], "Position" -> {Missing["NoMinimum"], Missing["NoMinimum"]},
                "Status" -> "no minimum", "Method" -> "local search from the SM point", "LocalMinima" -> dcN[nsMins],
                "Isolated" -> isolated, "Notes" -> {}, "OtherMinima" -> Missing["NotApplicable"], "C0Data" -> None,
-               "Source" -> src|>, Module]];
+               "Source" -> src, "Minima" -> allMins|>, Module]];
     (* the lowest; of equally deep ones a stationary point of NSolve, then the one nearest the SM point *)
     m = Min[vals];
     tie = Select[Range[Length[mins]], vals[[#]] <= m + 10^-12 (1 + Abs[m]) &];
@@ -8296,14 +8606,14 @@ dcSMRegion2D[fn_String, s_Association, P_Association, name_String] := Module[
   notes = Join[notes, dcPrecisionNote[refD, posR, nPrec]];
   <|"Value" -> ref, "Position" -> posR, "Status" -> status, "Method" -> method, "LocalMinima" -> dcN[nsMins],
     "Isolated" -> isolated, "Notes" -> notes, "OtherMinima" -> other,
-    "C0Data" -> Append[cd, "C0Mins" -> Join[{nodes[[1]]["Pos"]}, nodes[[#]]["Pos"] & /@ mins]], "Source" -> src|>];
+    "C0Data" -> Append[cd, "C0Mins" -> Join[{nodes[[1]]["Pos"]}, nodes[[#]]["Pos"] & /@ mins]], "Source" -> src, "Minima" -> allMins|>];
 
 (* a plane on which the chi2 depends on its j-th parameter only: the rule of the bounds on that line
    (boundsPolynomial): C0 = the interval around 0 up to the first stationary point on each side at or
    above chi2(SM) + Delta *)
 dcSMRegion1D[fn_String, s_Association, P_Association, name_String, j_Integer] := Module[
   {XY = P["XY"], delta = s["RefDelta"], z = \[FormalZ], pE, src, q, cl, deg, lead, q0, thr, sp, vals, pts,
-   neg, posS, sNeg, sPos, c0, pmin, zmin, zR, refD, ref, at, unb, other, nPrec, flat, sg, kk, l, asim, notes, method, val},
+   neg, posS, sNeg, sPos, c0, pmin, zmin, zR, refD, ref, at, unb, other, nPrec, flat, sg, kk, l, asim, notes, method, val, allMins},
   {pE, src} = dcRefPoly[s, P];
   q = Expand[pE /. {XY[[3 - j]] -> 0, XY[[j]] -> z}];
   cl = CoefficientList[q, z];
@@ -8322,6 +8632,9 @@ dcSMRegion1D[fn_String, s_Association, P_Association, name_String, j_Integer] :=
   sp = dcEx /@ dcRealRoots[Rest[cl] Range[deg]];
   vals = dcHorner[cl, #] & /@ sp;
   pts = Transpose[{sp, vals}];
+  (* every stationary point of the line, with its exact value (for "Global", which takes the lowest: chi2 is bounded below, so
+     that one is a minimum) *)
+  allMins = {#[[2]], If[j === 1, {#[[1]], 0}, {0, #[[1]]}], "min"} & /@ pts;
   (* per side, nearest 0 first: the stationary points before the first one at or above the threshold, and
      its position (as boundsPolynomial) *)
   {{neg, sNeg}, {posS, sPos}} = Table[
@@ -8334,7 +8647,7 @@ dcSMRegion1D[fn_String, s_Association, P_Association, name_String, j_Integer] :=
   If[!asim && (unb || c0 === {}),
     Return[<|"Value" -> Missing["NoMinimum"], "Position" -> {Missing["NoMinimum"], Missing["NoMinimum"]},
              "Status" -> "no minimum", "Method" -> "stationary points on a line", "LocalMinima" -> {}, "Isolated" -> False,
-             "Notes" -> {}, "OtherMinima" -> Missing["NotApplicable"], "C0Data" -> None, "Source" -> src|>, Module]];
+             "Notes" -> {}, "OtherMinima" -> Missing["NotApplicable"], "C0Data" -> None, "Source" -> src, "Minima" -> allMins|>, Module]];
   If[asim,
     pmin = q0; ref = P["SM"]; zR = 0.; refD = None; notes = {}; method = "SM point (chi2 = 0 there to 1e-8)",
     pmin = Min[c0[[All, 2]]];
@@ -8353,7 +8666,65 @@ dcSMRegion1D[fn_String, s_Association, P_Association, name_String, j_Integer] :=
   notes = Join[notes, dcPrecisionNote[refD, flat[zR], nPrec]];
   <|"Value" -> ref, "Position" -> flat[zR], "Status" -> "flat direction", "Method" -> method,
     "LocalMinima" -> {}, "Isolated" -> False, "Notes" -> notes, "OtherMinima" -> other,
-    "C0Data" -> <|"Dim" -> 1, "J" -> j, "Q" -> q, "Barriers" -> {sNeg, sPos}|>, "Source" -> src|>];
+    "C0Data" -> <|"Dim" -> 1, "J" -> j, "Q" -> q, "Barriers" -> {sNeg, sPos}|>, "Source" -> src, "Minima" -> allMins|>];
+
+(* does a curve of stationary points of the exact polynomial p pass through pt (one observable: chi2 = 0 along a curve)? The two
+   derivatives then have a common factor that vanishes at pt; the second derivatives there do not show it when the curve
+   runs along an axis *)
+dcStationaryCurveQ[p_, XY_List, pt_List] := Module[{f = PolynomialGCD[D[p, XY[[1]]], D[p, XY[[2]]]], v = dcEx[pt], big},
+  If[FreeQ[f, XY[[1]]] && FreeQ[f, XY[[2]]], Return[False, Module]];
+  big = FromCoefficientRules[#[[1]] -> Abs[#[[2]]] & /@ CoefficientRules[f, XY], XY];
+  Abs[dcPVal[f, XY, v]] <= 10^-13 dcPVal[big, XY, Abs[v]]];
+
+(* the global minimum of a plane of coefficients whose chi2 is a polynomial of degree 3 or more ("Region" -> "Global"): the
+   lowest exact value of all minima that the analysis of the SM side finds (dcSMRegion, "Minima": in C0 and outside it, from
+   the exact polynomial of the stored arrays, which holds far out along directions that the data hardly constrain, where the
+   polynomial in machine numbers can lie below every true value or hide a deeper minimum). It counts only when the exact
+   minimum on the sides of a box a thousand times larger than all of them is not lower, else "no minimum". Of equally deep ones
+   the SM point (on Asimov data chi2 = 0 there exactly), else the one nearest to it. r, the result of dcPolyMin in machine
+   numbers, is used only when the line has no polynomial of its own (dcSMRegion1D, degree below 2) *)
+dcGlobalMin[fn_String, s_Association, P_Association, name_String, r_Association] := Module[
+  {XY = P["XY"], two = And @@ P["Depends"], j, g, none, all, m, tol, best, pE, pd, val, v0, ref, pos, digits, far, big, sideMin, low, notes, flat, status},
+  none = <|"Value" -> Missing["NoMinimum"], "Position" -> {Missing["NoMinimum"], Missing["NoMinimum"]}, "Status" -> "no minimum",
+           "Method" -> "stationary points", "LocalMinima" -> {}, "Isolated" -> False|>;
+  g = dcSMRegion[fn, s, P, name];
+  If[!KeyExistsQ[g, "Minima"], Return[r, Module]];
+  all = g["Minima"];
+  If[all === {}, Return[none, Module]];
+  pE = First[dcRefPoly[s, P]]; val = Function[p, dcPVal[pE, XY, p]];
+  m = Min[all[[All, 1]]];
+  (* equal: to the rounding of the exact analysis, far below that of machine numbers *)
+  tol = 10^-30 (1 + Abs[m]);
+  best = First[SortBy[Select[all, #[[1]] <= m + tol &], N[Norm[#[[2]]], 30] &]];
+  (* the exact minimum of the polynomial on the sides of the box (the coefficients c of a side, lowest power first) *)
+  far = Append[all[[All, 2]], {0, 0}];
+  big = 10^3 Max[1, Ceiling[Max[Abs[#]]]] & /@ Transpose[far];
+  sideMin[c_List, b_] := Min[dcHorner[c, #] & /@
+    Join[{-b, b}, If[Length[c] > 2, dcEx /@ Select[dcRealRoots[Rest[c] Range[Length[c] - 1]], -b < # < b &], {}]]];
+  low = Min[Join[
+    sideMin[CoefficientList[pE /. XY[[1]] -> #, XY[[2]]], big[[2]]] & /@ {-big[[1]], big[[1]]},
+    sideMin[CoefficientList[pE /. XY[[2]] -> #, XY[[1]]], big[[1]]] & /@ {-big[[2]], big[[2]]}]];
+  If[low < m - 10^-9 (1 + Abs[m]), Return[none, Module]];
+  (* the SM point when it is as low (Asimov data), else the position in machine numbers or with the digits it needs *)
+  v0 = val[{0, 0}];
+  If[v0 <= m + tol,
+    best = {v0, {0, 0}, "min"}; ref = P["SM"]; {pos, digits} = {{0., 0.}, None},
+    ref = dcN[best[[1]]]; {pos, digits} = dcReportPos[val, best[[2]], best[[1]]]];
+  notes = dcExpandedNote[P, ref, pos];
+  If[fn === "DeltaChi2Plot" && s["Ranges"] === None && notes =!= {},
+    Print["ERROR: ", fn, " -- ", name, ": the global minimum (chi2 = ", dcFmt[ref], " at ", dcFmt[pos],
+          ") lies where the polynomial of the plane in machine numbers is not reliable (the data do not constrain a direction ",
+          "of this plane), so the ranges of a figure cannot be chosen: give the ranges of the two parameters."];
+    Abort[]];
+  pd = {pE, 0, 0, D[pE, {XY[[1]], 2}], D[pE, XY[[1]], XY[[2]]], D[pE, {XY[[2]], 2}]};
+  status = Which[!two || dcKind[dcHessAt[pd, XY, best[[2]]]] === "degenerate" || dcStationaryCurveQ[pE, XY, best[[2]]], "flat direction",
+    best[[3]] === "stuck", "numerical", True, "ok"];
+  (* one coefficient only: no position along the other *)
+  j = If[P["Depends"][[1]], 1, 2];
+  flat = If[two, pos, ReplacePart[pos, 3 - j -> Missing["Flat"]]];
+  Scan[Print["NOTE: ", fn, " -- ", name, ": ", #] &, Join[notes, dcPrecisionNote[digits, flat, 0]]];
+  <|"Value" -> ref, "Position" -> flat, "Status" -> status, "Method" -> If[two, "stationary points", "stationary points on a line"],
+    "LocalMinima" -> g["LocalMinima"], "Isolated" -> g["Isolated"]|>];
 
 (* the tolerance within which two candidate minima of chi2 count as equal: 1e-9 (1 + |value|) up to |value| = 1e4
    (every chi2 of the registry); above it 1e-5 plus 1e-12 of the value, far above its rounding (with a large common
@@ -8573,6 +8944,14 @@ dcSafe[f_, args_List] := Block[{Print},
    after each call (they are kept by what the system remembers of
    polynomial solving), and formal symbols such as \[FormalX] can occur in
    a user's model expression as iterators. *)
+(* "Profile" over SM inputs that are integrated out already: an ERROR *)
+smInputsProfileCheck[fn_String, lik_Association, spec_] := Module[{items = Flatten[{spec}]},
+  smInputsGoneCheck[fn, lik, items];
+  If[MemberQ[items, "SMInputs"] && smInputStamp[Lookup[lik, "Options", <||>]] =!= None &&
+      !IntersectingQ[lik["Variables"], profileSMInputs[]],
+    Print["ERROR: ", fn, " -- \"Profile\" with \"SMInputs\": the SM inputs of the likelihood ", ToString[lik["Name"], InputForm],
+          " are integrated out already (it was built with \"SMInputPriors\"). Leave \"SMInputs\" out for it."];
+    Abort[]]];
 (* ---------- "Profile" in a plane ----------
    dcProfileSpecs: one spec for every likelihood (None, "SMInputs" or a list of variables), or one per likelihood (a
    list of the length of the likelihoods whose elements are None, "SMInputs" or lists). dcProfileResolve: the
@@ -8594,6 +8973,10 @@ dcProfileResolve[fn_String, liks_List, spec_, listed_List, fixedOf_List, combine
     Print["ERROR: ", fn, " -- \"Combine\" -> True with \"Profile\": the combination is profiled once, over the ",
           "variables profiled in its likelihoods; give one \"Profile\" for all of them."];
     Abort[]];
+  (* SM inputs named for a likelihood that has them integrated out: an ERROR in an entry of its own; in one spec for all
+     only when no likelihood has them as variables *)
+  If[(ListQ[spec] && AnyTrue[spec, # === None || ListQ[#] &]) || NoneTrue[liks, IntersectingQ[#["Variables"], profileSMInputs[]] &],
+    Do[smInputsProfileCheck[fn, liks[[k]], specs[[k]]], {k, n}]];
   ps = Table[profileResolve[fn, liks[[k]], specs[[k]], listed[[k]], fixedOf[[k]], True], {k, n}];
   named = DeleteDuplicates[Flatten[Cases[specs, l_List :> DeleteCases[l, "SMInputs"]]]];
   missing = Select[named, Function[v, NoneTrue[liks, MemberQ[#["Variables"], v] &]]];
@@ -8978,8 +9361,8 @@ dcModelMin[s_Association, P_Association] := Module[
     If[!VectorQ[Flatten[Quiet[CoefficientList[#, vars[[gi]]]] & /@ at], accessorRealQ],
       Return[{Infinity, Missing["NotReal"]}]];
     (* the polynomial in Z from numbers (arraysChi2Poly) where it can be formed, as for the planes of model likelihoods
-       (dcSliceTry): the slice with the rules as symbols took 24 of the 25 s of a plane with 187 rules (21 Dec
-       2026). The value found is checked against the function that is drawn (chk below) *)
+       (dcSliceTry): the slice with the rules as symbols took 24 of the 25 s of a plane with 187 rules.
+       The value found is checked against the function that is drawn (chk below) *)
     c = Block[{$arraysPolyVar = Z}, Quiet[Expand[profileExpr[Total[
       Chi2Slice[#["Lik"], Join[Thread[s["ModelLHS"][[#["Pos"]]] -> (at[[#["Pos"]]] /. vars[[gi]] -> Z)],
                                Lookup[#, "PS", {}], #["Fixed"]]] & /@ P["Per"]], Lookup[P, "Profile", {}], Lookup[P, "ProfileFinv", {}]]]]];
@@ -9469,6 +9852,9 @@ dcMinimum[fn_String, s_Association, P_Association, name_String] := Module[
         "C0Data" -> If[r0["Status"] === "no minimum", None, r0["C0Data"]]|>,
     P["Kind"] === "polynomial",
       r = r0 = dcPolyMin[P["Poly"], P["XY"], box];
+      (* a plane of coefficients with quadratic terms: the global minimum of the exact polynomial (dcGlobalMin) *)
+      If[box === None && s["Mode"] === "coefficients" && dcTotalDegree[P["Poly"], P["XY"]] > 2,
+        r = r0 = dcGlobalMin[fn, s, P, name, r]];
       If[r["Status"] === "no minimum",
         If[s["Ranges"] === None,
           Print["ERROR: ", fn, " -- no minimum of the chi2 of ", name, " was found in this plane (it keeps ",
@@ -10013,7 +10399,7 @@ DeltaChi2Plot[lik_?boundsLikQ, rest___] := DeltaChi2Plot[{lik}, rest];
 DeltaChi2Plot[liks : {__?boundsLikQ}, spec__?dcSpecQ, opts : OptionsPattern[{DeltaChi2Plot, Graphics}]] /;
   dcPlotOptionsQ[Hold[{opts}]] := Module[
   {fn = "DeltaChi2Plot", vars, ranges, s, regs, levels, scal, logQ, toPlot, fromPlot, panel, texQ, styles,
-   fillOpt, excludedQ, frame, gopts, userEpilog, userLabel, labels, prims, legend, legSpec, legPos, legLabels, legStyle, style, shown,
+   fillOpt, logo, excludedQ, frame, gopts, userEpilog, userLabel, labels, prims, legend, legSpec, legPos, legLabels, legStyle, style, shown,
    auto, ticks, epilog, pp, mr, base, n, labSize = 19, legSwatch, b, j, k},
   {vars, ranges} = dcParse[fn, {spec}];
   s = dcSetup[fn, liks, vars, ranges, Association[(# -> OptionValue[#]) & /@ Keys[Options[DeltaChi2]]]];
@@ -10029,6 +10415,7 @@ DeltaChi2Plot[liks : {__?boundsLikQ}, spec__?dcSpecQ, opts : OptionsPattern[{Del
       Print["ERROR: ", fn, " -- \"", b, "\" must be True or False; got ", ToString[OptionValue[b], InputForm], "."];
       Abort[]], {b, {"BestFit", "SMPoint"}}];
   fillOpt = OptionValue["Filling"];
+  logo = dcLogo[fn, OptionValue["Logo"]];
   If[!(optionIsQ[fillOpt, {Automatic, True, False, "Excluded", "Allowed"}] || (accessorRealQ[fillOpt] && 0 <= fillOpt <= 1)),
     Print["ERROR: ", fn, " -- \"Filling\" must be Automatic, \"Excluded\", \"Allowed\", True, False or an opacity ",
           "between 0 and 1; got ", ToString[fillOpt, InputForm], "."];
@@ -10115,7 +10502,8 @@ DeltaChi2Plot[liks : {__?boundsLikQ}, spec__?dcSpecQ, opts : OptionsPattern[{Del
   (* the regions; "Excluded": the frame is one more closed line of the filled shape (even-odd rule) *)
   frame = {{panel[[1, 1]], panel[[2, 1]]}, {panel[[1, 2]], panel[[2, 1]]}, {panel[[1, 2]], panel[[2, 2]]},
            {panel[[1, 1]], panel[[2, 2]]}, {panel[[1, 1]], panel[[2, 1]]}};
-  prims = Table[Module[{P = regs[[k]]["Plane"], M = regs[[k]]["Min"], m, st = styles[[k]], sd, tr, miss},
+  prims = Block[{$modelScaleMemo = <||>},      (* model likelihoods: the running once per value of the scale *)
+   Table[Module[{P = regs[[k]]["Plane"], M = regs[[k]]["Min"], m, st = styles[[k]], sd, tr, miss},
       m = M["Chi2Min"];
       (* the isolated local minima of a polynomial plane, if they are all known *)
       sd = Which[
@@ -10155,7 +10543,7 @@ DeltaChi2Plot[liks : {__?boundsLikQ}, spec__?dcSpecQ, opts : OptionsPattern[{Del
                  Sequence @@ Which[First[i] === 1, {AbsoluteThickness[st["Thickness"]]}, filledQ, {AbsoluteThickness[0.8]},
                                    True, {AbsoluteThickness[st["Thickness"]], Dashing[{0.02, 0.012}]}],
                  Sequence @@ st["Line"], Line[lv["Stroke"]]}, {}]}|>]], tr]],
-    {k, shown}];
+    {k, shown}]];
   (* every filling, the largest area first (no area is painted twice by the opaque fillings), then every edge *)
   prims = With[{lv = Flatten[prims, 1]},
     With[{fl = Cases[lv[[All, "Fill"]], {_?NumericQ, _}]},     (* equal areas: in the order of the likelihoods *)
@@ -10233,7 +10621,7 @@ DeltaChi2Plot[liks : {__?boundsLikQ}, spec__?dcSpecQ, opts : OptionsPattern[{Del
            {dcLinTicks[panel[[j]], True], dcLinTicks[panel[[j]], False]}], {j, {2, 1}}]}, {}];
   Graphics[prims,
     Sequence @@ DeleteCases[gopts, _[Epilog | FrameLabel, _]],
-    FrameLabel -> labels, Epilog -> Join[epilog, Flatten[{userEpilog}, 1]],
+    FrameLabel -> labels, Epilog -> Join[logo, epilog, Flatten[{userEpilog}, 1]],
     PlotRange -> panel, Sequence @@ ticks,
     Sequence @@ style]];
 DeltaChi2Plot[args___] := (
@@ -10273,7 +10661,7 @@ dcPlotOptionsQ[held_Hold] := Module[{given = heldOptionNames[held], hint},
      "Dataset"   -> deduplicated block list
      "Variables" -> Variables[Chi2] (cached for analysis convenience)
      "Arrays"    -> the likelihood as numerical arrays (see buildArrays),
-                    or Missing["NotBuilt"]; absent in files saved earlier
+                    or Missing["NotBuilt"]
      "Options"   -> Association of build-time options (HiScale,
                     EFTtruncation, PertOrder, SMPredictions, ...)
    ============================================================ *)
@@ -10361,8 +10749,8 @@ likChi2Note[asc_Association] := Module[
   Print["NOTE: lik[\"Chi2\"] -- the chi2 of \"", Lookup[asc, "Name", ""], "\" is not written out (",
     Which[o === False, "\"SymbolicChi2\" -> False",
       capQ, "the functions of its symbolic high scale would take more memory than $ScaleArrayMaxBytes",
-      o === True && KeyExistsQ[Lookup[asc, "Options", <||>], "MergeInputs"], "one of the merged likelihoods has none",
-      o === True, "the version of Maeli that made it did not write it",
+      o === True && Lookup[Lookup[asc, "Options", <||>], "MergeInputs", {}] =!= {}, "one of the merged likelihoods has none",
+      o === True, "no symbolic expression was stored",
       True, "by default only a formula of moderate size is"], "); every function works without it. ",
     "Its value at a point: Chi2Function[lik, {", Switch[Length[v], 0, "", 1, ToString[v[[1]], InputForm], 2 | 3,
       StringRiffle[ToString[#, InputForm] & /@ v, ", "], _, "c1, c2, ..."], "}, point]. A formula in a few variables, ",
@@ -10403,9 +10791,9 @@ BuildLikelihood[name_String, datasetDefRaw_, opts___?buildOptionArgQ] /;
           parsedDataOverrides, truncation, pertOrder, smPredictions,
           bsmKFactorLift, statErrScale, systErrScale, expErrScale,
           thErrScale, errScalesAssoc, asimovCentrals, asimovKey,
-          ewpoSMSet, parametricSM, parallel, parallelInit,
+          ewpoSMSet, parametricSM, smInputPriors, parallel, parallelInit,
           verbose, buildPullTable, pullsMode,
-          symbolicOpt, symbolicOn, retired, shiftInputs, arrays, pullArrays, bound,
+          symbolicOpt, symbolicOn, shiftInputs, arrays, pullArrays, bound,
           rgLoopOrder, flavorSym, flavorFac = None, coefficients, native = False, nativeSpec = None,
           postQ = False, result, scaleSym = None, model, modelInfo = None, tStart = AbsoluteTime[], bypassed = False,
           hiScaleGiven, modelScale = None,
@@ -10433,6 +10821,7 @@ BuildLikelihood[name_String, datasetDefRaw_, opts___?buildOptionArgQ] /;
     asimovCentrals    = OptionValue[BuildLikelihood, {opts}, "AsimovCentrals"];
     ewpoSMSet         = OptionValue[BuildLikelihood, {opts}, "EWPOSMSet"];
     parametricSM      = OptionValue[BuildLikelihood, {opts}, "ParametricSM"];
+    smInputPriors     = OptionValue[BuildLikelihood, {opts}, "SMInputPriors"];
     parallel          = OptionValue[BuildLikelihood, {opts}, "Parallel"];
     parallelInit      = OptionValue[BuildLikelihood, {opts}, "ParallelInit"];
     verbose           = OptionValue[BuildLikelihood, {opts}, "Verbose"];
@@ -10586,6 +10975,15 @@ BuildLikelihood[name_String, datasetDefRaw_, opts___?buildOptionArgQ] /;
             "True, \"Linear\", \"Quadratic\", or \"Exact\"; got ",
             parametricSM, "."];
       Abort[]];
+    (* SMInputPriors: the inputs integrated out, which needs predictions linear in them *)
+    If[smInputPriors =!= None,
+      smInputPriors = smInputPriorSpec["BuildLikelihood", smInputPriors];
+      If[MemberQ[{"Quadratic", "Exact"}, parametricSM],
+        Print["ERROR: BuildLikelihood -- \"SMInputPriors\" needs SM predictions that are linear in the inputs; got ",
+              "\"ParametricSM\" -> \"", parametricSM, "\". Leave \"ParametricSM\" out (\"SMInputPriors\" sets it ",
+              "to \"Linear\")."];
+        Abort[]];
+      parametricSM = "Linear"];
     If[parametricSM =!= False && !AssociationQ[SMShiftTable],
       Print["ERROR: BuildLikelihood -- ParametricSM -> ", parametricSM,
             " needs the parametric SM tables (code/SMPredictions/), which ",
@@ -10715,7 +11113,8 @@ BuildLikelihood[name_String, datasetDefRaw_, opts___?buildOptionArgQ] /;
       Which[modelInfo =!= None, {"model in " <> StringRiffle[ToString[#, InputForm] & /@ modelInfo["Parameters"], ", "]},
             ListQ[coefficients], {ToString[Length[coefficients]] <> If[Length[coefficients] === 1, " coefficient", " coefficients"]}, True, {}],
       If[TrueQ[bsmKFactorLift], {"BSMKFactorLift"}, {}],
-      If[parametricSM =!= False, {"ParametricSM " <> ToString[parametricSM]}, {}],
+      Which[smInputPriors =!= None, {"SM inputs integrated out"},
+            parametricSM =!= False, {"ParametricSM " <> ToString[parametricSM]}, True, {}],
       If[ewpoSMSet =!= "PDG2025", {"EWPOSMSet " <> ToString[ewpoSMSet]}, {}],
       If[asimovKey =!= None, {"Asimov data (" <> ToString[asimovKey] <> ")"}, {}],
       (#[[1]] <> " " <> progressNumber[#[[2]]]) & /@ DeleteCases[
@@ -10790,6 +11189,8 @@ BuildLikelihood[name_String, datasetDefRaw_, opts___?buildOptionArgQ] /;
       maeliStep["building the arrays \[Ellipsis]"];
       arrays = buildArraysOrAbort["BuildLikelihood", datasetDef, shiftInputs,
                                   smPredictions, pertOrder, TrueQ[bsmKFactorLift]];
+      (* the SM inputs integrated out: before everything else, so that no later step sees them *)
+      If[smInputPriors =!= None, arrays = smInputsEliminate["BuildLikelihood", arrays, smInputPriors]];
       (* Maeli's own running. With a symmetry the arrays are those of all
          coefficients at the high scale, and the symmetry is imposed here
          by the code of ImposeFlavorSymmetry: the two routes are one
@@ -10897,6 +11298,7 @@ BuildLikelihood[name_String, datasetDefRaw_, opts___?buildOptionArgQ] /;
         "AsimovCentrals"    -> asimovCentrals,    (* user-supplied form *)
         "EWPOSMSet"         -> ewpoSMSet,
         "ParametricSM"      -> parametricSM,
+        If[smInputPriors =!= None, "SMInputPriors" -> smInputPriors, {}],
         "Priors"            -> {},               (* filled by AddPriors *)
         "Parallel"          -> parallel,
         "Verbose"           -> verbose,
@@ -11008,7 +11410,7 @@ $BuildPullTableSemanticOptions = {
   "RGEFunc", "HiScale", "BypassRGE", "Overrides", "DataOverrides",
   "EFTtruncation", "PertOrder", "SMPredictions", "BSMKFactorLift",
   "StatErrScale", "SystErrScale", "ExpErrScale", "ThErrScale",
-  "AsimovCentrals", "EWPOSMSet", "ParametricSM", "Priors", "FlavorSymmetry",
+  "AsimovCentrals", "EWPOSMSet", "ParametricSM", "SMInputPriors", "Priors", "FlavorSymmetry",
   "RGLoopOrder", "Coefficients", "Model"
 };
 
@@ -11109,7 +11511,7 @@ replayPulls[dataset_List, optsIn_Association, layered_List, symbolicQ_] := Modul
   getOpt[k_, d_] := If[k === "HiScale" && mScale =!= None, $modelScaleSymbol, Lookup[o, k, d]];
   mi = Lookup[o, "MergeInputs", {}];
   pmode = getOpt["Pulls", "blocks"];
-  (* also a stamped value (a file made by an older version can hold any):
+  (* also a stamped value (a file changed by hand can hold any):
      give "Pulls" -> "blocks" or "bins" in the call to replace it *)
   checkPullsMode["BuildPullTable", pmode];
   runningRulesCheck["BuildPullTable", o];
@@ -11135,6 +11537,7 @@ replayPulls[dataset_List, optsIn_Association, layered_List, symbolicQ_] := Modul
     tmp = buildArraysOrAbort["BuildPullTable", dataset, inp,
             getOpt["SMPredictions", "Best"], getOpt["PertOrder", "NLO"],
             TrueQ[getOpt["BSMKFactorLift", False]]];
+    If[smInputStamp[o] =!= None, tmp = smInputsEliminate["BuildPullTable", tmp, smInputStamp[o]]];
     pa = buildPullArrays[dataset, tmp, pmode]];
   (* a symbolic high scale (Maeli's own running): the slot arrays just
      built become the scale arrays, with the stamped symmetry and selection *)
@@ -11216,8 +11619,8 @@ indepHint[cat_Association, c_] := Module[{key = coordKey[c], cand, idx},
   cand = Which[Length[idx] === 2, {idx[[{2, 1}]]},
                Length[idx] === 4, Join[{idx[[{2, 1, 4, 3}]]},
                  If[MemberQ[{"Cll", "Cqq1", "Cqq3", "Cuu", "Cdd", "Cee"}, key[[1]]], {idx[[{3, 4, 1, 2}]], idx[[{4, 3, 2, 1}]]}, {}],
-                 (* Cee also under the Fierz exchange (p t s r, s r p t, and their conjugates): its 18 other names had no
-                    hint otherwise *)
+                 (* Cee also under the Fierz exchange (p t s r, s r p t, and their conjugates), for the hint on its 18 other
+                    names *)
                  If[key[[1]] === "Cee", {idx[[{1, 4, 3, 2}]], idx[[{3, 2, 1, 4}]], idx[[{4, 1, 2, 3}]], idx[[{2, 3, 4, 1}]]}, {}]],
                True, {}];
   cand = Select[cand, KeyExistsQ[cat, {key[[1]], #}] &];
@@ -11237,6 +11640,7 @@ pointNamesCheck[fn_String, lik_Association, point_, allowAbsent_,
     Abort[]];
   If[allowAbsent || point === Automatic, Return[Null]];
   names = DeleteDuplicates[First /@ Cases[Flatten[{point}], _Rule | _RuleDelayed]];
+  smInputsGoneCheck[fn, lik, names];
   known = Union[Lookup[lik, "Variables", {}], If[MatchQ[Lookup[lik, "HiScale", None], _Symbol] &&
     !MemberQ[{None, Null}, Lookup[lik, "HiScale", None]], {lik["HiScale"]}, {}]];
   (* a name written like a variable of the likelihood but in another context (a file saved without
@@ -11292,11 +11696,6 @@ EvalPullTable[LikelihoodObject[asc_Association], args___] :=
 (* a point given as an Association or as one rule *)
 EvalPullTable[lik_Association, p_Association, opts:OptionsPattern[]] := EvalPullTable[lik, Normal[p], opts];
 EvalPullTable[lik_Association, r:(_Rule | _RuleDelayed), opts:OptionsPattern[]] := EvalPullTable[lik, {r}, opts];
-(* a rounding step as third argument, which these functions no longer take *)
-EvalPullTable[_Association, _List, _?NumericQ, ___] := (
-  Print["ERROR: EvalPullTable -- the third argument (a rounding step) was removed: the numbers are returned ",
-        "unrounded, and \"Digits\" -> n rounds them to n significant figures for a printout."];
-  Abort[]);
 EvalPullTable[lik_Association, evalPoint_List, opts:OptionsPattern[]] /;
   checkOptionNames[EvalPullTable, Hold[{opts}], Keys[Options[EvalPullTable]]] :=
   Module[{mode = OptionValue["Bins"], dig = OptionValue["Digits"], recs, rnd},
@@ -11401,7 +11800,7 @@ pullRowsData[fn_String, likIn_Association, evalPoint_List, refIn_, allowAbsent_,
             bin = pullTopBin[row, rE, rR, rule];
             If[IntegerQ[bin], r["Bin"] = pullBinLabel[id[[1]], bin, mode]]];
         Append[r, "BinIndex" -> bin]]], ord]]];
-  (* Else from the symbolic table (a likelihood saved before the arrays). *)
+  (* Else from the symbolic table (a likelihood without numerical pull rows). *)
   pullTable = lik["PullTable"];
   If[MissingQ[pullTable],
     Print["ERROR: ", fn, " -- this LikelihoodObject has no pull rows ",
@@ -11638,11 +12037,6 @@ ConstrainingObs[LikelihoodObject[asc_Association], args___] :=
   ConstrainingObs[asc, args];
 
 Options[ConstrainingObs] = {"Reference" -> Automatic, "AllowAbsent" -> False, "Bins" -> Automatic, "RankBy" -> "DeltaChi2"};
-(* a rounding step as third argument, which these functions no longer take *)
-ConstrainingObs[_Association, _List, _?NumericQ, ___] := (
-  Print["ERROR: ConstrainingObs -- the third argument (a rounding step) was removed: the rows are ranked by ",
-        "their exact values."];
-  Abort[]);
 ConstrainingObs[lik_Association, evalPoint_List, opts:OptionsPattern[]] /;
   checkOptionNames[ConstrainingObs, Hold[{opts}], Keys[Options[ConstrainingObs]]] :=
   Module[{mode = OptionValue["Bins"], recs, top},
@@ -11773,6 +12167,8 @@ AddPriors[lik_Association, rulesRaw_, opts:OptionsPattern[]] /;
     Print["WARNING: AddPriors -- no valid prior rules; ",
           "returning lik unchanged."];
     Return[LikelihoodObject[lik]]];
+  (* (their priors are part of the build: "SMInputPriors") *)
+  smInputsGoneCheck["AddPriors", lik, priorAllVars[First /@ norm]];
   (* every name of a prior: a variable of the likelihood, an independent Wilson coefficient, a flavor parameter
      or an SM-input shift, as for a point of EvalPullTable (a typo such as CHDD, or the dependent component
      Cll[2, 1, 1, 2], would give a prior that constrains nothing) *)
@@ -11871,12 +12267,7 @@ AddPriors[lik_Association, rulesRaw_, opts:OptionsPattern[]] /;
        (* Higgs_LHC = signal strengths + di-Higgs. *)
        subclass in depends-on-class (e.g. tt, 4top, Z_pole, signal_strength)
 
-   The accessor is GetObservables (below), with PrintObservables. The
-   older selectors (ObservablesAll, ObservableClass,
-   ObservableSubClass, ObservableBlock, IsolateObservable,
-   printObservables, printDatasetSummary) and the presets DatasetLEP,
-   DatasetFCCee0-3 were removed: each stops with an ERROR naming the
-   GetObservables call.
+   The accessor is GetObservables (below), with PrintObservables.
    ============================================================ *)
 
 (* Scenario filter: kept iff Experiment NOT a Future Pole scenario
@@ -11895,28 +12286,6 @@ unfilteredBlocks[] := Join[
   Flatten[Values[DatasetRegistry], 1],
   If[ValueQ[DatasetSingletons], DatasetSingletons, {}],
   If[ValueQ[DatasetGroups],     DatasetGroups,     {}]];
-
-(* The removed selectors and presets. Cleared first: after a load of an older version in the same
-   session its more specific definitions would win over these stubs. *)
-ClearAll[ObservablesAll, ObservableClass, ObservableSubClass, ObservableBlock, IsolateObservable, printObservables,
-  printDatasetSummary, DatasetLEP, DatasetFCCee0, DatasetFCCee1, DatasetFCCee2, DatasetFCCee3];
-removedSelector[old_String, new_String] := (
-  Print["ERROR: ", old, " was removed: use ", new, ". GetObservables[era, class, subclass, block, observable, opts] ",
-        "selects at every level (EWPOTheory in place of Scenario); PrintObservables takes the same arguments."];
-  Abort[]);
-ObservablesAll[___] := removedSelector["ObservablesAll", "GetObservables[era]"];
-ObservableClass[___] := removedSelector["ObservableClass", "GetObservables[era, class]"];
-ObservableSubClass[___] := removedSelector["ObservableSubClass", "GetObservables[era, class, subclass]"];
-ObservableBlock[___] := removedSelector["ObservableBlock", "GetObservables[All, All, All, block]"];
-IsolateObservable[___] := removedSelector["IsolateObservable",
-  "GetObservables[era, All, All, All, observable] (\"Experiment\" -> name for one experiment)"];
-printObservables[___] := removedSelector["printObservables", "PrintObservables"];
-printDatasetSummary[___] := removedSelector["printDatasetSummary", "PrintDatasetSummary[]"];
-DatasetLEP := removedSelector["DatasetLEP", "GetObservables[\"Current\", \"ZandWpole_ee\"]"];
-Scan[Function[k, ToExpression["DatasetFCCee" <> k, InputForm, Function[sym,
-    sym := removedSelector["DatasetFCCee" <> k, "GetObservables[\"Future\", \"ZandWpole_ee\", EWPOTheory -> \"S" <> k <> "\"]"],
-    HoldAll]]],
-  {"0", "1", "2", "3"}];
 
 (* The synthetic singleton block for obsName taken out of origBlock
    (GetObservables' observable level). *)
@@ -12290,8 +12659,7 @@ likCombinationChecks[fn_String, liks_List] := Module[
    overridesList, dataOverridesList, allBlockNames, dups, pairs, dupPairs, d},
   names             = #["Name"]                                       & /@ liks;
   hiScales          = Lookup[#["Options"], "HiScale", None]           & /@ liks;
-  (* "Quadratic" when the stamps lack EFTtruncation: such a likelihood was
-     built when it was the default *)
+  (* "Quadratic" when the stamps lack EFTtruncation, as in a replay *)
   truncations       = Lookup[#["Options"], "EFTtruncation", "Quadratic"] & /@ liks;
   datasets          = #["Dataset"]                                    & /@ liks;
   pertOrders        = Lookup[#["Options"], "PertOrder", "NLO"]        & /@ liks;
@@ -12442,9 +12810,24 @@ likCombinationChecks[fn_String, liks_List] := Module[
           If[mergeQ, "; the merged likelihood inherits the first input's list (length " <>
             ToString[Length[First[dataOverridesList]]] <> ") as metadata only.", "."]]];
 
-  (* --- CHECK 8: ParametricSM consistency -- WARN ONLY --- *)
-  Module[{pSMs = Lookup[#["Options"], "ParametricSM", False] & /@ liks},
-    If[Length[DeleteDuplicates[pSMs]] > 1,
+  (* --- CHECK 8: ParametricSM consistency -- WARN ONLY; the SM inputs integrated out ("SMInputPriors"): the same
+     priors on every input that depends on the SM inputs -- HARD ERROR --- *)
+  Module[{pSMs = Lookup[#["Options"], "ParametricSM", False] & /@ liks,
+          st = Replace[smInputStamp[#["Options"]], l_List :> Sort[l]] & /@ liks, dep},
+    If[AnyTrue[st, # =!= None &],
+      dep = smInputsDependQ /@ liks;
+      If[Length[DeleteDuplicates[Pick[st, dep]]] > 1,
+        Print[fn, ": ERROR -- the inputs do not treat the SM inputs in the same way: ",
+              StringRiffle[MapThread[ToString[#1] <> If[#2 === None, " (held at their values or kept as variables)",
+                  " (integrated out with the priors " <> ToString[Short[InputForm[#2], 2]] <> ")"] &, {Pick[names, dep], Pick[st, dep]}], ", "],
+              ". Build every input that depends on them with the same \"SMInputPriors\"."];
+        Abort[]];
+      If[!mergeQ && Count[Pick[st, dep], _List] > 1,
+        Print[fn, ": ERROR -- more than one of the likelihoods (", StringRiffle[ToString /@ Pick[names, dep], ", "],
+              ") has the SM inputs integrated out, so the sum of their chi2 would count the priors more than once. ",
+              "Merge them with MergeLikelihoods, which counts them once."];
+        Abort[]]];
+    If[AllTrue[st, # === None &] && Length[DeleteDuplicates[pSMs]] > 1,
       Print[fn <> ": WARNING -- mixed ParametricSM across ",
             "inputs: ", pSMs, ". Each input's chi^2 keeps its own ",
             "(symbolic or numeric) SM centrals; the shared input-offset ",
@@ -12519,7 +12902,7 @@ MergeLikelihoods[liks_List, opts:OptionsPattern[]] /;
 
   names             = #["Name"]                                       & /@ liks;
   hiScales          = #["Options", "HiScale"]                         & /@ liks;
-  (* "Quadratic" when the stamps lack EFTtruncation (built under the old default), as in the checks *)
+  (* "Quadratic" when the stamps lack EFTtruncation, as in the checks *)
   truncations       = Lookup[#["Options"], "EFTtruncation", "Quadratic"] & /@ liks;
   datasets          = #["Dataset"]                                    & /@ liks;
   pertOrders        = Lookup[#["Options"], "PertOrder", "NLO"]        & /@ liks;
@@ -12585,9 +12968,19 @@ MergeLikelihoods[liks_List, opts:OptionsPattern[]] /;
             StringRiffle[MapThread[If[AssociationQ[#1], Nothing,
                 "#" <> ToString[#3] <> " \"" <> ToString[#2] <> "\""] &,
               {arrs, names, Range[Length[liks]]}], ", "],
-            " have no arrays (saved before they existed); the merged likelihood has ",
+            " have no arrays (lik[\"Arrays\"]); the merged likelihood has ",
             "\"Arrays\" -> Missing[\"NotBuilt\"]. Rebuild them with BuildLikelihood."];
       Missing["NotBuilt"]]];
+  (* the SM inputs integrated out in more than one input: the chi2 is not the sum (the priors count once) *)
+  If[!MissingQ[mergedChi2] && Count[liks, _?(smInputsOf[Lookup[likAssoc[#], "Arrays", None]] =!= None &)] > 1,
+    mergedChi2 = Which[
+      !AssociationQ[mergedArrays], Missing["NotBuilt"],
+      modelArraysQ[mergedArrays],
+        With[{c = First[modelSymbolic["MergeLikelihoods", mergedArrays["Under"], mergedArrays["ModelRules"],
+                          Lookup[mergedArrays, "Scale", None], None, True]]},
+          If[MissingQ[c], c, c + Total[((#[[1]] - #[[2, 1]])/#[[2, 2]])^2 & /@ mergedArrays["Priors"]]]],
+      scaleArraysQ[mergedArrays], First[scaleSymbolic["MergeLikelihoods", mergedArrays, None, True]],
+      True, arraysSymbolicChi2[mergedArrays]]];
   If[MissingQ[mergedChi2] && !AssociationQ[mergedArrays],
     Print["ERROR: MergeLikelihoods -- some inputs have no symbolic chi2 and others no ",
           "arrays, so the merged likelihood would have neither. Without a chi2: ",
@@ -12607,11 +13000,11 @@ MergeLikelihoods[liks_List, opts:OptionsPattern[]] /;
     _, liks];
   If[MemberQ[materializedLiks, $Failed], Return[$Failed]];
   (* Mixed forms: every input has pull rows, but some only the symbolic
-     table (a file saved before the arrays) and others only the numerical
+     table and others only the numerical
      rows ("SymbolicChi2" -> False, or above the size cut). Neither form
      could then be merged. The inputs without numerical rows get them by
-     the replay of BuildPullTable[lik] (their Dataset and stamped Options,
-     the registry as it is now), and the numerical rows are merged. If a
+     a replay (their Dataset and stamped Options, the registry as it is
+     now), and the numerical rows are merged. If a
      replay fails: $Failed under "BuildPullTable" -> True, and under
      Inherit a NOTE and a result without pull rows. *)
   Module[{numQ, n, conv},
@@ -12622,7 +13015,7 @@ MergeLikelihoods[liks_List, opts:OptionsPattern[]] /;
        !AllTrue[materializedLiks, numQ],
       n = Count[materializedLiks, _?(!numQ[#] &)];
       tell["Rebuilding the pull rows of ", n, " input(s) that have only a symbolic ",
-           "pull table (saved before the arrays), as BuildPullTable[lik] does ..."];
+           "pull table, from their stored data and options ..."];
       conv = Map[Function[l, If[numQ[l], l,
           With[{res = CheckAbort[replayPulls[l["Dataset"], Association[Normal[l["Options"]]],
                         {"Verbose" -> TrueQ[verbose]}, False], $Failed]},
@@ -12631,8 +13024,8 @@ MergeLikelihoods[liks_List, opts:OptionsPattern[]] /;
         materializedLiks];
       If[MemberQ[conv, $Failed],
         If[buildPullTable === True, Return[$Failed]];
-        Print["NOTE: MergeLikelihoods -- the pull rows of an input saved before the ",
-              "arrays could not be rebuilt (see the ERROR above); the merged ",
+        Print["NOTE: MergeLikelihoods -- the pull rows of an input that has only a symbolic ",
+              "pull table could not be rebuilt (see the ERROR above); the merged ",
               "likelihood has no pull rows. Its chi2 is not affected."],
         materializedLiks = conv]]];
   With[{ok = buildPullTable =!= False && AllTrue[materializedLiks, hasPulls]},
@@ -12687,6 +13080,10 @@ MergeLikelihoods[liks_List, opts:OptionsPattern[]] /;
       "SMPredictions"  -> finalSMPredictions,
       "Overrides"      -> finalOverrides,
       "DataOverrides"  -> finalDataOverrides,
+      (* the SM inputs integrated out: the stamps of the inputs that depend on them (the same on all of them) *)
+      With[{d = SelectFirst[liks, smInputsDependQ, None]},
+        If[d === None || AllTrue[liks, smInputStamp[#["Options"]] === None &], {},
+          {"ParametricSM" -> Lookup[d["Options"], "ParametricSM", False], "SMInputPriors" -> smInputStamp[d["Options"]]}]],
       (* All inputs' priors are inside the summed chi^2; concatenate the
          stamps so the metadata describes the merged object. (Merged
          pull rebuilds go through MergeInputs, so this top-level stamp
@@ -13232,7 +13629,12 @@ SMInputPriorsPDG2025::usage = "SMInputPriorsPDG2025 gives priors on the fraction
 SMInputPriorsFCCee::usage = "SMInputPriorsFCCee gives priors on the fractional SM-input shifts for FCC-ee projections, for AddPriors.";
 $MaeliVersion::usage = "$MaeliVersion is the version of the loaded Maeli package.";
 $SymbolicChi2MaxTerms::usage = "$SymbolicChi2MaxTerms is the largest number of terms (estimated from above) for which BuildLikelihood writes the symbolic \[Chi]\.b2 by default; with \"Model\" or a symbolic \"HiScale\" its size is also limited to 2 MB.";
+$MaeliThreads::usage = "$MaeliThreads is the largest number of threads Maeli uses to build, fit and plot likelihoods (MaeliEvolve and the other functions of the running, called directly, are not limited). The default, 4 (or half the number of cores if that is less), was the best choice in our tests: more threads gave no further gain, and on a busy computer they can slow Maeli down a lot. Automatic removes the limit. Your own calculations are not affected.";
 RegisterObs::usage = "RegisterObs[name, <|...|>] adds an observable of your own to the registry (User Guide, \"Adding your own data\").";
 $ScaleArrayMaxBytes::usage = "$ScaleArrayMaxBytes limits the memory kept for the running of a likelihood whose high scale is a symbol.";
 loadEras::usage = "loadEras, set before loading Maeli.m, selects the eras to load (e.g. {\"Current\"}).";
 loadClasses::usage = "loadClasses, set before loading Maeli.m, selects the classes of data to load (All by default).";
+
+(* the functions that do matrix work run with at most $MaeliThreads threads (ImposeFlavorSymmetry: FlavorSymmetry.m) *)
+maeliThreadsFor /@ {BuildLikelihood, BuildPullTable, MergeLikelihoods, AddPriors, Chi2Function, Chi2Gradient, Chi2Hessian, Chi2Slice,
+  Chi2QuadraticForm, HessianMarginalize, SingleOperatorBounds, BoundTable, DeltaChi2, DeltaChi2Plot, EvalPullTable, ConstrainingObs};

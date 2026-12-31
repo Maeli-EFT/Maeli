@@ -14,8 +14,8 @@
    - ConstrainingObs: "Bins" -> None gives the observable, Automatic the bin of a channel observable,
      All also the range of a kinematic bin; the bin = the one whose diagonal pull changes most,
      computed here from a likelihood built with "Pulls" -> "bins"; a returned string is accepted by
-     ObservableLabel; a likelihood whose pull rows lack the keys "Obs" and "Bin" (a file saved by
-     an older version) still gets the observable's label;
+     ObservableLabel; a likelihood whose pull rows lack the keys "Obs" and "Bin"
+     still gets the observable's label;
    - SingleOperatorBounds: the edges are those of every "Bins" value, the observable at each edge is
      ConstrainingObs there with the same value; the group of a LEP2 angular bin (its energy);
    - BoundTable outside a notebook shows the plain text;
@@ -107,15 +107,15 @@ report["a kinematic bin (FCC-ee e+e- -> f fbar): Automatic and None give the obs
     l = ConstrainingObs[eeff, pt, "Bins" -> All];
     a === n && txt[a[[1]]] === txt[t["Observable"]] &&
     StringStartsQ[txt[l[[1]]], txt[t["Observable"]] <> ", cos\[Theta] \[Element] ["]]];
-(* a file saved by an older version: pull rows without the keys "Obs" and "Bin"; the observable and bin come from the bin
+(* pull rows without the keys "Obs" and "Bin": the observable and bin come from the bin
    ranges of the stored arrays, the same on both routes *)
 dropKeys[l_] := l /. LikelihoodObject[a_Association] :> LikelihoodObject[MapAt[KeyDrop[#, {"Obs", "Bin"}] & /@ # &, a, {"PullArrays", "Rows"}]];
-report["pull rows without the keys \"Obs\" and \"Bin\" (a file saved by an older version): the same labels as with them, per observable and per bin",
+report["pull rows without the keys \"Obs\" and \"Bin\": the same labels as with them, per observable and per bin",
   Module[{old = dropKeys[higgs], oldB = dropKeys[higgsB]},
     AllTrue[pts, Function[pt, ConstrainingObs[old, pt] === ConstrainingObs[higgs, pt] &&
       AllTrue[{Automatic, None, All}, ConstrainingObs[oldB, pt, "Bins" -> #] === ConstrainingObs[higgsB, pt, "Bins" -> #] &]]] &&
     StringQ[ObservableLabel[First[ConstrainingObs[oldB, First[pts], "Bins" -> None]], "TeX"]]]];
-report["... and the bounds of such a file name each edge as ConstrainingObs does",
+report["... and the bounds of such a likelihood name each edge as ConstrainingObs does",
   Module[{old = dropKeys[higgs], b},
     b = quiet[SingleOperatorBounds[old, {CHG, CHW}]];
     AllTrue[b, Function[r, AllTrue[{"Lower", "Upper"}, Function[s,

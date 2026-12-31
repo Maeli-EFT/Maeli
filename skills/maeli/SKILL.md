@@ -41,7 +41,7 @@ Get["Maeli/Maeli.m"];
 $MaeliVersion  (* the version, a string *)
 ```
 
-- **Version.** This file describes version 0.5.0 and later. The first lines of the load output name the
+- **Version.** This file describes the copy of Maeli that contains it. The first lines of the load output name the
   version.
 - **Reference pages.** With Maeli in Wolfram Applications (or a copy loaded with its full path), select a symbol and choose Find Selected Function in the Help menu (F1 on Windows and Linux). Choose MaeliHelp if several packages use the same name.
 - **Scripts.** Run with `WolframKernel -script file.wl` (on macOS
@@ -258,8 +258,8 @@ Flatten[{#["Interval"], #["EffScale"]}] & /@ Values[b]  (* {{-0.0124, 0.00574, 8
   allowed interval that contains zero; when none does (zero excluded, or zero in a gap between two allowed
   intervals), it is the outermost edges of the allowed intervals in that region, which then span an excluded
   gap. A deeper minimum behind a barrier is ignored: for `CHB` with today's Higgs data and the
-  quadratic terms the reference is 62.44, the global minimum on the line 60.66; with the
-  linear default the line has a single minimum, 62.44. `"Region" -> "Global"` counts from the global
+  quadratic terms the reference is 66.76, the global minimum on the line 64.94; with the
+  linear default the line has a single minimum, 66.76. `"Region" -> "Global"` counts from the global
   minimum and quotes the outermost edges. With `"Details" -> True`, `"Intervals"` lists every allowed interval under
   either choice. The default result is short: per coefficient `"Interval"`, `"EffScale"`
   (TeV, the weaker edge), `"Observables"` (lower, upper edge) and `"Status"` only when the bound is not plain.
@@ -268,7 +268,7 @@ Flatten[{#["Interval"], #["EffScale"]}] & /@ Values[b]  (* {{-0.0124, 0.00574, 8
   terms: `CeW[3, 3]` gives $[-5.23, 5.23]$, allowed only on $[-5.23, -1.97]$ and $[1.97, 5.23]$): quote the allowed
   set from `"Intervals"` (`"Details" -> True`). `"zero excluded"`: the quoted interval does not contain 0. `"domain edge"`:
   an edge is where a rule stops being real, not a limit from the data.
-- `#["Observables"]` (the lower and the upper edge; `#["Observable"]`, the weaker edge, in the rows of `"Details" ->
+- `#["Observables"]` (the lower and the upper edge, `None` at an end at infinity; `#["Observable"]`, the weaker edge, in the rows of `"Details" ->
   True`) names the observable whose $\chi^2$ rises most at the edge; `"RankBy" -> "Shift"` names the most sensitive one whatever the data. It is an attribution, not
   the result of a fit without that observable. It is the observable's label (a string that displays
   typeset in a notebook) and, for an observable of several bins, names the bin: a Higgs production-decay cell,
@@ -281,7 +281,7 @@ Flatten[{#["Interval"], #["EffScale"]}] & /@ Values[b]  (* {{-0.0124, 0.00574, 8
 max}]`, at $\Delta\chi^2 = 5.99$ by default (option `"DeltaChi2"`), each likelihood counted from its own
 reference minimum. With the default `"Region" -> "SM"` that is the lowest $\chi^2$ in the region connected to
 the SM point (where $\chi^2 \lt \chi^2_{\rm SM}$ + the largest `"DeltaChi2"`), as for the bounds: for `CHB`
-and `CHW` with today's Higgs data and the quadratic terms 60.49, while the global minimum, 59.34, is a second
+and `CHW` with today's Higgs data and the quadratic terms 64.90, while the global minimum, 63.52, is a second
 well behind a barrier (with the linear default the plane has a single minimum).
 `"Region" -> "Global"` counts from the global minimum in the plane; say which you used. `"Combine" -> True`
 adds the region of the sum. `DeltaChi2[...]` (same arguments) returns the reference minimum, the expression
@@ -348,7 +348,7 @@ limit /@ {0.5, 1., 2.}  (* {5.41, 10.6, 20.8} *)
 
 Bounding a parameter without a default value (a mass, which cannot be 0 in the rules) gives a lower limit, with
 the SM at infinite mass as the reference: $\Delta\chi^2$ (default 4) is counted from the lowest $\chi^2$ on the
-line above the limit, here 0.53 below the SM point near 20 TeV ($k = 1$), and the first edge of `"Interval"` is the edge
+line above the limit, here 0.54 below the SM point near 20 TeV ($k = 1$), and the first edge of `"Interval"` is the edge
 of the allowed range that reaches large $M$ (the second is `Infinity`; the model must vanish at the top of the search range
 `"MassRange"`, default `{250., 2.5*^19}` in the units of the parameter, else an ERROR). Quote the first edge only when no
 `"Status"` is given. `"below range"`: the allowed values reach the bottom of the search range and the first edge is that
@@ -435,7 +435,7 @@ edge[sc_, priors_] := Module[{lik, vs, F, last},
   vs = Append[SMInputShifts, CHD]; F = Chi2QuadraticForm[lik, vs]["Matrix"];
   last = UnitVector[Length[vs], Length[vs]];
   Sqrt[4 last . LinearSolve[F, last]]];
-Table[edge[sc, p], {sc, {"S0", "S1"}}, {p, {False, True}}]  (* {{0.01117, 0.001811}, {0.008649, 0.001536}} *)
+Table[edge[sc, p], {sc, {"S0", "S1"}}, {p, {False, True}}]  (* {{0.01117, 0.001567}, {0.008649, 0.001444}} *)
 ```
 
 Rows: scenarios S0, S1; columns: without and with the FCC-ee prior set.
@@ -446,13 +446,30 @@ minimizes over the inputs at every point of a function or a plane (`Chi2Function
 ```mathematica
 lik = AddPriors[BuildLikelihood["S1", GetObservables["Future", "ZandWpole_ee", {"Z_pole", "W_pole"},
     EWPOTheory -> "S1"], "ParametricSM" -> "Linear"], SMInputPriorsFCCee];
-Chi2Function[lik, {CHD}, {0.0015}, "Profile" -> "SMInputs"]  (* 3.816 *)
+Chi2Function[lik, {CHD}, {0.0015}, "Profile" -> "SMInputs"]  (* 4.318 *)
 ```
 
-`"Details" -> True` also returns the minimizing shifts. With the inputs fixed instead, the S1
-bound would be 0.00031 (57 TeV against 26 TeV): say which one a number is. Without `"ParametricSM"` the inputs
-are fixed at their central values. With it, `lik["Variables"]` contains the shifts too: to set "all
-coefficients to 1" use `Complement[lik["Variables"], SMInputShifts]`. $\alpha(m_Z^2)$ is the on-shell
+When only the coefficients matter, let the build integrate the inputs out: every function, `SingleOperatorBounds`
+and `BoundTable` included, then has them free, and the shifts are no longer variables.
+
+```mathematica
+lik = BuildLikelihood["S1", GetObservables["Future", "ZandWpole_ee", {"Z_pole", "W_pole"}, EWPOTheory -> "S1"],
+  "SMInputPriors" -> SMInputPriorsFCCee];
+SingleOperatorBounds[lik, {CHD}][CHD]["EffScale"]  (* 26.32 *)
+```
+
+Build all likelihoods that depend on the inputs with the same `"SMInputPriors"` before merging them.
+
+So there are three ways to treat the inputs, and a bound should say which one it uses:
+
+- **fixed** at their central values (the default, no option): here 0.00031, or 57 TeV;
+- **variables** of the likelihood, with `"ParametricSM" -> "Linear"` and priors from `AddPriors`: `lik["Variables"]` contains
+  the shifts too, so to set "all coefficients to 1" use `Complement[lik["Variables"], SMInputShifts]`. `SingleOperatorBounds`
+  holds them at zero; profile or marginalize them as above;
+- **integrated out**, with `"SMInputPriors"`: here 0.00144, or 26 TeV, the same as profiling.
+
+`Chi2Function[..., "Details" -> True]` returns the fitted shifts next to $\chi^2$ in the last two cases (in the second with
+`"Profile" -> "SMInputs"`). $\alpha(m_Z^2)$ is the on-shell
 coupling ($1/\alpha = 128.94$), not the $\overline{\rm MS}$ one. The bottom and charm masses are held at their
 own scale, $\bar m_b(\bar m_b)$ and $\bar m_c(\bar m_c)$, so $\alpha_s$ also enters the hadronic widths and
 ratios through their running to $m_Z$ (do not add this term yourself).

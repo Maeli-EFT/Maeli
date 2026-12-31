@@ -173,9 +173,9 @@ measurements (Current) and their HL-LHC projections (Future):
   observable takes one value per bin.
 - With `"EFTtruncation" -> "Quadratic"` some Higgs coefficients have a second
   allowed interval on their line. Two examples ($\Delta\chi^2 = 4$): $C_{dH}^{33}$ today has one at
-  $[-0.405, -0.384]$, an artifact of truncating the ratio
+  $[-0.405, -0.376]$, an artifact of truncating the ratio
   production $\times$ decay / width at second order; $C_{uH}^{22}$ at the
-  HL-LHC has one at $[0.102, 0.158]$, around the point where the $c\bar c$
+  HL-LHC has one at $[0.103, 0.158]$, around the point where the $c\bar c$
   amplitude is equal and opposite to the SM one, which the unexpanded ratio
   allows too. The default `"Region" -> "SM"` quotes the interval around zero.
 - The error of the high bin of the HL-LHC di-Higgs block is fitted so that the
@@ -390,6 +390,7 @@ Options (defaults in bold; `Options[BuildLikelihood]` lists them all):
 | `"ParallelInit"` | **`Hold[Null]`** | Held code run on each parallel kernel first (e.g. ``Hold[Needs["DsixTools`"]]``). |
 | `"Verbose"` | **`True`** | Print build progress. |
 | `"ParametricSM"` | **`False`**, `True`, `"Linear"`, `"Quadratic"`, `"Exact"` | Let the SM input parameters vary (see *SM input parameters and priors*). |
+| `"SMInputPriors"` | **`None`**, a prior set | Integrate the SM input parameters out with these priors (see *Integrating the inputs out*). |
 | `"SymbolicChi2"` | **`Automatic`**, `True`, `False` | Write the symbolic `lik["Chi2"]` and `lik["PullTable"]`: by default only below one million terms (see *Fast evaluation*). |
 
 A misspelled option name stops with an ERROR and suggests the closest
@@ -626,7 +627,7 @@ block. `"ThCorrMat"`
 belongs to the observable and always acts.
 
 **Projections of your own:** `"AsimovCentrals" -> True` sets the data
-to the SM prediction ($\chi^2 = 0$ at the SM); combine it with the error
+to the SM prediction ($\chi^2 = 0$ at the SM, unless a prior has a mean that is not zero); combine it with the error
 scales, e.g. `"StatErrScale" -> Sqrt[137./3000.], "SystErrScale" -> 0.5`.
 
 ## Pulls and diagnostics
@@ -672,8 +673,9 @@ moves away from it (it comes first only when every row improves). The same optio
 of `ConstrainingObs`, `SingleOperatorBounds` and `BoundTable` decides which
 observable they name (`ConstrainingObs` returns `{label, experiment}` from the
 first row of `EvalPullTable` under it; its label names a channel, and a
-kinematic range only with `"Bins" -> All`). On projections centered on the SM, with the reference at the SM point
-(the default), the three rank alike; on real data
+kinematic range only with `"Bins" -> All`). When every residual vanishes at the reference point, the three rank alike.
+This is the case for projections centered on the SM with the reference at the SM point (the default), but not
+with priors whose mean is not zero, in `AddPriors` or `"SMInputPriors"`. On real data
 `"DeltaChi2"` names what moves an edge, tensions included, and `"Shift"` the
 most sensitive measurement. The numbers are not rounded: `"Digits" -> 3`
 rounds them to three significant figures, for a printout.
@@ -738,7 +740,8 @@ Maeli and one that is not cannot be summed: build both with the same
 a different `"HiScale"` with a running function of your own (with Maeli's own
 running it is an ERROR; with `"BypassRGE" -> True` nothing is run and the scales
 are not compared), or a prior on one symbol in two inputs gives a WARNING;
-other options, such as the error scales, are not compared. A plane with `"Combine" -> True` (below)
+other options, such as the error scales, are not compared. Inputs built with
+`"SMInputPriors"` have a rule of their own (see *Integrating the inputs out*). A plane with `"Combine" -> True` (below)
 makes the same checks.
 
 ```mathematica
@@ -916,6 +919,16 @@ covariance.
 - `lik["Arrays"]` (or `Lookup[Normal[lik], "Arrays"]`) gives the arrays;
   `Lookup` does not take a likelihood itself.
 
+**Threads.** While Maeli builds, fits or plots likelihoods, Mathematica uses at most
+`$MaeliThreads` threads, by default 4 (or half the number of cores if that is
+less). This was the best choice in our tests: more threads gave no further
+gain, and on a busy computer they can slow Maeli down a lot. Set
+`$MaeliThreads = 1` when many kernels run at the same time, or
+`$MaeliThreads = Automatic` to remove the limit. Your own calculations are not
+affected: between calls of Maeli, Mathematica uses its own setting.
+`MaeliEvolve` and the other functions of the running, called directly, are not
+limited either.
+
 ## Bounds and planes
 
 **One coefficient at a time.** `SingleOperatorBounds` gives the interval of
@@ -951,7 +964,7 @@ BoundTable[{ewpo, top}, {CHD}, "Sides" -> "Both", "Quantity" -> "Coefficient"]
 The result gives for each coefficient its `"Interval"`,
 its `"EffScale"` (for a Wilson coefficient, the scale in TeV of the weaker edge;
 not for an SM-input shift or a model parameter), its `"Observables"` (with
-`"ConstrainingObs" -> True`, the observable that sets each edge) and, when the
+`"ConstrainingObs" -> True`, the observable named at each edge, see below) and, when the
 bound is not plain, its `"Status"` (the only key when there is no interval: `"no dependence"`,
 `"unbounded"`, `"failed"`): check
 it before reading the others. `"Details" -> True` gives detailed rows instead,
@@ -989,7 +1002,11 @@ scales (`"EffScale"`, `"EffScaleLower"`, `"EffScaleUpper"`), the reference minim
   `"numerical"`, `"domain edge"` (an edge is where a rule or a prediction
   stops being a real number, such as $\sqrt{1-s^2}$ at $s = 1$, before the
   $\chi^2$ reaches the level: not a limit from the data), or `"failed"` / `"unbounded"`.
-- `"Observables"` names the observable that sets each edge, with its bin
+- `"Observables"` names, for each edge, the observable (or the prior) whose
+  own row of the pull table ranks first there, by default the one whose
+  $\chi^2$ rises most. This is an attribution: because of correlations, the
+  data whose removal would weaken the bound most can be others. At an end at
+  infinity, as for a limit on a mass, the entry is `None`. The observable comes with its bin
   under `"Bins"` (see *Pulls and diagnostics*; `"ConstrainingObs" -> False`
   skips it). A coefficient that none of the
   likelihoods has is an ERROR unless `"AllowAbsent" -> True`.
@@ -1039,7 +1056,10 @@ the bounds on the other coefficients. Directions bounded more weakly than
 such a bound: one weak direction weakens every coefficient that has a part in
 it. The note printed by the function gives both. A direction weaker than about
 a millionth of the strongest scale is in effect unconstrained: its numbers are
-only orders of magnitude, and the note says how many there are. Other options: `"DeltaChi2"` (default 4), `"Fixed"`,
+only orders of magnitude, and the note says how many there are. Use this function,
+not the inverse of the matrix of `Chi2QuadraticForm` or `Chi2Hessian`, when weak
+directions matter: a matrix of machine numbers cannot hold very strong and very
+weak directions at once. Other options: `"DeltaChi2"` (default 4), `"Fixed"`,
 `"AllowAbsent"`.
 
 **Profiled variables.** With `"Profile"` the
@@ -1049,7 +1069,8 @@ them at 0 or at their `"Fixed"` values. `"Profile" -> "SMInputs"` names the
 SM-input shifts of the likelihood that are neither listed nor fixed; a list
 names variables, and may contain `"SMInputs"`. The likelihood needs
 `"ParametricSM" -> "Linear"` for the shifts, and priors (`AddPriors`) on those
-that the data leave free.
+that the data leave free. (To have the SM inputs profiled in every function,
+bounds included, build with `"SMInputPriors"`; see *Integrating the inputs out*.)
 
 ```mathematica
 (* a model in a coupling kp and a mass M on the FCC-ee pole data, the inputs
@@ -1088,7 +1109,8 @@ data nor a prior constrain is an ERROR, as is a profiled variable that is also l
 (`None`, `"SMInputs"` or a list); with `"Combine" -> True` the summed $\chi^2$
 is profiled once, so the entries must agree. `DeltaChi2` then has the key
 `"Profile"`. `SingleOperatorBounds` and `BoundTable` hold every other variable
-fixed by definition; for bounds with the others free use `HessianMarginalize`.
+fixed by definition; for bounds with the others free use `HessianMarginalize`,
+and for bounds with only the SM inputs free build with `"SMInputPriors"`.
 
 **Regions in a plane.** `DeltaChi2Plot` draws, for each likelihood, the
 region where $\chi^2 - \chi^2_{\min}$ is below `"DeltaChi2"` (default 5.99,
@@ -1151,6 +1173,9 @@ DeltaChi2[higgs, {CuH[3, 3], CHbox}]  (* "Minimum", "Chi2Min", "DeltaChi2", ... 
   polynomial, is searched on a grid followed by local searches
   (`"Method" -> "grid and local search"`), with a NOTE. `"Minimum" -> "SM"` or a number skips
   the search.
+- `"Logo" -> True` puts the Maeli logo in the lower right corner of the frame;
+  give another corner as `{Left, Top}`, or the position of its lower left corner as
+  `Scaled[{x, y}]`, from `{0, 0}` to `{1, 1}` across the frame. It is off by default.
 - Other options: `"Filling"`, `"BestFit"`, `"SMPoint"`, `PlotStyle`,
   `PlotLegends`, `PlotPoints`, `ScalingFunctions` and every option of
   `Graphics`. Labels such as `CuH[3,3]` become $C_{uH}^{33}$, set by
@@ -1233,7 +1258,7 @@ are provided, as associations of fractional one-sigma errors:
 | Set | Content |
 |---|---|
 | `SMInputPriorsPDG2025` | today's uncertainties: $m_Z$ 2.0 MeV, $m_t$ 610 MeV, $m_H$ 110 MeV, $\alpha_s$ 0.0009, $\alpha(m_Z^2)$ $1.1\times10^{-4}$ relative |
-| `SMInputPriorsFCCee` | $m_Z$ 0.1 MeV, $m_t$ 250 MeV, $m_H$ 3.95 MeV, $\alpha_s$ 0.0001, $\alpha(m_Z^2)$ $3\times10^{-5}$ relative |
+| `SMInputPriorsFCCee` | $m_Z$ 0.1 MeV, $m_t$ 250 MeV, $m_H$ 3.95 MeV, $\alpha_s$ 0.0001, $\alpha(m_Z^2)$ $10^{-5}$ relative |
 
 The future set holds only determinations that are
 **not** blocks of the data tree, so adding it never counts a measurement twice: $m_Z$ from the
@@ -1242,8 +1267,9 @@ $\alpha_s$ and $\alpha(m_Z^2)$ from lattice QCD. The FCC-ee threshold scan
 and the on-peak determination of $\alpha(m_Z^2)$ are blocks
 (`FCCee_tt_threshold`, `Zpole_Rel_angular_ratios`), not priors. The $m_t$,
 $\alpha_s$ and $\alpha(m_Z^2)$ entries are benchmarks: 250 MeV is the theory
-part of the HL-LHC projection for the pole mass (0.5 GeV in total), and
-$10^{-4}$ rounds down the long-term lattice projection for $\alpha_s$ (0.1%);
+part of the HL-LHC projection for the pole mass (0.5 GeV in total),
+$10^{-4}$ rounds down the long-term lattice projection for $\alpha_s$ (0.1%),
+and $10^{-5}$ is the optimistic lattice target for $\alpha(m_Z^2)$;
 sources and alternatives are in `docs/DataSources.md`.
 
 The current pole data contain no $m_Z$ measurement: the eight LEP lineshape
@@ -1259,7 +1285,7 @@ You can use your own numbers, or change a set:
 mine = <|SMP["dMZ"] -> 0.0001/91.188, SMP["dmt"] -> 0.050/172.56|>;
 likP = AddPriors[lik, mine];
 (* a set with one entry replaced, and with one entry left out *)
-likP = AddPriors[lik, Append[SMInputPriorsFCCee, SMP["dalphaMZ"] -> 0.00001]];
+likP = AddPriors[lik, Append[SMInputPriorsFCCee, SMP["dalphaMZ"] -> 0.00003]];
 likP = AddPriors[lik, KeyDrop[SMInputPriorsFCCee, SMP["dmt"]]];
 ```
 
@@ -1283,9 +1309,58 @@ likPS = AddPriors[lik, Join[Normal[KeyDrop[SMInputPriorsFCCee, SMP["dmt"]]],
 
 The PS-mass prior replaces the pole-mass entry of `SMInputPriorsFCCee` (the
 `KeyDrop` above); added to it, the top mass would be constrained twice. Such a
-prior is not available for a likelihood with a symbolic high scale.
+prior cannot be added with `AddPriors` to a likelihood with a symbolic high scale;
+in `"SMInputPriors"` (below) it can be used there too.
 On a likelihood built with `"Model"` it may hold SM
 input shifts and other variables, but not a parameter of the model.
+
+### Integrating the inputs out
+
+When the inputs are not what you want to study, let the build remove them:
+`"SMInputPriors"` takes a prior set (or rules of the same form as for
+`AddPriors`, combinations included) and integrates the inputs out.
+
+```mathematica
+pole = GetObservables["Future", "ZandWpole_ee", EWPOTheory -> "S1"];
+held = BuildLikelihood["inputs held", pole];
+free = BuildLikelihood["inputs free", pole,
+  "SMInputPriors" -> SMInputPriorsFCCee];
+SingleOperatorBounds[{held, free}, {CHD}]
+(* effective scale 56.8 TeV with the inputs held, 26.3 TeV with them free *)
+```
+
+The result depends on the Wilson coefficients only, and every function treats
+it as any other likelihood: bounds, tables, planes, models, running and flavor
+symmetries all include the uncertainty from the inputs, with no extra option.
+
+- **What is computed.** The predictions are linear in the shifts, so the
+  minimum of $\chi^2$ over them has a closed form: the covariance $\Sigma$ of
+  the data becomes $\Sigma + S P S^T$, with $S$ the response of the
+  predictions to the inputs and $P$ the covariance of the priors. A prior with
+  a mean $\mu$ also shifts the predictions by $S\mu$. The result is exact,
+  also with `"EFTtruncation" -> "Quadratic"`, and equals
+  `"ParametricSM" -> "Linear"` with `AddPriors` and `"Profile" -> "SMInputs"`.
+- **Priors.** Every input that the data depend on needs one, which prevents an
+  input from being left free by accident. A wide prior (`sigma = 1`) leaves an
+  input to the data.
+- **Merging.** Build every likelihood that depends on the inputs with the same
+  `"SMInputPriors"`. `MergeLikelihoods` then recomputes the joint covariance,
+  so the priors count once and the order does not matter. Likelihoods that do
+  not depend on the inputs (`Higgs_LHC`, `Top_LHC`) merge with or without the
+  option; anything else is an ERROR. `"Combine" -> True` in a plane adds
+  $\chi^2$ functions and so takes only one likelihood that depends on the
+  inputs: merge them first.
+- **The fitted inputs.** `Chi2Function[free, {CHD}, {0.0015}, "Details" -> True]`
+  also returns the values of the shifts at the minimum.
+- **Pull rows** contain the uncertainty from the inputs on each observable
+  alone. The inputs also correlate the observables, which acts in $\chi^2$
+  only, so the rows do not add up to it. Data that fix an input can tighten a
+  bound a lot without being named at its edge: the threshold scan (below) has
+  no Wilson coefficients and its row does not change, but adding it to the
+  example above raises the scale from 26.3 to 46.2 TeV.
+
+The shifts are no longer variables, so they cannot be listed, fixed or given
+another prior. To fit or scan them, keep them with `"ParametricSM"`.
 
 ### The top-threshold scan
 
@@ -1295,8 +1370,8 @@ stored as a joint measurement of $m_t$ and $\alpha_s(m_Z)$ with their
 correlation (errors 25 MeV and $5\times10^{-4}$, correlation 0.97; 6.4 MeV
 on the mass at fixed $\alpha_s$).
 
-- It has no Wilson coefficients and acts only with `"ParametricSM"`;
-  without it the block contributes nothing.
+- It has no Wilson coefficients and acts only with `"ParametricSM"` or
+  `"SMInputPriors"`; without them the block contributes nothing.
 - There is one block per theory scenario (`EWPOTheory`), with a 25 MeV
   theory error on the mass in S0 and S1.
 - The mass is the pole mass **defined** by the fixed-order relation to the
@@ -1328,7 +1403,7 @@ sigma[AddPriors[build[Join[pole, thr]], SMInputPriorsFCCee]][[2]]  (* 0.0055 *)
 ```
 
 These numbers are for the scenario without theory errors (S3). In the
-default scenario S1 the last two become 81 MeV and 25 MeV.
+default scenario S1 the last two become 68 MeV and 24 MeV.
 
 ## RGE running
 

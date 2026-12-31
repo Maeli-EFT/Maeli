@@ -1,6 +1,6 @@
 (* Generated file (do not edit by hand).
    References: HL-LHC projections (3 ab^-1) of the measurements of
-     ATLAS-CONF-2025-006 (140 fb^-1): ATLAS_muHiggs_3000ifb;
+     arXiv:2608.07332 (140 fb^-1): ATLAS_muHiggs_3000ifb;
      arXiv:2602.18611 (CMS-HIG-21-018, 138 fb^-1): CMS_muHiggs_3000ifb.
    SMEFT theory: our own calculation (linear and quadratic terms). *)
 If[!ValueQ[DatasetSingletons], DatasetSingletons = {}];

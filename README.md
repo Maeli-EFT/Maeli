@@ -29,8 +29,9 @@ and the Mainz basis.
 [docs/DataSources.md](docs/DataSources.md) lists the source of every number,
 dataset by dataset, and says where a number is our own calculation or choice.
 The physics notes, [docs/PhysicsNotes.pdf](docs/PhysicsNotes.pdf), describe
-how the predictions and the experimental inputs of the $e^+e^-$ blocks above
-the Z pole, the top and the Higgs blocks are obtained, their uncertainties and the checks made.
+how the predictions and the experimental inputs of the pole observables, the
+$e^+e^-$ blocks above the Z pole, the top and the Higgs blocks are obtained,
+their uncertainties and the checks made.
 
 ## Requirements
 
@@ -151,7 +152,7 @@ wolframscript -file tests/regression.wl
 /Applications/Wolfram.app/Contents/MacOS/WolframKernel -script tests/regression.wl
 ```
 
-The eleven files in `tests/`:
+The twelve files in `tests/`:
 
 | File | Checks |
 |---|---|
@@ -165,6 +166,7 @@ The eleven files in `tests/`:
 | `test_labels.wl` | the labels of the observables |
 | `test_help.wl` | the registration of the help pages when Maeli loads |
 | `test_hessian.wl` | `HessianMarginalize` and priors on combinations |
+| `test_sminputs.wl` | the SM inputs integrated out (`"SMInputPriors"`) |
 | `test_wcxf.wl` | `FromWCxf` and `ToWCxf`: coefficient values in the WCxf convention |
 
 Each prints PASS/FAIL per check and exits with code 1 on any failure; a file
@@ -178,6 +180,40 @@ documentation as an issue at
 [github.com/Maeli-EFT/Maeli/issues](https://github.com/Maeli-EFT/Maeli/issues),
 with the Maeli version (`$MaeliVersion`), the Mathematica version, the
 operating system and the lines that show the problem.
+
+## New in 0.6.0
+
+**Data and priors**
+
+- The ATLAS Higgs signal strengths are those of the published combination,
+  arXiv:2608.07332, instead of the earlier conference note. With the default
+  options, the bounds from today's Higgs data on one coefficient at a time
+  change by -13% to +6%. Some intervals now exclude zero slightly, mainly
+  because ATLAS measures lower rates for Higgs production with a top-quark pair.
+- The prior on the electromagnetic coupling at the Z mass in
+  `SMInputPriorsFCCee` is now 0.00001 (relative) instead of 0.00003.
+
+**New**
+
+- The option `"SMInputPriors"` of `BuildLikelihood` integrates the SM input
+  parameters out. Every bound, table and plane then includes their uncertainty.
+- The physics notes have a chapter on the observables at the Z and W poles.
+- The option `"Logo"` of `DeltaChi2Plot` puts the Maeli logo in a corner.
+- Mathematica uses at most `$MaeliThreads` threads in Maeli, 4 by default. More
+  gave no gain, and could slow Maeli down a lot on a busy computer.
+- Figures of models whose high scale depends on a mass are drawn three to four
+  times faster.
+
+**Changed**
+
+- `SingleOperatorBounds` gives `None`, no longer `Missing["NoBound"]`, as the
+  observable at an end at infinity.
+- `DeltaChi2` and `DeltaChi2Plot` with the option `"Region" -> "Global"`, which
+  is not the default, could give a wrong minimum, or none, in planes with a
+  direction that the data hardly constrain. The default was not affected.
+
+A likelihood saved with an earlier version keeps the data it was built with.
+Build it again to use the new data.
 
 ## New in 0.5.5
 

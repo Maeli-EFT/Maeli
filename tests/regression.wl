@@ -77,25 +77,25 @@ reference = {
   {"DatasetLEP", {"PertOrder" -> "LO", "SMPredictions" -> "OrderMatched"}, 20.1229657943963, 590946.5658971209, 41},
   {"DatasetFCCee1", {"PertOrder" -> "LO", "SMPredictions" -> "OrderMatched"}, 0., 3.989477293052182*^8, 41},
   (* Higgs signal strengths (HiggsMu_SS), and with the di-Higgs blocks (HiggsLHC) *)
-  {"HiggsMu_SS", {}, 63.727454540328324, 4.1987402782625234*^8, 69},
-  {"HiggsMu_SS", {"EFTtruncation" -> "Linear"}, 63.727454540328324, 723653.3837252209, 53},
-  {"HiggsLHC_Current", {}, 63.79384458182211, 4.213430744071549*^8, 70},
-  {"HiggsLHC_Future", {}, 0., 5.089640704019579*^9, 70},
-  {"HiggsLHC_Current", {"EFTtruncation" -> "Linear"}, 63.7938445818221, 725115.2694082649, 54},
-  {"HiggsLHC_Future", {"EFTtruncation" -> "Linear"}, 0., 7.429674799992446*^6, 54},
+  {"HiggsMu_SS", {}, 67.88362139551978, 4.172620848081086*^8, 69},
+  {"HiggsMu_SS", {"EFTtruncation" -> "Linear"}, 67.88362139551978, 712747.5009100083, 53},
+  {"HiggsLHC_Current", {}, 67.95001143701356, 4.187311313890112*^8, 70},
+  {"HiggsLHC_Future", {}, 0., 5.063347079434038*^9, 70},
+  {"HiggsLHC_Current", {"EFTtruncation" -> "Linear"}, 67.95001143701356, 714209.3865930523, 54},
+  {"HiggsLHC_Future", {"EFTtruncation" -> "Linear"}, 0., 7.383303284035533*^6, 54},
   {"DatasetLEP_Legacy", {"EWPOSMSet" -> "Legacy"}, 20.402747279685695, 645557.0967567464, 196},
   (* FCC-ee scenario S0, all-conservative theory errors *)
   {"DatasetFCCee0", {"PertOrder" -> "NLO"}, 0., 1.0254451151153463*^8, 196},
   {"DatasetFCCee0", {"PertOrder" -> "LO"}, 0., 9.246046116006611*^7, 41},
-  (* FCC-ee with the older theory errors of FCCeeThErr2025 *)
+  (* FCC-ee with the theory errors of FCCeeThErr2025 *)
   {"DatasetFCCee1", {"DataOverrides" -> FCCeeThErr2025}, 0., 3.315238524228576*^8, 196},
   (* Top_LHC tt + 4top with Higgs_LHC *)
-  {"PublicLHC_Current", {"PertOrder" -> "NLO", "SMPredictions" -> "Best"}, 71.16587005777532, 4.224169786971421*^8, 111},
-  {"PublicLHC_Current", {"PertOrder" -> "NLO", "SMPredictions" -> "OrderMatched"}, 153.45936188108502, 4.224177966873848*^8, 111},
-  {"PublicLHC_Future", {"PertOrder" -> "NLO", "SMPredictions" -> "Best"}, 0., 5.090922947946355*^9, 111},
-  {"PublicLHC_Future", {"PertOrder" -> "NLO", "SMPredictions" -> "OrderMatched"}, 156.79853786960498, 5.0909204121956005*^9, 111},
-  {"PublicLHC_Current", {"PertOrder" -> "NLO", "SMPredictions" -> "Best", "EFTtruncation" -> "Linear"}, 71.16587005777532, 725914.2999988929, 77},
-  {"PublicLHC_Future", {"PertOrder" -> "NLO", "SMPredictions" -> "Best", "EFTtruncation" -> "Linear"}, 0., 7.430559678589847*^6, 77},
+  {"PublicLHC_Current", {"PertOrder" -> "NLO", "SMPredictions" -> "Best"}, 75.32203691296678, 4.1980503567899835*^8, 111},
+  {"PublicLHC_Current", {"PertOrder" -> "NLO", "SMPredictions" -> "OrderMatched"}, 157.61552873627647, 4.198058536692412*^8, 111},
+  {"PublicLHC_Future", {"PertOrder" -> "NLO", "SMPredictions" -> "Best"}, 0., 5.064629323360815*^9, 111},
+  {"PublicLHC_Future", {"PertOrder" -> "NLO", "SMPredictions" -> "OrderMatched"}, 156.79853786960498, 5.064626787610062*^9, 111},
+  {"PublicLHC_Current", {"PertOrder" -> "NLO", "SMPredictions" -> "Best", "EFTtruncation" -> "Linear"}, 75.32203691296678, 715008.4171836805, 77},
+  {"PublicLHC_Future", {"PertOrder" -> "NLO", "SMPredictions" -> "Best", "EFTtruncation" -> "Linear"}, 0., 7.384188162632936*^6, 77},
   (* FCC-ee top threshold scan: a measurement of (m_t^pole, alpha_s), no WCs.
      Without ParametricSM it is inert; with it the two variables are the input shifts. *)
   {"TTbarThreshold_S0", {}, 0., 0., 0},

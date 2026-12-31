@@ -7,7 +7,7 @@
    Exit code 1 on any FAIL.
 
    GetObservables must return EXACTLY what a direct selection by the keys
-   of the blocks returns (the legacy selections defined below; same
+   of the blocks returns (the direct selections defined below; same
    blocks, same order) for every era / class / subclass / block /
    observable and all four future pole scenarios, except one intended
    difference, tested explicitly:
@@ -39,16 +39,15 @@ scen = <|"FCCee0" -> {"FCCee", "S0"}, "FCCee1" -> {"FCCee", "S1"}, "FCCee2" -> {
          "FCCee3" -> {"FCCee", "S3"}|>;
 opts[s_] := Sequence[Collider -> scen[s][[1]], EWPOTheory -> scen[s][[2]]];
 new[args__, s_String] := run[GetObservables[args, opts[s]]][[1]];
-(* the selections of the older selectors, which were removed, written out here: the reference of the equivalence
-   checks below *)
+(* the direct selections by the keys of the blocks, written out here: the reference of the equivalence checks below *)
 toL[x_String] := {x}; toL[x_List] := x;
-legacyAll[era_, s_] := Select[unfilteredBlocks[], MemberQ[toL[era], #["Era"]] && scenarioOK[#, s] &];
-legacyClass[era_, c_, s_] := Select[unfilteredBlocks[], MemberQ[toL[era], #["Era"]] && MemberQ[toL[c], #["Class"]] && scenarioOK[#, s] &];
-legacySub[era_, c_, sub_, s_] := Select[unfilteredBlocks[],
+directAll[era_, s_] := Select[unfilteredBlocks[], MemberQ[toL[era], #["Era"]] && scenarioOK[#, s] &];
+directClass[era_, c_, s_] := Select[unfilteredBlocks[], MemberQ[toL[era], #["Era"]] && MemberQ[toL[c], #["Class"]] && scenarioOK[#, s] &];
+directSub[era_, c_, sub_, s_] := Select[unfilteredBlocks[],
   MemberQ[toL[era], #["Era"]] && MemberQ[toL[c], #["Class"]] && MemberQ[toL[sub], #["Subclass"]] && scenarioOK[#, s] &];
-legacyBlock[name_String] := SelectFirst[unfilteredBlocks[], #["Name"] === name &, Missing["NotFound"]];
-legacyIsoAll[o_] := isolatedBlock[#, o] & /@ Select[unfilteredBlocks[], MemberQ[#["Observables"], o] &];
-legacyIso[era_, o_, s_] := Select[legacyIsoAll[o], MemberQ[toL[era], #["Era"]] && scenarioOK[#, s] &];
+directBlock[name_String] := SelectFirst[unfilteredBlocks[], #["Name"] === name &, Missing["NotFound"]];
+directIsoAll[o_] := isolatedBlock[#, o] & /@ Select[unfilteredBlocks[], MemberQ[#["Observables"], o] &];
+directIso[era_, o_, s_] := Select[directIsoAll[o], MemberQ[toL[era], #["Era"]] && scenarioOK[#, s] &];
 
 all = unfilteredBlocks[];
 (* A copy with development-only data also holds classes that this release does not
@@ -65,20 +64,20 @@ skipped = 0;
 SetAttributes[devOnly, HoldAll];
 devOnly[expr_] := If[dev, expr, skipped++];
 mixedQ[b_, sub_] := b["Subclass"] =!= sub && MemberQ[Lookup[b, "Subclasses", {}], sub];
-(* legacy result adjusted by the intended difference, in registry order *)
+(* the direct selection adjusted by the intended difference, in registry order *)
 expected[old_, extraQ_, s_] := Select[all, MemberQ[old, #] || extraQ[#] &];
 
 nExtra = 0; nMissing = 0;
 $verbose = False;
 Do[
-  Module[{oldE = legacyAll[era, s], newE = new[era, s]},
+  Module[{oldE = directAll[era, s], newE = new[era, s]},
     report["era " <> era <> " " <> s, newE === expected[oldE, False &, s]];
     nMissing += Length[Complement[oldE, newE]];
     Do[
-      Module[{oldC = legacyClass[era, c, s], newC = new[era, c, s]},
+      Module[{oldC = directClass[era, c, s], newC = new[era, c, s]},
         report["class " <> era <> "/" <> c <> " " <> s, newC === expected[oldC, False &, s]];
         Do[
-          Module[{oldS = legacySub[era, c, sub, s], newS = new[era, c, sub, s],
+          Module[{oldS = directSub[era, c, sub, s], newS = new[era, c, sub, s],
                   extraQ = (#["Era"] === era && #["Class"] === c && mixedQ[#, sub] && scenarioOK[#, s]) &},
             nExtra += Length[Complement[newS, oldS]];
             report["subclass " <> era <> "/" <> c <> "/" <> sub <> " " <> s,
@@ -87,28 +86,28 @@ Do[
       {c, Union[#["Class"] & /@ all]}]],
   {era, {"Current", "Future"}}, {s, Keys[scen]}];
 $verbose = True;
-report["legacy equivalence: era / class / subclass selections (" <> ToString[count] <> " checks so far)", fails === 0];
+report["equivalence with the direct selections: era / class / subclass (" <> ToString[count] <> " checks so far)", fails === 0];
 devOnly[report["intended difference (a) occurs: mixed block added to WW/WZ", nExtra > 0, nExtra]];
-report["nothing missing against the legacy selection", nMissing === 0, nMissing];
+report["nothing missing against the direct selection", nMissing === 0, nMissing];
 
 (* block level: every block, with the options of its own scenario *)
 blockOK = AllTrue[DeleteDuplicatesBy[all, #["Name"] &],
   Function[b, Module[{s = If[KeyExistsQ[scen, b["Experiment"]], b["Experiment"], "FCCee1"]},
-    new[All, All, All, b["Name"], s] === {legacyBlock[b["Name"]]}]]];
-report["legacy equivalence: every block by name == the block of that name", blockOK];
+    new[All, All, All, b["Name"], s] === {directBlock[b["Name"]]}]]];
+report["equivalence with the direct selections: every block by name == the block of that name", blockOK];
 
-(* observable level vs the isolated blocks of the reference above (legacyIso) *)
+(* observable level vs the isolated blocks of the reference above (directIso) *)
 inTree = Union @@ (#["Observables"] & /@ all);
 isoFails = {};
 Do[
-  Module[{old = run[legacyIso[era, o, s]][[1]], got},
+  Module[{old = run[directIso[era, o, s]][[1]], got},
     got = new[era, All, All, All, o, s];
     If[got =!= old, AppendTo[isoFails, {era, o, s}]]],
   {era, {"Current", "Future"}}, {o, inTree}, {s, Keys[scen]}];
-report["legacy equivalence: observable level == the old isolation (" <>
+report["equivalence with the direct selections: observable level == the isolated blocks (" <>
   ToString[2 Length[inTree] Length[scen]] <> " calls)", isoFails === {}, Take[isoFails, UpTo[5]]];
-report["isolated blocks give the same chi2 as the old isolation",
-  Module[{a = run[GetObservables["Current", "ZandWpole_ee", All, All, "Rb"]][[1]], b = legacyIso["Current", "Rb", "FCCee1"]},
+report["isolated blocks give the same chi2 as those of the direct selection",
+  Module[{a = run[GetObservables["Current", "ZandWpole_ee", All, All, "Rb"]][[1]], b = directIso["Current", "Rb", "FCCee1"]},
     Block[{Print}, BuildLikelihood["a", a, "BuildPullTable" -> False]["Chi2"] ===
                    BuildLikelihood["b", b, "BuildPullTable" -> False]["Chi2"]]]];
 
@@ -142,7 +141,7 @@ report["subclass label mixed still works, no note", (#["Name"] & /@ r[[1]]) === 
 report["a Collider other than \"FCCee\" -> ERROR",
   stops[run[GetObservables["Future", Collider -> "CEPC"]], "the only value is \"FCCee\""]];
 report["Collider -> \"FCCee\" = the default", GetObservables["Future", Collider -> "FCCee"] === GetObservables["Future"]];
-report["defaults = legacy FCCee1 selection", GetObservables["Future"] === legacyAll["Future", "FCCee1"]];
+report["defaults = the direct selection of FCCee1", GetObservables["Future"] === directAll["Future", "FCCee1"]];
 
 (* errors *)
 report["unknown class -> ERROR + did you mean", stops[run[GetObservables["Current", "Top_LH"]], "did you mean \"Top_LHC\""]];
@@ -157,7 +156,7 @@ report["a scenario name other than S0..S3 -> ERROR naming S0..S3",
   AllTrue[{"Conservative", "Aggressive", "ExpOnly"},
     stops[run[GetObservables["Future", EWPOTheory -> #]], "\"S0\" (conservative"] &]];
 report["option typo -> ERROR", stops[run[GetObservables["Future", Colider -> "FCCee"]], "did you mean \"Collider\""]];
-report["legacy Scenario is not a GetObservables option -> ERROR", stops[run[GetObservables["Future", Scenario -> "FCCee2"]], "unknown option"]];
+report["Scenario is not an option of GetObservables -> ERROR", stops[run[GetObservables["Future", Scenario -> "FCCee2"]], "unknown option"]];
 report["no arguments -> usage ERROR", stops[run[GetObservables[]], "expected GetObservables"]];
 report["non-string level -> usage ERROR", stops[run[GetObservables["Current", 3]], "expected GetObservables"]];
 report["named block of another scenario -> ERROR naming the option",
@@ -204,14 +203,6 @@ report["repeated names count once (every level)",
 report["DatasetRegistry[\"LEP\"] == GetObservables[Current, ZandWpole_ee]", DatasetRegistry["LEP"] === GetObservables["Current", "ZandWpole_ee"]];
 report["the four future bundles == GetObservables[Future, ZandWpole_ee, EWPOTheory]",
   AllTrue[Keys[scen], DatasetRegistry[#] === GetObservables["Future", "ZandWpole_ee", opts[#]] &]];
-(* the removed selectors and presets: each an ERROR naming its GetObservables call *)
-report["the removed selectors and presets stop with an ERROR naming the replacement",
-  stops[run[ObservablesAll["Current"]], "GetObservables[era]"] && stops[run[ObservableClass["Current", "Top_LHC"]], "GetObservables[era, class]"] &&
-  stops[run[ObservableSubClass["Current", "Top_LHC", "tt"]], "GetObservables[era, class, subclass]"] &&
-  stops[run[ObservableBlock["Z1-LEP"]], "GetObservables[All, All, All, block]"] &&
-  stops[run[IsolateObservable["MW", "LEP"]], "\"Experiment\""] && stops[run[printObservables["Current"]], "PrintObservables"] &&
-  stops[run[DatasetLEP], "GetObservables[\"Current\", \"ZandWpole_ee\"]"] &&
-  stops[run[DatasetFCCee2], "EWPOTheory -> \"S2\""]];
 report["\"Experiment\": one experiment of an observable measured by several; an unknown name is an ERROR",
   (Lookup[run[GetObservables["Current", All, All, All, "AeLR", "Experiment" -> "SLD"]][[1]], "Experiment"]) === {"SLD"} &&
   (Lookup[run[GetObservables["Current", All, All, All, "AtauLR", "Experiment" -> {"SLD"}]][[1]], "Experiment"]) === {"SLD"} &&
@@ -249,7 +240,7 @@ report["SMPrediction errors: unknown observable, option or value; bad call",
 (* future scenarios are alternatives: one observable under several of them is refused *)
 bl[x_] := BuildLikelihood["t", x, "BuildPullTable" -> False, "Verbose" -> False];
 report["BuildLikelihood refuses one observable under several future scenarios",
-  stops[run[bl[legacyIsoAll["GamZ"]]], "more than one future scenario (GamZ: FCCee0"] &&
+  stops[run[bl[directIsoAll["GamZ"]]], "more than one future scenario (GamZ: FCCee0"] &&
   stops[run[bl[Join[DatasetRegistry["FCCee1"], DatasetRegistry["FCCee2"]]]], "18 observable(s)"]];
 report["... but allows one scenario, and Current data with one Future scenario, silently",
   With[{a = run[bl[DatasetRegistry["FCCee1"]]], b = run[bl[Join[DatasetRegistry["LEP"], DatasetRegistry["FCCee1"]]]]},
@@ -263,16 +254,14 @@ report["different observables under different scenarios build, with a NOTE",
         GetObservables["Future", "AbovePole_ee", "tt_threshold", EWPOTheory -> "S2"]]]]},
     MatchQ[r[[1]], _LikelihoodObject] && AnyTrue[printed[r, "NOTE"], StringContainsQ[#, "mixes future scenarios (FCCee0, FCCee2)"] &]]];
 report["the four scenario blocks of the top threshold scan cannot be built together",
-  stops[run[bl[legacyIsoAll["FCCee_tt_threshold"]]], "FCCee_tt_threshold: FCCee0, FCCee1, FCCee2, FCCee3"]];
+  stops[run[bl[directIsoAll["FCCee_tt_threshold"]]], "FCCee_tt_threshold: FCCee0, FCCee1, FCCee2, FCCee3"]];
 
 (* printers *)
 r = run[PrintObservables["Current", "Top_LHC", "tt"]];
 report["PrintObservables prints the selection, returns Null",
   r[[1]] === Null && AnyTrue[r[[2]], StringContainsQ[#, "Total blocks: 3"] &]];
 report["PrintObservables mirrors GetObservables errors", stops[run[PrintObservables["Current", "Top_LH"]], "did you mean"]];
-report["printDatasetSummary (removed) is an ERROR naming PrintDatasetSummary; PrintDatasetSummary prints",
-  With[{a = run[printDatasetSummary[]], b = run[PrintDatasetSummary[]]},
-    stops[a, "PrintDatasetSummary[]"] && b[[1]] =!= $Aborted && b[[2]] =!= {}]];
+report["PrintDatasetSummary prints", With[{b = run[PrintDatasetSummary[]]}, b[[1]] =!= $Aborted && b[[2]] =!= {}]];
 
 Print["\ntest_getobservables: ", count - fails, " PASS, ", fails, " FAIL",
       If[skipped > 0, ", " <> ToString[skipped] <> " skipped (they need data this release does not include)", ""]];

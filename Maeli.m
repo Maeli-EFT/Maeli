@@ -58,7 +58,7 @@
    ============================================================ *)
 
 (* The version of Maeli, printed in the load banner; equal to the version of CITATION.cff and of the User Guide. *)
-$MaeliVersion = "0.5.5";
+$MaeliVersion = "0.6.0";
 
 If[!ValueQ[loadEras],    loadEras    = {"Current", "Future"}];
 If[!ValueQ[loadClasses], loadClasses = All];
@@ -181,11 +181,9 @@ Module[{root, classDirs, sectionLoad, classFilter},
      which never clears prior state on re-load. Without this reset a
      second Get["Maeli.m"] in the same kernel doubles the
      singletons/groups counts. (BuildLikelihood deduplicates by block
-     name so chi^2 stays correct, but printDatasetSummary and the
-     load banner would show inflated numbers.) *)
+     name so chi^2 stays correct, but PrintDatasetSummary would show
+     inflated numbers.) *)
   ClearAll[BSMShiftTable, ObsRegistry, RegisterObs];
-  (* presets and prior sets of an older version loaded before in this session *)
-  Scan[ClearAll, Join[Names["Global`DatasetLEP*"], Names["Global`SMInputPriorsLEP*"]]];
   (* The optional parametric-SM layer (code/SMPredictions/) defines these;
      clear them, so that tables loaded earlier in the same kernel from an
      installation that has them cannot survive a load of one without. *)

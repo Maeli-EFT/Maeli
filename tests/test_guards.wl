@@ -54,7 +54,7 @@
   (15 to 21: see their comments.)
   22. Further inputs (run before 11): FlavorRules refuses a malformed component, a complex
       prediction makes Chi2Hessian an ERROR, the header of a build without pull rows names the per-bin mode, BoundTable
-      orders mass limits strongest first; in 11, a load over an older version clears its removed selectors.
+      orders mass limits strongest first.
    ============================================================ *)
 root = ParentDirectory[DirectoryName[$InputFileName]];
 SetDirectory[root];
@@ -292,7 +292,7 @@ map7 = {CeH[3, 3] -> 0.012, Cll[1, 1, 1, 1] -> xx, Ceu[1, 1, 1, 1] -> yy};
 c7 = cap[DeltaChi2[{bl["Higgs", hb7], bl["LEP2", lb7]}, {xx, -0.1, 0.1}, {yy, -0.1, 0.1}, "Model" -> map7]];
 report["flat plane with the option \"Model\": the Higgs likelihood has no dependence (Delta chi2 = 0)",
   okQ[c7] && c7[[1, 1]]["Status"] === "no dependence" && Abs[c7[[1, 1]]["Function"][0.07, -0.03]] < 10.^-12 &&
-    near[c7[[1, 1]]["Chi2Min"], 59.986589893392306, 10.^-10], If[okQ[c7], {c7[[1, 1]]["Status"], c7[[1, 1]]["Chi2Min"]}, c7[[2]]]];
+    near[c7[[1, 1]]["Chi2Min"], 63.66553889152458, 10.^-10], If[okQ[c7], {c7[[1, 1]]["Status"], c7[[1, 1]]["Chi2Min"]}, c7[[2]]]];
 Module[{f = FileNameJoin[{tmpDir, "data.wxf"}], ce},
   quiet[ExportLikelihood[li, f <> ".maeli-tmp"]]; quiet[ExportLikelihood[wz, f]];
   report["ExportLikelihood: a file named <target>.maeli-tmp is left alone", FileExistsQ[f <> ".maeli-tmp"] && FileExistsQ[f]];
@@ -670,6 +670,11 @@ report["bounds: a plain bound holds Interval, EffScale, Observables and no Statu
 report["bounds: the short entry agrees with the full row", AllTrue[Transpose[{Values[b15], d15}],
   #[[1]]["Interval"] === {#[[2]]["Lower"], #[[2]]["Upper"]} && #[[1]]["EffScale"] === #[[2]]["EffScale"] &&
   #[[1]]["Observables"] === {#[[2]]["ObservableLower"], #[[2]]["ObservableUpper"]} &]];
+m15 = quiet[BuildLikelihood["mass15", GetObservables["Current", "ZandWpole_ee"], "Model" -> {CHD -> -(1000/mM)^2/4}]];
+report["bounds: a limit on a mass names no observable at infinity: None in the short form, Missing[\"NoBound\"] in the full row",
+  With[{s = quiet[SingleOperatorBounds[m15, {mM}, "Details" -> False]][mM], f = First[quiet[SingleOperatorBounds[m15, {mM}, "Details" -> True]]]},
+   s["Interval"][[2]] === Infinity && s["Observables"] === {f["ObservableLower"], None} && StringQ[f["ObservableLower"]] &&
+   f["ObservableUpper"] === Missing["NoBound"]]];
 report["bounds: the full rows name the scales EffScale, EffScaleLower, EffScaleUpper",
   AllTrue[d15, SubsetQ[Keys[#], {"EffScale", "EffScaleLower", "EffScaleUpper"}] && !KeyExistsQ[#, "Scale"] &]];
 two15 = quiet[SingleOperatorBounds[{l15, l15}, {CHD}, "Details" -> False]];
@@ -737,9 +742,9 @@ report["EvalPullTable: sorted by DeltaChi2 (the default \"RankBy\"), unrounded; 
   OrderedQ[-e16[[All, Key["DeltaChi2"]]]] &&
   With[{r2 = First[quiet[EvalPullTable[h16, {CHG -> 0.01}, "Digits" -> 2]]], r = First[e16]},
     r2["Chi2"] == N[Round[r["Chi2"], 10.^(Floor[Log10[Abs[r["Chi2"]]]] - 1)]] && r2["Name"] === r["Name"]]];
-report["EvalPullTable, ConstrainingObs: a rounding step as third argument is an ERROR; \"Digits\" -> 0 is an ERROR",
-  errQ[cap[EvalPullTable[h16, {CHG -> 0.01}, 0.001]], "rounding step"] &&
-  errQ[cap[ConstrainingObs[h16, {CHG -> 0.01}, 0.001]], "rounding step"] &&
+report["EvalPullTable, ConstrainingObs: a number as third argument is an ERROR; \"Digits\" -> 0 is an ERROR",
+  errQ[cap[EvalPullTable[h16, {CHG -> 0.01}, 0.001]], "expected EvalPullTable[lik, point, opts]"] &&
+  errQ[cap[ConstrainingObs[h16, {CHG -> 0.01}, 0.001]], "expected ConstrainingObs[lik, point, opts]"] &&
   errQ[cap[EvalPullTable[h16, {CHG -> 0.01}, "Digits" -> 0]], "Digits"]];
 report["ConstrainingObs = the label and experiment of the first row, its bin named",
   quiet[ConstrainingObs[h16, {CHG -> 0.01}]] === {e16[[1, "Bin"]], e16[[1, "Experiment"]]}];
@@ -929,7 +934,7 @@ report["the first rule of a name wins, at the build and after a replay",
   Module[{b = bl["two", d20, "Overrides" -> {"MW" -> 0., "MW" -> 1.}]},
     b["Options"]["Overrides"] === {"MW" -> 0.} && near[Chi2Function[quiet[BuildPullTable[b, "Pulls" -> "bins"]], {CHD}, {.01}],
       Chi2Function[bl["one", d20, "Overrides" -> {"MW" -> 0.}], {CHD}, {.01}], 1.*^-12]]];
-(* a likelihood saved by an older version: a stored delayed rule that now depends on a free symbol *)
+(* stamps that hold a delayed rule, which now depends on a free symbol *)
 old20 = LikelihoodObject[MapAt[{"MW" :> b20 BSMShift["MW"]["Linear"]} &, First[lazy20], {Key["Options"], Key["Overrides"]}]];
 report["a stored delayed override that now depends on a symbol that is not a variable -> ERROR on replay",
   errQ[cap[BuildPullTable[old20]], "delayed override"] && okQ[cap[BuildPullTable[lazy20]]]];
@@ -1009,15 +1014,7 @@ c11 = cap[Get["Maeli.m"]]; (SetOptions[BuildLikelihood, "EFTtruncation" -> "Quad
 report["a load of fewer classes clears the stored pole bundles and display names of the earlier one", okQ[c11] &&
   !KeyExistsQ[DatasetRegistry, "LEP"] && !KeyExistsQ[ObsDisplayNames, "MW"] && KeyExistsQ[ObsRegistry, "CMS_muHiggs_138ifb"], c11[[2]]];
 loadClasses = All;
-(* a definition of a removed selector left by an older version in the session *)
-IsolateObservable[o_String, e_String] := {"an older version"};
-(* a preset and a prior set that this version does not have *)
-DatasetLEPolder = {1}; SMInputPriorsLEPolder = {SMP["dmt"] -> 0.1}; SMInputPriorsMine22 = {SMP["dmt"] -> 0.2};
 c11 = cap[Get["Maeli.m"]]; (SetOptions[BuildLikelihood, "EFTtruncation" -> "Quadratic"]; SetOptions[SingleOperatorBounds, "Details" -> True]);
-report["a load over an older version: its presets and prior sets are gone, a user's own list stays",
-  !ValueQ[DatasetLEPolder] && !ValueQ[SMInputPriorsLEPolder] && SMInputPriorsMine22 === {SMP["dmt"] -> 0.2}];
-report["a load over an older version: its definitions of the removed selectors are gone (the ERROR)",
-  errQ[cap[IsolateObservable["MW", "LEP"]], "was removed"]];
 report["control: a full load again restores them", okQ[c11] && Length[GetObservables["Current", "ZandWpole_ee"]] === 8 && KeyExistsQ[ObsDisplayNames, "MW"] &&
   Length[quiet[GetObservables["Current", All]]] === n11];
 
@@ -1025,6 +1022,35 @@ report["control: a full load again restores them", okQ[c11] && Length[GetObserva
 report["the header of a build: 1 coefficient, 2 coefficients",
   With[{h = Function[cs, cap[BuildLikelihood["hdr", GetObservables["Current", "ZandWpole_ee", "W_pole"], "Coefficients" -> cs]][[2]]]},
     AnyTrue[h[{CHD}], StringEndsQ[#, " 1 coefficient"] &] && AnyTrue[h[{CHD, CHWB}], StringEndsQ[#, " 2 coefficients"] &]]];
+
+(* ---- the number of threads: at most $MaeliThreads while a function of Maeli runs, the number of the session before and after ---- *)
+thr[] := "ParallelThreadNumber" /. ("ParallelOptions" /. SystemOptions["ParallelOptions"]);
+setThr[n_] := SetSystemOptions["ParallelOptions" -> {"ParallelThreadNumber" -> n}];
+thr0 = thr[]; def0 = $MaeliThreads; setThr[6];
+wBlocks = quiet[GetObservables["Current", "ZandWpole_ee", "W_pole"]];
+(* the number seen inside a build: the running function records it *)
+seenIn[] := (seen = None; quiet[BuildLikelihood["thr", wBlocks, "HiScale" -> 1000., "RGEFunc" -> Function[{c, lo, hi}, seen = thr[]; c]]]; seen);
+report["$MaeliThreads: the default is 4, or half the number of cores if that is less", def0 === Max[1, Min[4, Quotient[$ProcessorCount, 2]]]];
+report["$MaeliThreads: a build runs with at most that many threads, and the number of the session is back after it",
+  Table[Block[{$MaeliThreads = k}, {seenIn[], thr[]}], {k, {1, 3, 9, Automatic}}] === {{1, 6}, {3, 6}, {6, 6}, {6, 6}}];
+report["$MaeliThreads: the number is only lowered (1 in the session, as in a parallel kernel, stays 1)", (setThr[1]; {seenIn[], thr[]}) === {1, 1}]; setThr[6];
+report["$MaeliThreads: the number of the session is back after a running function that sets it, below and above the limit",
+  Table[setThr[k]; quiet[BuildLikelihood["thr", wBlocks, "HiScale" -> 1000., "RGEFunc" -> Function[{c, lo, hi}, setThr[7]; c]]]; thr[], {k, {1, 2, 4, 6}}] === {1, 2, 4, 6}]; setThr[6];
+report["$MaeliThreads: the number of the session is back after an ERROR and after an abort",
+  Block[{$MaeliThreads = 2},
+    errQ[cap[BuildLikelihood["thr", wBlocks, "PertOrder" -> "NNLO"]], "PertOrder"] && thr[] === 6 &&
+    CheckAbort[quiet[BuildLikelihood["thr", wBlocks, "HiScale" -> 1000., "RGEFunc" -> Function[{c, lo, hi}, Abort[]]]], "aborted"] === "aborted" && thr[] === 6]];
+report["$MaeliThreads: a value that is not a positive whole number or Automatic is an ERROR, also of the functions made before",
+  Module[{lw = quiet[BuildLikelihood["thr", wBlocks]], f}, f = Chi2Function[lw, {CHD}];
+    AllTrue[{0, 2.5, "four"}, Block[{$MaeliThreads = #}, errQ[cap[f[0.01]], "$MaeliThreads must be"] && errQ[cap[SingleOperatorBounds[lw, {CHD}]], "$MaeliThreads must be"]] &] &&
+    NumericQ[f[0.01]] && Head[Head[f[zz]]] === MaeliFunction]];
+report["$MaeliThreads: every function covered ends with an ERROR on a wrong call (no endless evaluation)",
+  AllTrue[{BuildLikelihood, BuildPullTable, MergeLikelihoods, AddPriors, Chi2Function, Chi2Gradient, Chi2Hessian, Chi2Slice, Chi2QuadraticForm,
+      HessianMarginalize, SingleOperatorBounds, BoundTable, DeltaChi2, DeltaChi2Plot, EvalPullTable, ConstrainingObs, ImposeFlavorSymmetry},
+    TimeConstrained[CheckAbort[quiet[#[1, 2, 3, 4, 5]], "aborted"], 20, "endless"] === "aborted" &] && thr[] === 6];
+report["$MaeliThreads: a load of Maeli keeps the value set before it",
+  Block[{$MaeliThreads = 2}, cap[Get["Maeli.m"]]; $MaeliThreads === 2]];
+setThr[thr0]; $MaeliThreads = def0;
 
 Print[];
 Print["test_guards: ", count - fails, " PASS, ", fails, " FAIL", If[skipped > 0, ", " <> ToString[skipped] <> " skipped", ""]];

@@ -461,7 +461,7 @@ ImposeFlavorSymmetry[lik_Association, sym_] := Module[
    chi2 = If[symbolicOn, arraysSymbolicChi2[newArr], Missing["NotBuilt"]];
    pulls = Which[
      symbolicOn && AssociationQ[src], arraysPullSymbolic[src, newPa["Rows"]],
-     (* a likelihood with a symbolic pull table only (no "PullArrays": a file of an older version):
+     (* a likelihood with a symbolic pull table only (no "PullArrays"):
         the map is substituted into its rows *)
      ! AssociationQ[newPa] && MatchQ[Lookup[lik, "PullTable", None], {{_, _, _, _} ..}],
        With[{d = Dispatch[info["Rules"]]}, MapAt[# /. d &, lik["PullTable"], {All, 3}]],
@@ -469,3 +469,4 @@ ImposeFlavorSymmetry[lik_Association, sym_] := Module[
    LikelihoodObject @ <|lik, "Chi2" -> chi2, "PullTable" -> pulls, "Variables" -> newArr["Variables"], "Arrays" -> newArr,
      If[KeyExistsQ[lik, "PullArrays"], "PullArrays" -> newPa, {}], "Options" -> flavorStampOptions[opts, fac]|>];
 ImposeFlavorSymmetry[x___] := flavorFail["ImposeFlavorSymmetry", "expected (likelihood, symmetry): a LikelihoodObject and a list of factors or the name of a preset."];
+If[DownValues[maeliThreadsFor] =!= {}, maeliThreadsFor[ImposeFlavorSymmetry]];   (* the number of threads: Functions.m *)

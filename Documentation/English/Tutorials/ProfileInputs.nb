@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     47640,       1167]
-NotebookOptionsPosition[     38128,        969]
-NotebookOutlinePosition[     40972,       1034]
-CellTagsIndexPosition[     40929,       1031]
+NotebookDataLength[     47608,       1166]
+NotebookOptionsPosition[     38097,        968]
+NotebookOutlinePosition[     40940,       1033]
+CellTagsIndexPosition[     40897,       1030]
 WindowTitle->Profiling Standard Model inputs
 WindowFrame->Normal*)
 
@@ -27,11 +27,11 @@ Cell[BoxData[GridBox[{
           TemplateBox[{12},
            "Spacer1"], Cell["MAELI HELP TECH NOTE", "PacletNameCell",
            TextAlignment->Center,ExpressionUUID->
-           "72e33be6-c67f-463e-97aa-c95029b2b0d0"], 
+           "dc9a19a0-bc44-49e6-83ba-3aa284b09e1f"], 
           TemplateBox[{8},
            "Spacer1"]}]],
          TextAlignment->Center,ExpressionUUID->
-         "d2e14b45-098d-4f79-af77-b17614493e5f"],
+         "138e8022-bdc3-43c8-bac7-6f6f654cfe2b"],
         Background->                  
           RGBColor[
           0.3843137254901961, 0.4627450980392157, 0.7019607843137254] ,
@@ -53,8 +53,8 @@ Cell[BoxData[GridBox[{
             AspectRatio->1,
             ImageSize->20,
             PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
-           "e8c3b1bd-4341-41d1-99f9-dd0c1a3c9e1f"]
-         }],ExpressionUUID->"4d23d6fd-681b-4414-b4b4-53eb0ac718bc"],
+           "805a0b6f-1e41-455d-a95c-1b037d035910"]
+         }],ExpressionUUID->"f40a2ea1-22b1-4587-a9ce-061e82ce2099"],
          StripOnInput->False],{
         "\"Maeli\"" :> 
          Documentation`HelpLookup["paclet:MaeliHelp/guide/Maeli"]},
@@ -63,7 +63,7 @@ Cell[BoxData[GridBox[{
         MenuStyle->"TutorialMoreAboutSection"],
        MouseAppearanceTag["LinkHand"]]],
       LineSpacing->{1.4, 0},ExpressionUUID->
-      "9e06457b-f2a5-4e53-8ce8-24f5f5dd459c"],
+      "ed016b64-251f-4cd0-80dd-a75eb9110c20"],
      "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
 \[ThickSpace]",
      Cell[BoxData[
@@ -79,8 +79,8 @@ Cell[BoxData[GridBox[{
             AspectRatio->1,
             ImageSize->20,
             PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
-           "dcbb5dc0-9392-4c16-96e6-a16b616bee67"]
-         }],ExpressionUUID->"386c30df-eba6-4b77-b57b-a2780998abd9"],
+           "37419d6d-7a71-42c7-a37a-7975f8f8d7b7"]
+         }],ExpressionUUID->"c94e1bbb-74e0-43ad-86b0-2737908491f9"],
          StripOnInput->False],{
         "\"Your first SMEFT fit\"" :> 
          Documentation`HelpLookup["paclet:MaeliHelp/tutorial/FirstFit"], 
@@ -94,7 +94,7 @@ Cell[BoxData[GridBox[{
         MenuStyle->"RelatedTutorialsSection"],
        MouseAppearanceTag["LinkHand"]]],
       LineSpacing->{1.4, 0},ExpressionUUID->
-      "9414d95c-de62-4700-b3bd-264b50da524c"],
+      "d8309a94-30a8-4a48-8f53-59c59ed7d1f3"],
      "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\
 \[ThickSpace]",
      Cell[BoxData[
@@ -110,8 +110,8 @@ Cell[BoxData[GridBox[{
             AspectRatio->1,
             ImageSize->20,
             PlotRange->{{-3, 4}, {-1, 1}}]],ExpressionUUID->
-           "b47f6643-fce3-48d7-994e-4846e4c0a498"]
-         }],ExpressionUUID->"0f8b2513-0dad-4daa-a4dd-b90ed2c1e4d2"],
+           "9ca20c01-e582-4e22-827e-18349b352f9c"]
+         }],ExpressionUUID->"aae87e15-dacf-4eec-a787-a0f32238ce2c"],
          StripOnInput->False],{
         "\"MaeliHelp/tutorial/ProfileInputs\"" :> None, 
          "\"Copy Wolfram Documentation Center URL\"" :> 
@@ -142,23 +142,23 @@ ProfileInputs.html"], StandardForm]], "Input", TextClipboardType ->
         MenuStyle->"URLMenu"],
        MouseAppearanceTag["LinkHand"]]],
       LineSpacing->{1.4, 0},ExpressionUUID->
-      "50272c6a-2980-4d98-ab69-843a871747b7"]
+      "49e77d31-2f56-4318-9372-d27ca785f159"]
     }], "AnchorBar",
      CacheGraphics->False,ExpressionUUID->
-     "048bbe02-2709-4d73-a433-3ae2437cba20"]}
+     "4ab51f58-98bb-456e-a19d-0e160b42121c"]}
   }]], "AnchorBarGrid",
- CellID->1,ExpressionUUID->"9fd01864-7adc-485d-a82e-296c383092e8"],
+ CellID->1,ExpressionUUID->"a981a484-d137-4a80-ba00-e92931fe17f3"],
 
 Cell[CellGroupData[{
 
 Cell["Profiling Standard Model inputs", "TechNoteTitle",
- CellID->890305,ExpressionUUID->"0f3e65bc-202a-4b82-8d83-b41cabc8e8ab"],
+ CellID->890306,ExpressionUUID->"f1bfa3b5-ab88-4f68-8f54-c105ec1b9067"],
 
 Cell[BoxData[GridBox[{
    {
     TemplateBox[{
       Cell["Fractional shifts"], 
-      "paclet:MaeliHelp/tutorial/ProfileInputs#890260", 
+      "paclet:MaeliHelp/tutorial/ProfileInputs#890261", 
       StyleBox[
        GraphicsBox[{
          Thickness[0.18], 
@@ -177,7 +177,7 @@ Cell[BoxData[GridBox[{
      BaseStyle->{"TutorialJumpBoxLink"}], 
     TemplateBox[{
       Cell["Check with the covariance"], 
-      "paclet:MaeliHelp/tutorial/ProfileInputs#890287", 
+      "paclet:MaeliHelp/tutorial/ProfileInputs#890288", 
       StyleBox[
        GraphicsBox[{
          Thickness[0.18], 
@@ -197,7 +197,7 @@ Cell[BoxData[GridBox[{
    {
     TemplateBox[{
       Cell["Build the Gaussian fit"], 
-      "paclet:MaeliHelp/tutorial/ProfileInputs#890267", 
+      "paclet:MaeliHelp/tutorial/ProfileInputs#890268", 
       StyleBox[
        GraphicsBox[{
          Thickness[0.18], 
@@ -216,7 +216,7 @@ Cell[BoxData[GridBox[{
      BaseStyle->{"TutorialJumpBoxLink"}], 
     TemplateBox[{
       Cell["Use the built-in tools"], 
-      "paclet:MaeliHelp/tutorial/ProfileInputs#890295", 
+      "paclet:MaeliHelp/tutorial/ProfileInputs#890296", 
       StyleBox[
        GraphicsBox[{
          Thickness[0.18], 
@@ -236,7 +236,7 @@ Cell[BoxData[GridBox[{
    {
     TemplateBox[{
       Cell["Profile the five inputs"], 
-      "paclet:MaeliHelp/tutorial/ProfileInputs#890278", 
+      "paclet:MaeliHelp/tutorial/ProfileInputs#890279", 
       StyleBox[
        GraphicsBox[{
          Thickness[0.18], 
@@ -253,49 +253,49 @@ Cell[BoxData[GridBox[{
        0.68 Inherited, StripOnInput -> False]},
      "GrayLinkWithIcon",
      BaseStyle->{"TutorialJumpBoxLink"}], ""}
-  }]], "TechNoteJumpBox",ExpressionUUID->"4f14735b-3fe1-4381-8c43-\
-1a66834e27ab"],
+  }]], "TechNoteJumpBox",ExpressionUUID->"9258fe75-6663-4e09-bc67-\
+781d38c04f1c"],
 
 Cell["\<\
 Estimate the FCC-ee sensitivity to CHD, first with the Standard Model inputs \
 fixed and then with them fitted (profiled). The example uses linear shifts, \
 the S1 pole projection and independent Gaussian priors on the inputs.\
 \>", "TechNoteText",
- CellID->890306,ExpressionUUID->"1e7f94bc-3f2a-4e73-8c77-5206e30a4dd9"],
+ CellID->890307,ExpressionUUID->"e6bb6909-3377-4330-b2c3-138c4fd0fe2f"],
 
 Cell["\<\
 Run the cells in order in a fresh kernel. The first cell loads Maeli; if \
 Maeli is not in your Applications folder, give Get the full path of your \
 Maeli.m instead.\
 \>", "TechNoteText",
- CellID->890307,ExpressionUUID->"b30a16a7-7a22-415d-98f4-4d4bb3b63327"],
+ CellID->890308,ExpressionUUID->"cd09b7f9-fe3d-4871-8dcb-b6da4f41395a"],
 
 Cell[BoxData[
  RowBox[{
   RowBox[{"<<", "\"\<Maeli/Maeli.m\>\""}], ";"}]], "Input",
- CellID->890308,ExpressionUUID->"e825b34c-c62b-4ac9-9fe3-30fed274b33b"],
+ CellID->890309,ExpressionUUID->"9ff83d58-4cf5-4fda-aad7-58ee6b905b33"],
 
 Cell[CellGroupData[{
 
 Cell["Fractional shifts", "TechNoteSection",
- CellID->890260,ExpressionUUID->"408d2197-6a03-4b4d-8124-b9ddba4886c1"],
+ CellID->890261,ExpressionUUID->"83940b94-1b93-4894-9da4-79df40c9462f"],
 
 Cell["\<\
 An input x varies as x = x\:2080(1 + \[Delta]x), with a dimensionless shift \
 \[Delta]x. A change of 10 MeV in the top mass is the shift 0.010/172.56. The \
 electromagnetic input is the on-shell coupling at the Z pole.\
 \>", "TechNoteText",
- CellID->890261,ExpressionUUID->"c9e63465-f2b0-4262-a766-88caad67f6c6"],
+ CellID->890262,ExpressionUUID->"30ae87ea-a66f-48ab-a767-2f3284ccb7b5"],
 
 Cell["List the five shifts and the widths of their FCC-ee priors.", \
 "TechNoteMathCaption",
- CellID->890262,ExpressionUUID->"303459e2-de7d-4c4a-bb3f-af29de73827f"],
+ CellID->890263,ExpressionUUID->"b59ab034-1bcb-41bd-9e7d-7780d8226ce6"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData["SMInputShifts"], "Input",
  CellLabel->"In[1]:=",
- CellID->890263,ExpressionUUID->"5e15cae6-18de-4321-a616-4ee7991326e3"],
+ CellID->890264,ExpressionUUID->"aadc42d6-bd7f-4971-9271-aa3d0e7d1e7b"],
 
 Cell[BoxData[
  RowBox[{"{", 
@@ -306,7 +306,7 @@ Cell[BoxData[
    RowBox[{"SMP", "[", "\<\"dalphas\"\>", "]"}], ",", 
    RowBox[{"SMP", "[", "\<\"dalphaMZ\"\>", "]"}]}], "}"}]], "Output",
  CellLabel->"Out[1]=",
- CellID->890264,ExpressionUUID->"787d65af-6718-4e34-b5f3-b6d6120e4839"]
+ CellID->890265,ExpressionUUID->"5f32b2cd-fbfc-4cbf-80a5-acff15fd3733"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -314,34 +314,34 @@ Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{"Values", "[", "SMInputPriorsFCCee", "]"}]], "Input",
  CellLabel->"In[2]:=",
- CellID->890265,ExpressionUUID->"0c4f0503-a0e7-4d0c-8080-7a1f84b7e56a"],
+ CellID->890266,ExpressionUUID->"b4128c4c-39b1-4fd4-b559-9418867fbe6b"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{
   "1.0966355222178356`*^-6", ",", "0.001448771441817339`", ",", 
    "0.00003154952076677316`", ",", "0.0008496176720475786`", ",", 
-   "0.00003`"}], "}"}]], "Output",
+   "0.00001`"}], "}"}]], "Output",
  CellLabel->"Out[2]=",
- CellID->890266,ExpressionUUID->"686db4c3-69ac-4bb2-9462-92f4af3425f7"]
+ CellID->890267,ExpressionUUID->"10d3baef-f908-4c20-831f-940a673b7616"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Build the Gaussian fit", "TechNoteSection",
- CellID->890267,ExpressionUUID->"cc781190-fb0a-45b5-83db-6dda42f5b9a3"],
+ CellID->890268,ExpressionUUID->"6fe99453-8646-426f-ab46-e49edf8cc65f"],
 
 Cell["\<\
 Hold every coefficient but CHD at zero, and add the priors on the inputs \
 once. The priors are separate from the pole measurements.\
 \>", "TechNoteText",
- CellID->890268,ExpressionUUID->"fa709df6-b986-4c25-9adb-eac86fcdcdd5"],
+ CellID->890269,ExpressionUUID->"82bfd7c7-5059-4a10-8433-7cbd662813ab"],
 
 Cell["\<\
 Use CHD as the first variable and the five shifts as the others.\
 \>", "TechNoteMathCaption",
- CellID->890269,ExpressionUUID->"71f24a59-9c42-46f9-92be-b349f4fdd4f1"],
+ CellID->890270,ExpressionUUID->"ab222f1b-886a-4407-b452-3649ff126499"],
 
 Cell[BoxData[
  RowBox[{
@@ -351,7 +351,7 @@ Cell[BoxData[
      RowBox[{"EWPOTheory", "\[Rule]", "\"\<S1\>\""}]}], "]"}]}], 
   ";"}]], "Input",
  CellLabel->"In[3]:=",
- CellID->890270,ExpressionUUID->"41822751-25a8-4b1c-bf5d-1c24c092df4f"],
+ CellID->890271,ExpressionUUID->"58dbf425-ece2-428d-9ff6-1590ec9c215f"],
 
 Cell[BoxData[
  RowBox[{
@@ -361,7 +361,7 @@ Cell[BoxData[
      RowBox[{"\"\<ParametricSM\>\"", "\[Rule]", "\"\<Linear\>\""}]}], "]"}]}],
    ";"}]], "Input",
  CellLabel->"In[4]:=",
- CellID->890271,ExpressionUUID->"5d46de42-a0f5-4e1e-a586-a5df2ec60d53"],
+ CellID->890272,ExpressionUUID->"a087fe6d-4a3d-4efc-bc31-2b1c6d6949b5"],
 
 Cell[BoxData[
  RowBox[{
@@ -369,7 +369,7 @@ Cell[BoxData[
    RowBox[{"AddPriors", "[", 
     RowBox[{"rawFit", ",", "SMInputPriorsFCCee"}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[5]:=",
- CellID->890272,ExpressionUUID->"a8ef1d64-c99e-463e-b8f1-9b98c4c200aa"],
+ CellID->890273,ExpressionUUID->"db1001c7-1112-441e-b102-5f4b84ccf6cf"],
 
 Cell[BoxData[
  RowBox[{
@@ -377,7 +377,7 @@ Cell[BoxData[
    RowBox[{"Prepend", "[", 
     RowBox[{"SMInputShifts", ",", "CHD"}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[6]:=",
- CellID->890273,ExpressionUUID->"de63e2d0-9cb2-412b-9716-e2a7dfa03841"],
+ CellID->890274,ExpressionUUID->"e96999e1-d30b-45b1-9a40-4e9fdc8ff8bc"],
 
 Cell[BoxData[
  RowBox[{
@@ -385,32 +385,32 @@ Cell[BoxData[
    RowBox[{"Chi2QuadraticForm", "[", 
     RowBox[{"lik", ",", "vars"}], "]"}]}], ";"}]], "Input",
  CellLabel->"In[7]:=",
- CellID->890274,ExpressionUUID->"3c8e7fbf-3cbe-4ce6-96b2-a265d9309a5f"],
+ CellID->890275,ExpressionUUID->"9de9f29c-2db2-43e3-8180-f9d3782574fa"],
 
 Cell[BoxData[
  RowBox[{
   RowBox[{"mat", "=", 
    RowBox[{"q", "[", "\"\<Matrix\>\"", "]"}]}], ";"}]], "Input",
  CellLabel->"In[8]:=",
- CellID->890275,ExpressionUUID->"ef4c8956-43fa-4aff-9a9f-a0a18786fa47"],
+ CellID->890276,ExpressionUUID->"890322b8-ef15-4b91-8181-e8222b1730ce"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{"PositiveDefiniteMatrixQ", "[", "mat", "]"}]], "Input",
  CellLabel->"In[9]:=",
- CellID->890276,ExpressionUUID->"9f499639-bd77-41de-9276-9f997b750004"],
+ CellID->890277,ExpressionUUID->"b4b2995d-666c-47b9-97b0-9407e86624b1"],
 
 Cell[BoxData["True"], "Output",
  CellLabel->"Out[9]=",
- CellID->890277,ExpressionUUID->"98854d82-1027-4aed-af15-ffeeb7c995ab"]
+ CellID->890278,ExpressionUUID->"2e48392f-5911-4438-a74d-bba554b6973f"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Profile the five inputs", "TechNoteSection",
- CellID->890278,ExpressionUUID->"e0497908-ed7a-483f-b169-6a877f1c19b5"],
+ CellID->890279,ExpressionUUID->"430d6c2b-efcb-4d73-98a0-771532cb5655"],
 
 Cell["\<\
 Write \[Chi]\.b2 = c + b\[CenterDot]x + x\[CenterDot]F\[CenterDot]x, so that \
@@ -419,12 +419,12 @@ for CHD is F\:2081\:2081. Fitting the inputs as well reduces it by v\:1d40B\
 \:207b\.b9v, where B is the block of F for the inputs and v the column that \
 couples them to CHD.\
 \>", "TechNoteText",
- CellID->890279,ExpressionUUID->"cbe171a6-e598-4bd4-afc4-f5ae7eb1d7ff"],
+ CellID->890280,ExpressionUUID->"d0d35ce0-2fcf-43ae-af59-787495268891"],
 
 Cell["\<\
 Compare the errors at one standard deviation and their ratio.\
 \>", "TechNoteMathCaption",
- CellID->890280,ExpressionUUID->"ce2b04b6-9550-4c87-9708-e6228b3cb885"],
+ CellID->890281,ExpressionUUID->"ef1cc268-7d1f-4179-b285-edf88c4fdf02"],
 
 Cell[BoxData[
  RowBox[{
@@ -434,7 +434,7 @@ Cell[BoxData[
      RowBox[{"2", ";;", "All"}], ",", "1"}], "\[RightDoubleBracket]"}]}], 
   ";"}]], "Input",
  CellLabel->"In[10]:=",
- CellID->890281,ExpressionUUID->"6cfefcb2-6394-4a20-9eb0-936189d3934c"],
+ CellID->890282,ExpressionUUID->"51dce624-f7a7-4832-8a6e-c3f668f679aa"],
 
 Cell[BoxData[
  RowBox[{
@@ -445,7 +445,7 @@ Cell[BoxData[
      RowBox[{"2", ";;", "All"}]}], "\[RightDoubleBracket]"}]}], 
   ";"}]], "Input",
  CellLabel->"In[11]:=",
- CellID->890282,ExpressionUUID->"b4160729-a8e9-475f-932a-fdd9833af06e"],
+ CellID->890283,ExpressionUUID->"bed845cb-7ca9-4ed7-90eb-34ff7ab903f0"],
 
 Cell[BoxData[
  RowBox[{
@@ -456,7 +456,7 @@ Cell[BoxData[
       RowBox[{"1", ",", "1"}], "\[RightDoubleBracket]"}]]]}], ";"}]], "Input",\
 
  CellLabel->"In[12]:=",
- CellID->890283,ExpressionUUID->"7910b4b9-d875-4478-a210-f252c8657747"],
+ CellID->890284,ExpressionUUID->"1dee5269-87d9-4d57-b1b7-c80fc3cc12cd"],
 
 Cell[BoxData[
  RowBox[{
@@ -470,7 +470,7 @@ Cell[BoxData[
        RowBox[{"LinearSolve", "[", 
         RowBox[{"nuisance", ",", "v"}], "]"}]}]}]]]}], ";"}]], "Input",
  CellLabel->"In[13]:=",
- CellID->890284,ExpressionUUID->"90292130-2d34-4f1d-a7f4-2e3d432eec6a"],
+ CellID->890285,ExpressionUUID->"bb8f2524-a46b-4bcf-bc7a-42c62d46455c"],
 
 Cell[CellGroupData[{
 
@@ -479,35 +479,35 @@ Cell[BoxData[
   RowBox[{"fixedError", ",", "profileError", ",", 
    FractionBox["profileError", "fixedError"]}], "}"}]], "Input",
  CellLabel->"In[14]:=",
- CellID->890285,ExpressionUUID->"bab74e40-5b69-4336-a18e-f8d60b3292f1"],
+ CellID->890286,ExpressionUUID->"baefedc2-92d4-4b81-8b3b-6f96e2b5895c"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{
-  "0.00015476316926713672`", ",", "0.0007678305925414139`", ",", 
-   "4.961326368394935`"}], "}"}]], "Output",
+  "0.00015476316926713672`", ",", "0.0007218380958959534`", ",", 
+   "4.664146510530478`"}], "}"}]], "Output",
  CellLabel->"Out[14]=",
- CellID->890286,ExpressionUUID->"73ab6375-b949-4147-8b6a-7bd3f20c5552"]
+ CellID->890287,ExpressionUUID->"23a5558a-9189-4786-a3c1-69c3aa1f5067"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Check with the covariance", "TechNoteSection",
- CellID->890287,ExpressionUUID->"4194d28f-462b-47c5-a239-d13fed9f7923"],
+ CellID->890288,ExpressionUUID->"607d8224-aaa9-49a7-aacd-540bf939357f"],
 
 Cell["\<\
 The inverse of the matrix F is the Gaussian covariance of the six variables, \
 so its first entry is the profiled variance of CHD. SingleOperatorBounds \
 would keep the inputs fixed.\
 \>", "TechNoteText",
- CellID->890288,ExpressionUUID->"19ea53d6-6df2-40f7-a58f-a3428e815a04"],
+ CellID->890289,ExpressionUUID->"6c3f7ccf-f169-4dff-aaf2-8742011a91f6"],
 
 Cell["\<\
 Compare the profiled variance with the covariance, and plot both parabolas: \
 blue with the inputs fixed, orange with them profiled.\
 \>", "TechNoteMathCaption",
- CellID->890289,ExpressionUUID->"d28ad5f9-879e-462a-9dd8-28fd7ac94c58"],
+ CellID->890290,ExpressionUUID->"d16412ae-7258-4d68-ac1d-45100cf7b6bc"],
 
 Cell[CellGroupData[{
 
@@ -520,14 +520,14 @@ Cell[BoxData[
      "Inverse"], "\[LeftDoubleBracket]", 
     RowBox[{"1", ",", "1"}], "\[RightDoubleBracket]"}]}], "}"}]], "Input",
  CellLabel->"In[15]:=",
- CellID->890290,ExpressionUUID->"3a67e107-e99c-4124-9ade-724b168b0780"],
+ CellID->890291,ExpressionUUID->"3d5c57c0-c43c-40ea-9200-1ecbd9022428"],
 
 Cell[BoxData[
  RowBox[{"{", 
-  RowBox[{"5.895638188424988`*^-7", ",", "5.895638188425012`*^-7"}], 
+  RowBox[{"5.210502366866956`*^-7", ",", "5.210502366866986`*^-7"}], 
   "}"}]], "Output",
  CellLabel->"Out[15]=",
- CellID->890291,ExpressionUUID->"5544fc0f-3d44-43df-8eae-f222315637ef"]
+ CellID->890292,ExpressionUUID->"2f15b12b-9ed0-4b50-90fb-c4a1bf19322d"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -554,7 +554,7 @@ Cell[BoxData[
      RowBox[{"\"\<CHD\>\"", ",", "\"\<\[CapitalDelta]\[Chi]\.b2\>\""}], 
      "}"}]}]}], "]"}]], "Input",
  CellLabel->"In[16]:=",
- CellID->890292,ExpressionUUID->"140940f8-bfdb-40af-a769-3b57bc132c67"],
+ CellID->890293,ExpressionUUID->"17ee0c9a-2914-4274-9c14-b5fb120967b7"],
 
 Cell[BoxData[
  GraphicsBox[{{{}, {}, 
@@ -631,92 +631,91 @@ a1168P9//R8+AWk9
     TagBox[
      {RGBColor[0.95, 0.627, 0.1425], AbsoluteThickness[2], Opacity[1.], 
       LineBox[CompressedData["
-1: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
-7OD/+fl/AIpoQY8=
+1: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
        "]]},
      Annotation[#, "Charting`Private`Tag#2"]& ]}, {}},
   AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
@@ -763,17 +762,17 @@ VqxueNVtn8K2Sl8WkSy2hQekVWUZraxYv/RWtHPCDup7OVz8+9ixpUzfK3b6
      Scaled[0.02]}, {0, 0}},
   Ticks->{Automatic, Automatic}]], "Output",
  CellLabel->"Out[16]=",
- CellID->890293,ExpressionUUID->"779c759d-90de-41b5-83bf-78952f6bd7ff"]
+ CellID->890294,ExpressionUUID->"44fc4d5f-25b3-44d1-9d5b-bb36868ce4a2"]
 }, Open  ]],
 
 Cell["Fitting the inputs widens the parabola.", "TechNoteMathCaption",
- CellID->890294,ExpressionUUID->"42d55ef9-e053-4c58-85a7-aa207a89d469"]
+ CellID->890295,ExpressionUUID->"ba0bdf24-1f85-4081-a457-19d38ac30f17"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
 Cell["Use the built-in tools", "TechNoteSection",
- CellID->890295,ExpressionUUID->"5ee8ea0c-65bf-4142-a56b-3cdc35417d4c"],
+ CellID->890296,ExpressionUUID->"a74f5f6b-469a-4425-a9f9-4fdafa9cbdf6"],
 
 Cell["\<\
 HessianMarginalize and the option \"Profile\" of Chi2Function do the same \
@@ -781,10 +780,10 @@ without the matrix algebra. The marginalized interval at the default \
 \[CapitalDelta]\[Chi]\.b2 = 4 is twice the profiled error, and \[Chi]\.b2 \
 minimized over the inputs rises by 1 at one profiled error.\
 \>", "TechNoteText",
- CellID->890296,ExpressionUUID->"145b0c82-9924-4b67-8359-c80b0f650749"],
+ CellID->890297,ExpressionUUID->"4fc0b746-9119-4c49-8f82-394a318e7784"],
 
 Cell["Compare with the profiled error found by hand.", "TechNoteMathCaption",
- CellID->890297,ExpressionUUID->"36e83ca5-78f1-49e3-b911-d22885be9f3b"],
+ CellID->890298,ExpressionUUID->"5a8a7430-d050-44df-9283-54783ca1ebd8"],
 
 Cell[CellGroupData[{
 
@@ -796,15 +795,15 @@ Cell[BoxData[
      RowBox[{"lik", ",", "vars"}], "]"}], "[", "\"\<Bounds\>\"", "]"}], "[", 
    "CHD", "]"}], "[", "\"\<Marginalized\>\"", "]"}]], "Input",
  CellLabel->"In[17]:=",
- CellID->890298,ExpressionUUID->"0d89be27-5557-4c8f-8ac6-e35329a60efb"],
+ CellID->890299,ExpressionUUID->"4a894ad9-3ee0-42ea-aeac-4a4732fabf8b"],
 
 Cell[BoxData[
  RowBox[{"{", 
   RowBox[{
-   RowBox[{"-", "0.001535661185082838`"}], ",", "0.001535661185082838`"}], 
+   RowBox[{"-", "0.0014436761917919164`"}], ",", "0.0014436761917919164`"}], 
   "}"}]], "Output",
  CellLabel->"Out[17]=",
- CellID->890299,ExpressionUUID->"74addbc2-b0d4-4cf8-886c-9033e4925f5f"]
+ CellID->890300,ExpressionUUID->"f88bb288-b17a-4a00-89c8-73ff960b1473"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -812,11 +811,11 @@ Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{"2", " ", "profileError"}]], "Input",
  CellLabel->"In[18]:=",
- CellID->890300,ExpressionUUID->"cf9b5b98-a781-4ebc-acb6-3e060ee8287f"],
+ CellID->890301,ExpressionUUID->"d1a149b7-9565-4295-8a3b-74ee01326c34"],
 
-Cell[BoxData["0.0015356611850828278`"], "Output",
+Cell[BoxData["0.0014436761917919069`"], "Output",
  CellLabel->"Out[18]=",
- CellID->890301,ExpressionUUID->"b115d4a3-0e4f-4c69-aff8-c2ad168cff61"]
+ CellID->890302,ExpressionUUID->"d41381ea-b457-4bb2-8b6e-b57941109ba5"]
 }, Open  ]],
 
 Cell[BoxData[
@@ -828,7 +827,7 @@ Cell[BoxData[
      RowBox[{"\"\<Profile\>\"", "\[Rule]", "\"\<SMInputs\>\""}]}], "]"}]}], 
   ";"}]], "Input",
  CellLabel->"In[19]:=",
- CellID->890302,ExpressionUUID->"bf890567-fdc5-4534-b887-7611696d4e14"],
+ CellID->890303,ExpressionUUID->"42ce6440-0f03-4cbb-a35a-9bc7bcfe65e5"],
 
 Cell[CellGroupData[{
 
@@ -837,11 +836,11 @@ Cell[BoxData[
   RowBox[{"profiled", "[", "profileError", "]"}], "-", 
   RowBox[{"profiled", "[", "0.", "]"}]}]], "Input",
  CellLabel->"In[20]:=",
- CellID->890303,ExpressionUUID->"25246e10-f4fd-461d-bd0e-5a4c4a40698b"],
+ CellID->890304,ExpressionUUID->"9c29933c-331b-4d47-bbf7-426524144640"],
 
-Cell[BoxData["0.9999999999999942`"], "Output",
+Cell[BoxData["0.9999999999999932`"], "Output",
  CellLabel->"Out[20]=",
- CellID->890304,ExpressionUUID->"dfc43b4e-649b-4532-9ae9-42b8725a04ac"]
+ CellID->890305,ExpressionUUID->"ef6e3f06-b48d-4e07-8612-d30918575de3"]
 }, Open  ]],
 
 Cell[TextData[{
@@ -854,7 +853,7 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontFamily->"Source Sans Pro",ExpressionUUID->
-  "43bbb9c0-4ac3-4009-9e6b-f03ab16c56b3"],
+  "b80174b8-52ba-437b-92de-8b4b13c5fae7"],
  "   \[FilledVerySmallSquare]   ",
  Cell[BoxData[
   TemplateBox[{
@@ -864,7 +863,7 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontFamily->"Source Sans Pro",ExpressionUUID->
-  "59e0d856-65b3-4a4e-976d-b50f869fb004"],
+  "1bdc16f6-2fd8-4ab9-a94c-dfdcd93fe354"],
  "   \[FilledVerySmallSquare]   ",
  Cell[BoxData[
   TemplateBox[{
@@ -874,7 +873,7 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontFamily->"Source Sans Pro",ExpressionUUID->
-  "a4a519bc-4202-4dd8-ad1d-b733f27ac46e"],
+  "3ffc07ee-ce45-4f13-8252-a2adb8ccac8c"],
  "   \[FilledVerySmallSquare]   ",
  Cell[BoxData[
   TemplateBox[{
@@ -884,7 +883,7 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontFamily->"Source Sans Pro",ExpressionUUID->
-  "44fdbae8-0977-4ee5-bcab-92cc7ea78656"],
+  "e0478458-cf13-41ed-aa1a-3c72fdbdbaa3"],
  "   \[FilledVerySmallSquare]   ",
  Cell[BoxData[
   TemplateBox[{
@@ -894,7 +893,7 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontFamily->"Source Sans Pro",ExpressionUUID->
-  "902a62a3-e380-43fc-bb03-999a9ef0032b"],
+  "99c3b779-3d36-4744-887a-e90223d966a8"],
  "   \[FilledVerySmallSquare]   ",
  Cell[BoxData[
   TemplateBox[{
@@ -904,9 +903,9 @@ Cell[TextData[{
    "PackageLink",
    BaseStyle->"InlineFormula"]], "InlineFormula",
   FontFamily->"Source Sans Pro",ExpressionUUID->
-  "ffbb9533-46c2-48f8-9a31-f2d75cc2d850"]
+  "0b9b116e-6a4f-4102-9e98-b6eeb3b1e2a0"]
 }], "TechNoteText",
- CellID->890309,ExpressionUUID->"6d1a6ced-df84-448e-aa36-f5020a061362"]
+ CellID->890310,ExpressionUUID->"aae6b8a3-4575-4844-8c40-8b265c01ef0e"]
 }, Open  ]],
 
 Cell[BoxData[GridBox[{
@@ -921,10 +920,10 @@ Cell[BoxData[GridBox[{
        RowBox[{"\[FilledVerySmallSquare]", Cell[TextData[ButtonBox["Maeli",
          BaseStyle->"Link",
          ButtonData->"paclet:MaeliHelp/guide/Maeli"]], "TutorialMoreAbout",
-         ExpressionUUID->"cdfe2463-6128-4dff-96f3-026f5d139713"]}]}
+         ExpressionUUID->"abb9aa30-f558-4fe7-9419-47ceb77a85cb"]}]}
      }]}
-  }]], "TutorialMoreAboutSection",ExpressionUUID->"c1cb88de-f118-4dbd-8639-\
-8bf0de5059ca"],
+  }]], "TutorialMoreAboutSection",ExpressionUUID->"ebac5c76-2814-44f7-b499-\
+058affa493f4"],
 
 Cell[BoxData[GridBox[{
    {
@@ -943,7 +942,7 @@ Cell[BoxData[GridBox[{
          BaseStyle->"Link",
          ButtonData->"paclet:MaeliHelp/tutorial/FirstFit"]], 
          "RelatedTutorials",ExpressionUUID->
-         "f185e61f-fdd7-4080-bb32-eaa5cdf556aa"]}]},
+         "34965e8c-8430-4fb7-bb6c-f6de345d029d"]}]},
       {
        RowBox[{
        "\[FilledVerySmallSquare]", Cell[TextData[ButtonBox[
@@ -951,7 +950,7 @@ Cell[BoxData[GridBox[{
          BaseStyle->"Link",
          ButtonData->"paclet:MaeliHelp/tutorial/PoleProjections"]], 
          "RelatedTutorials",ExpressionUUID->
-         "f8574224-1ffe-47d9-97e5-210c202646a6"]}]},
+         "a82d6f6c-386b-4291-9575-fdb85809e7be"]}]},
       {
        RowBox[{
        "\[FilledVerySmallSquare]", Cell[TextData[ButtonBox[
@@ -959,13 +958,13 @@ Cell[BoxData[GridBox[{
          BaseStyle->"Link",
          ButtonData->"paclet:MaeliHelp/tutorial/ModelLimit"]], 
          "RelatedTutorials",ExpressionUUID->
-         "fb1dd969-9668-4c34-961b-c06177f51d28"]}]}
+         "549ac339-1eb3-4c3a-b4fa-8f3121c0a157"]}]}
      }]}
-  }]], "RelatedTutorialsSection",ExpressionUUID->"6d191f47-bfee-40ad-a3f9-\
-a973d8f56cb0"]
+  }]], "RelatedTutorialsSection",ExpressionUUID->"a9079ecd-99db-42a9-88b1-\
+06ac505ea40d"]
 }, Open  ]],
 
-Cell[" ", "FooterCell",ExpressionUUID->"a0a30a13-5c29-4844-bb41-7676b20f4c4b"]
+Cell[" ", "FooterCell",ExpressionUUID->"e3075d85-7d1b-4f44-a568-2628a4dccc68"]
 },
 Saveable->False,
 ScreenStyleEnvironment->"Working",
@@ -981,7 +980,7 @@ TaggingRules->{
   "NewStyles" -> True, "CitationPopupData" -> {$Failed, ""}, "ShowCitation" -> 
   False, "RootCaptions" -> "", "HeaderCoreAreaLink" -> {}, 
   "Metadata" -> {
-   "built" -> "{2026, 12, 28, 20, 4, 59.576827}", 
+   "built" -> "{2026, 12, 31, 9, 54, 9.443477}", 
     "history" -> {"", "", "", ""}, "context" -> "Global`", 
     "keywords" -> {"ProfileInputs", "Maeli", "SMEFT", "Maeli", "likelihood"}, 
     "specialkeywords" -> {}, "tutorialcollectionlinks" -> {}, "index" -> True,
@@ -1020,7 +1019,7 @@ StyleDefinitions->Notebook[{
     CellGroupingRules -> {"SectionGrouping", 30}]}, Visible -> False, 
   FrontEndVersion -> "15.0 for Mac OS X ARM (64-bit) (July 2, 2026)", 
   StyleDefinitions -> "PrivateStylesheetFormatting.nb"],
-ExpressionUUID->"963edd41-548c-4a87-b4e5-5d205495faf3"
+ExpressionUUID->"d7b275b8-1d8c-4bfd-a948-4d1daeeeea54"
 ]
 (* End of Notebook Content *)
 
@@ -1033,142 +1032,142 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[599, 21, 5179, 128, 70, "AnchorBarGrid",ExpressionUUID->"9fd01864-7adc-485d-a82e-296c383092e8",
+Cell[599, 21, 5179, 128, 70, "AnchorBarGrid",ExpressionUUID->"a981a484-d137-4a80-ba00-e92931fe17f3",
  CellID->1],
 Cell[CellGroupData[{
-Cell[5803, 153, 128, 1, 70, "TechNoteTitle",ExpressionUUID->"0f3e65bc-202a-4b82-8d83-b41cabc8e8ab",
- CellID->890305],
-Cell[5934, 156, 4372, 100, 70, "TechNoteJumpBox",ExpressionUUID->"4f14735b-3fe1-4381-8c43-1a66834e27ab"],
-Cell[10309, 258, 330, 5, 70, "TechNoteText",ExpressionUUID->"1e7f94bc-3f2a-4e73-8c77-5206e30a4dd9",
+Cell[5803, 153, 128, 1, 70, "TechNoteTitle",ExpressionUUID->"f1bfa3b5-ab88-4f68-8f54-c105ec1b9067",
  CellID->890306],
-Cell[10642, 265, 270, 5, 70, "TechNoteText",ExpressionUUID->"b30a16a7-7a22-415d-98f4-4d4bb3b63327",
+Cell[5934, 156, 4372, 100, 70, "TechNoteJumpBox",ExpressionUUID->"9258fe75-6663-4e09-bc67-781d38c04f1c"],
+Cell[10309, 258, 330, 5, 70, "TechNoteText",ExpressionUUID->"e6bb6909-3377-4330-b2c3-138c4fd0fe2f",
  CellID->890307],
-Cell[10915, 272, 155, 3, 70, "Input",ExpressionUUID->"e825b34c-c62b-4ac9-9fe3-30fed274b33b",
+Cell[10642, 265, 270, 5, 70, "TechNoteText",ExpressionUUID->"cd09b7f9-fe3d-4871-8dcb-b6da4f41395a",
  CellID->890308],
+Cell[10915, 272, 155, 3, 70, "Input",ExpressionUUID->"9ff83d58-4cf5-4fda-aad7-58ee6b905b33",
+ CellID->890309],
 Cell[CellGroupData[{
-Cell[11095, 279, 116, 1, 70, "TechNoteSection",ExpressionUUID->"408d2197-6a03-4b4d-8124-b9ddba4886c1",
- CellID->890260],
-Cell[11214, 282, 322, 5, 70, "TechNoteText",ExpressionUUID->"c9e63465-f2b0-4262-a766-88caad67f6c6",
+Cell[11095, 279, 116, 1, 70, "TechNoteSection",ExpressionUUID->"83940b94-1b93-4894-9da4-79df40c9462f",
  CellID->890261],
-Cell[11539, 289, 164, 2, 70, "TechNoteMathCaption",ExpressionUUID->"303459e2-de7d-4c4a-bb3f-af29de73827f",
+Cell[11214, 282, 322, 5, 70, "TechNoteText",ExpressionUUID->"30ae87ea-a66f-48ab-a767-2f3284ccb7b5",
  CellID->890262],
-Cell[CellGroupData[{
-Cell[11728, 295, 134, 2, 70, "Input",ExpressionUUID->"5e15cae6-18de-4321-a616-4ee7991326e3",
+Cell[11539, 289, 164, 2, 70, "TechNoteMathCaption",ExpressionUUID->"b59ab034-1bcb-41bd-9e7d-7780d8226ce6",
  CellID->890263],
-Cell[11865, 299, 412, 9, 70, "Output",ExpressionUUID->"787d65af-6718-4e34-b5f3-b6d6120e4839",
- CellID->890264]
+Cell[CellGroupData[{
+Cell[11728, 295, 134, 2, 70, "Input",ExpressionUUID->"aadc42d6-bd7f-4971-9271-aa3d0e7d1e7b",
+ CellID->890264],
+Cell[11865, 299, 412, 9, 70, "Output",ExpressionUUID->"5f32b2cd-fbfc-4cbf-80a5-acff15fd3733",
+ CellID->890265]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[12314, 313, 171, 3, 70, "Input",ExpressionUUID->"0c4f0503-a0e7-4d0c-8080-7a1f84b7e56a",
- CellID->890265],
-Cell[12488, 318, 301, 7, 70, "Output",ExpressionUUID->"686db4c3-69ac-4bb2-9462-92f4af3425f7",
- CellID->890266]
+Cell[12314, 313, 171, 3, 70, "Input",ExpressionUUID->"b4128c4c-39b1-4fd4-b559-9418867fbe6b",
+ CellID->890266],
+Cell[12488, 318, 301, 7, 70, "Output",ExpressionUUID->"10d3baef-f908-4c20-831f-940a673b7616",
+ CellID->890267]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[12838, 331, 121, 1, 70, "TechNoteSection",ExpressionUUID->"cc781190-fb0a-45b5-83db-6dda42f5b9a3",
- CellID->890267],
-Cell[12962, 334, 236, 4, 70, "TechNoteText",ExpressionUUID->"fa709df6-b986-4c25-9adb-eac86fcdcdd5",
+Cell[12838, 331, 121, 1, 70, "TechNoteSection",ExpressionUUID->"6fe99453-8646-426f-ab46-e49edf8cc65f",
  CellID->890268],
-Cell[13201, 340, 175, 3, 70, "TechNoteMathCaption",ExpressionUUID->"71f24a59-9c42-46f9-92be-b349f4fdd4f1",
+Cell[12962, 334, 236, 4, 70, "TechNoteText",ExpressionUUID->"82bfd7c7-5059-4a10-8433-7cbd662813ab",
  CellID->890269],
-Cell[13379, 345, 331, 8, 70, "Input",ExpressionUUID->"41822751-25a8-4b1c-bf5d-1c24c092df4f",
+Cell[13201, 340, 175, 3, 70, "TechNoteMathCaption",ExpressionUUID->"ab222f1b-886a-4407-b452-3649ff126499",
  CellID->890270],
-Cell[13713, 355, 332, 8, 70, "Input",ExpressionUUID->"5d46de42-a0f5-4e1e-a586-a5df2ec60d53",
+Cell[13379, 345, 331, 8, 70, "Input",ExpressionUUID->"58dbf425-ece2-428d-9ff6-1590ec9c215f",
  CellID->890271],
-Cell[14048, 365, 248, 6, 70, "Input",ExpressionUUID->"a8ef1d64-c99e-463e-b8f1-9b98c4c200aa",
+Cell[13713, 355, 332, 8, 70, "Input",ExpressionUUID->"a087fe6d-4a3d-4efc-bc31-2b1c6d6949b5",
  CellID->890272],
-Cell[14299, 373, 239, 6, 70, "Input",ExpressionUUID->"de63e2d0-9cb2-412b-9716-e2a7dfa03841",
+Cell[14048, 365, 248, 6, 70, "Input",ExpressionUUID->"db1001c7-1112-441e-b102-5f4b84ccf6cf",
  CellID->890273],
-Cell[14541, 381, 237, 6, 70, "Input",ExpressionUUID->"3c8e7fbf-3cbe-4ce6-96b2-a265d9309a5f",
+Cell[14299, 373, 239, 6, 70, "Input",ExpressionUUID->"e96999e1-d30b-45b1-9a40-4e9fdc8ff8bc",
  CellID->890274],
-Cell[14781, 389, 206, 5, 70, "Input",ExpressionUUID->"ef4c8956-43fa-4aff-9a9f-a0a18786fa47",
+Cell[14541, 381, 237, 6, 70, "Input",ExpressionUUID->"9de9f29c-2db2-43e3-8180-f9d3782574fa",
  CellID->890275],
-Cell[CellGroupData[{
-Cell[15012, 398, 173, 3, 70, "Input",ExpressionUUID->"9f499639-bd77-41de-9276-9f997b750004",
+Cell[14781, 389, 206, 5, 70, "Input",ExpressionUUID->"890322b8-ef15-4b91-8181-e8222b1730ce",
  CellID->890276],
-Cell[15188, 403, 126, 2, 70, "Output",ExpressionUUID->"98854d82-1027-4aed-af15-ffeeb7c995ab",
- CellID->890277]
+Cell[CellGroupData[{
+Cell[15012, 398, 173, 3, 70, "Input",ExpressionUUID->"b4b2995d-666c-47b9-97b0-9407e86624b1",
+ CellID->890277],
+Cell[15188, 403, 126, 2, 70, "Output",ExpressionUUID->"2e48392f-5911-4438-a74d-bba554b6973f",
+ CellID->890278]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[15363, 411, 122, 1, 70, "TechNoteSection",ExpressionUUID->"e0497908-ed7a-483f-b169-6a877f1c19b5",
- CellID->890278],
-Cell[15488, 414, 435, 7, 70, "TechNoteText",ExpressionUUID->"cbe171a6-e598-4bd4-afc4-f5ae7eb1d7ff",
+Cell[15363, 411, 122, 1, 70, "TechNoteSection",ExpressionUUID->"430d6c2b-efcb-4d73-98a0-771532cb5655",
  CellID->890279],
-Cell[15926, 423, 172, 3, 70, "TechNoteMathCaption",ExpressionUUID->"ce2b04b6-9550-4c87-9708-e6228b3cb885",
+Cell[15488, 414, 435, 7, 70, "TechNoteText",ExpressionUUID->"d0d35ce0-2fcf-43ae-af59-787495268891",
  CellID->890280],
-Cell[16101, 428, 290, 8, 70, "Input",ExpressionUUID->"6cfefcb2-6394-4a20-9eb0-936189d3934c",
+Cell[15926, 423, 172, 3, 70, "TechNoteMathCaption",ExpressionUUID->"ef1cc268-7d1f-4179-b285-edf88c4fdf02",
  CellID->890281],
-Cell[16394, 438, 326, 9, 70, "Input",ExpressionUUID->"b4160729-a8e9-475f-932a-fdd9833af06e",
+Cell[16101, 428, 290, 8, 70, "Input",ExpressionUUID->"51dce624-f7a7-4832-8a6e-c3f668f679aa",
  CellID->890282],
-Cell[16723, 449, 309, 9, 70, "Input",ExpressionUUID->"7910b4b9-d875-4478-a210-f252c8657747",
+Cell[16394, 438, 326, 9, 70, "Input",ExpressionUUID->"bed845cb-7ca9-4ed7-90eb-34ff7ab903f0",
  CellID->890283],
-Cell[17035, 460, 443, 12, 70, "Input",ExpressionUUID->"90292130-2d34-4f1d-a7f4-2e3d432eec6a",
+Cell[16723, 449, 309, 9, 70, "Input",ExpressionUUID->"1dee5269-87d9-4d57-b1b7-c80fc3cc12cd",
  CellID->890284],
-Cell[CellGroupData[{
-Cell[17503, 476, 240, 5, 70, "Input",ExpressionUUID->"bab74e40-5b69-4336-a18e-f8d60b3292f1",
+Cell[17035, 460, 443, 12, 70, "Input",ExpressionUUID->"bb8f2524-a46b-4bcf-bc7a-42c62d46455c",
  CellID->890285],
-Cell[17746, 483, 246, 6, 70, "Output",ExpressionUUID->"73ab6375-b949-4147-8b6a-7bd3f20c5552",
- CellID->890286]
+Cell[CellGroupData[{
+Cell[17503, 476, 240, 5, 70, "Input",ExpressionUUID->"baefedc2-92d4-4b81-8b3b-6f96e2b5895c",
+ CellID->890286],
+Cell[17746, 483, 246, 6, 70, "Output",ExpressionUUID->"23a5558a-9189-4786-a3c1-69c3aa1f5067",
+ CellID->890287]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[18041, 495, 124, 1, 70, "TechNoteSection",ExpressionUUID->"4194d28f-462b-47c5-a239-d13fed9f7923",
- CellID->890287],
-Cell[18168, 498, 286, 5, 70, "TechNoteText",ExpressionUUID->"19ea53d6-6df2-40f7-a58f-a3428e815a04",
+Cell[18041, 495, 124, 1, 70, "TechNoteSection",ExpressionUUID->"607d8224-aaa9-49a7-aacd-540bf939357f",
  CellID->890288],
-Cell[18457, 505, 243, 4, 70, "TechNoteMathCaption",ExpressionUUID->"d28ad5f9-879e-462a-9dd8-28fd7ac94c58",
+Cell[18168, 498, 286, 5, 70, "TechNoteText",ExpressionUUID->"6c3f7ccf-f169-4dff-aaf2-8742011a91f6",
  CellID->890289],
-Cell[CellGroupData[{
-Cell[18725, 513, 335, 9, 70, "Input",ExpressionUUID->"3a67e107-e99c-4124-9ade-724b168b0780",
+Cell[18457, 505, 243, 4, 70, "TechNoteMathCaption",ExpressionUUID->"d16412ae-7258-4d68-ac1d-45100cf7b6bc",
  CellID->890290],
-Cell[19063, 524, 214, 5, 70, "Output",ExpressionUUID->"5544fc0f-3d44-43df-8eae-f222315637ef",
- CellID->890291]
+Cell[CellGroupData[{
+Cell[18725, 513, 335, 9, 70, "Input",ExpressionUUID->"3d5c57c0-c43c-40ea-9200-1ecbd9022428",
+ CellID->890291],
+Cell[19063, 524, 214, 5, 70, "Output",ExpressionUUID->"2f15b12b-9ed0-4b50-90fb-c4a1bf19322d",
+ CellID->890292]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[19314, 534, 739, 22, 70, "Input",ExpressionUUID->"140940f8-bfdb-40af-a769-3b57bc132c67",
- CellID->890292],
-Cell[20056, 558, 11205, 207, 70, "Output",ExpressionUUID->"779c759d-90de-41b5-83bf-78952f6bd7ff",
- CellID->890293]
-}, Open  ]],
-Cell[31276, 768, 142, 1, 70, "TechNoteMathCaption",ExpressionUUID->"42d55ef9-e053-4c58-85a7-aa207a89d469",
+Cell[19314, 534, 739, 22, 70, "Input",ExpressionUUID->"17ee0c9a-2914-4274-9c14-b5fb120967b7",
+ CellID->890293],
+Cell[20056, 558, 11172, 206, 70, "Output",ExpressionUUID->"44fc4d5f-25b3-44d1-9d5b-bb36868ce4a2",
  CellID->890294]
 }, Open  ]],
+Cell[31243, 767, 142, 1, 70, "TechNoteMathCaption",ExpressionUUID->"ba0bdf24-1f85-4081-a457-19d38ac30f17",
+ CellID->890295]
+}, Open  ]],
 Cell[CellGroupData[{
-Cell[31455, 774, 121, 1, 70, "TechNoteSection",ExpressionUUID->"5ee8ea0c-65bf-4142-a56b-3cdc35417d4c",
- CellID->890295],
-Cell[31579, 777, 386, 6, 70, "TechNoteText",ExpressionUUID->"145b0c82-9924-4b67-8359-c80b0f650749",
+Cell[31422, 773, 121, 1, 70, "TechNoteSection",ExpressionUUID->"a74f5f6b-469a-4425-a9f9-4fdafa9cbdf6",
  CellID->890296],
-Cell[31968, 785, 149, 1, 70, "TechNoteMathCaption",ExpressionUUID->"36e83ca5-78f1-49e3-b911-d22885be9f3b",
+Cell[31546, 776, 386, 6, 70, "TechNoteText",ExpressionUUID->"4fc0b746-9119-4c49-8f82-394a318e7784",
  CellID->890297],
-Cell[CellGroupData[{
-Cell[32142, 790, 323, 8, 70, "Input",ExpressionUUID->"0d89be27-5557-4c8f-8ac6-e35329a60efb",
+Cell[31935, 784, 149, 1, 70, "TechNoteMathCaption",ExpressionUUID->"5a8a7430-d050-44df-9283-54783ca1ebd8",
  CellID->890298],
-Cell[32468, 800, 231, 6, 70, "Output",ExpressionUUID->"74addbc2-b0d4-4cf8-886c-9033e4925f5f",
- CellID->890299]
+Cell[CellGroupData[{
+Cell[32109, 789, 323, 8, 70, "Input",ExpressionUUID->"4a894ad9-3ee0-42ea-aeac-4a4732fabf8b",
+ CellID->890299],
+Cell[32435, 799, 233, 6, 70, "Output",ExpressionUUID->"f88bb288-b17a-4a00-89c8-73ff960b1473",
+ CellID->890300]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[32736, 811, 156, 3, 70, "Input",ExpressionUUID->"cf9b5b98-a781-4ebc-acb6-3e060ee8287f",
- CellID->890300],
-Cell[32895, 816, 145, 2, 70, "Output",ExpressionUUID->"b115d4a3-0e4f-4c69-aff8-c2ad168cff61",
- CellID->890301]
+Cell[32705, 810, 156, 3, 70, "Input",ExpressionUUID->"d1a149b7-9565-4295-8a3b-74ee01326c34",
+ CellID->890301],
+Cell[32864, 815, 145, 2, 70, "Output",ExpressionUUID->"d41381ea-b457-4bb2-8b6e-b57941109ba5",
+ CellID->890302]
 }, Open  ]],
-Cell[33055, 821, 339, 9, 70, "Input",ExpressionUUID->"bf890567-fdc5-4534-b887-7611696d4e14",
- CellID->890302],
-Cell[CellGroupData[{
-Cell[33419, 834, 227, 5, 70, "Input",ExpressionUUID->"25246e10-f4fd-461d-bd0e-5a4c4a40698b",
+Cell[33024, 820, 339, 9, 70, "Input",ExpressionUUID->"42ce6440-0f03-4cbb-a35a-9bc7bcfe65e5",
  CellID->890303],
-Cell[33649, 841, 142, 2, 70, "Output",ExpressionUUID->"dfc43b4e-649b-4532-9ae9-42b8725a04ac",
- CellID->890304]
+Cell[CellGroupData[{
+Cell[33388, 833, 227, 5, 70, "Input",ExpressionUUID->"9c29933c-331b-4d47-bbf7-426524144640",
+ CellID->890304],
+Cell[33618, 840, 142, 2, 70, "Output",ExpressionUUID->"ef6e3f06-b48d-4e07-8612-d30918575de3",
+ CellID->890305]
 }, Open  ]],
-Cell[33806, 846, 2158, 62, 70, "TechNoteText",ExpressionUUID->"6d1a6ced-df84-448e-aa36-f5020a061362",
- CellID->890309]
+Cell[33775, 845, 2158, 62, 70, "TechNoteText",ExpressionUUID->"aae6b8a3-4575-4844-8c40-8b265c01ef0e",
+ CellID->890310]
 }, Open  ]],
-Cell[35979, 911, 668, 15, 70, "TutorialMoreAboutSection",ExpressionUUID->"c1cb88de-f118-4dbd-8639-8bf0de5059ca"],
-Cell[36650, 928, 1381, 36, 70, "RelatedTutorialsSection",ExpressionUUID->"6d191f47-bfee-40ad-a3f9-a973d8f56cb0"]
+Cell[35948, 910, 668, 15, 70, "TutorialMoreAboutSection",ExpressionUUID->"ebac5c76-2814-44f7-b499-058affa493f4"],
+Cell[36619, 927, 1381, 36, 70, "RelatedTutorialsSection",ExpressionUUID->"a9079ecd-99db-42a9-88b1-06ac505ea40d"]
 }, Open  ]],
-Cell[38046, 967, 78, 0, 70, "FooterCell",ExpressionUUID->"a0a30a13-5c29-4844-bb41-7676b20f4c4b"]
+Cell[38015, 966, 78, 0, 70, "FooterCell",ExpressionUUID->"e3075d85-7d1b-4f44-a568-2628a4dccc68"]
 }
 ]
 *)
